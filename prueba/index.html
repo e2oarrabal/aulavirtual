@@ -688,9 +688,9 @@ const AMBITOS = [
         {n:4, s:'2026-10-26', tb:'cie-elementos', a:'', b:'Bloque 1 · Tema 1: los elementos químicos II'},
         {n:5, s:'2026-11-02', ta:'mat-notacion', a:'Bloque 1 · Tema 1: notación científica', b:''},
         {n:6, s:'2026-11-09', ta:'mat-enteros', tb:'cie-tierra', a:'Bloque 2 · Tema 1 Números enteros', b:'Bloque 1 · Tema 2 La representación de la Tierra y Tema 3 Tierra, aire y agua'},
-        {n:7, s:'2026-11-16', a:'Bloque 2 · Tema 2 Números racionales y resolución de problemas', b:'Bloque 1 · Tema 4 Biodiversidad y Bloque 2 · Tema 3 Hardware y software'},
-        {n:8, s:'2026-11-23', a:'Bloque 4 · Tema 1 Sistema Internacional de Unidades', b:'Bloque 2 · Tema 4 Un aula en mi casa y Bloque 3 · Tema 1 El relieve terrestre'},
-        {n:9, s:'2026-11-30', a:'Bloque 4 · Tema 2 Unidades derivadas', b:'Bloque 3 · Tema 2 La energía interna de la Tierra y Tema 3 La célula y la genética'},
+        {n:7, s:'2026-11-16', ta:'mat-racionales', tb:'cie-biodiversidad-tic', a:'Bloque 2 · Tema 2 Números racionales y resolución de problemas', b:'Bloque 1 · Tema 4 Biodiversidad y Bloque 2 · Tema 3 Hardware y software'},
+        {n:8, s:'2026-11-23', ta:'mat-si-unidades', tb:'cie-aula-relieve', a:'Bloque 4 · Tema 1 Sistema Internacional de Unidades', b:'Bloque 2 · Tema 4 Un aula en mi casa y Bloque 3 · Tema 1 El relieve terrestre'},
+        {n:9, s:'2026-11-30', ta:'mat-unidades-derivadas', tb:'cie-energia-celula', a:'Bloque 4 · Tema 2 Unidades derivadas', b:'Bloque 3 · Tema 2 La energía interna de la Tierra y Tema 3 La célula y la genética'},
         {n:10, s:'2026-12-07', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
         {n:11, s:'2026-12-14', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
         {n:12, s:'2027-01-11', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
@@ -3710,6 +3710,422 @@ JUEGOS['social-economia'] = { ambito:'social', titulo:'Sectores, campo, ciudad y
   {q:'España es uno de los países…', op:['Más visitados del mundo','Menos visitados de Europa','Sin turismo','Con solo turismo rural'], ok:0, ex:'Decenas de millones de turistas al año.'},
   {q:'Un dependiente de una tienda trabaja en el sector…', op:['Terciario','Secundario','Primario','Industrial'], ok:0, ex:'El comercio es un servicio.'},
   {q:'La minería pertenece al sector…', op:['Primario','Secundario','Terciario','Ninguno'], ok:0, ex:'Extrae recursos de la naturaleza.'}
+]};
+
+/* ===== CIENTÍFICO · CLASES 7, 8 Y 9 ===== */
+TEMAS['mat-racionales'] = { ambito:'cientifico', area:'Matemáticas', clase:7, titulo:'Números racionales: fracciones, decimales y problemas',
+  intro:'Fracciones y decimales: qué significan, cómo se comparan y cómo se opera con ellos. Y un método sencillo para resolver problemas, que es lo que más puntúa en el examen.',
+  apartados:[
+    {h:'1. ¿Qué es una fracción?', html:`
+      <p>Una <b>fracción</b> expresa partes de un todo: <b>a/b</b>. El <b>denominador</b> (abajo) dice en cuántas partes iguales se divide; el <b>numerador</b> (arriba), cuántas cogemos. 3/4 de pizza = de 4 trozos, cojo 3.</p>
+      <p>Los <b>números racionales</b> son todos los que se pueden escribir como fracción: enteros (5 = 5/1), fracciones y decimales exactos o periódicos.</p>
+      <div class="tabla"><table>
+        <tr><th>Concepto</th><th>Qué es</th><th>Ejemplo</th></tr>
+        <tr><td><b>Fracción de una cantidad</b></td><td>Se divide entre el denominador y se multiplica por el numerador</td><td>3/4 de 200 € = 200 : 4 · 3 = <b>150 €</b></td></tr>
+        <tr><td><b>Fracciones equivalentes</b></td><td>Valen lo mismo</td><td>1/2 = 2/4 = 5/10</td></tr>
+        <tr><td><b>Simplificar</b></td><td>Dividir arriba y abajo por el mismo número</td><td>12/18 = 2/3 (dividiendo entre 6)</td></tr>
+        <tr><td><b>Fracción irreducible</b></td><td>La que ya no se puede simplificar</td><td>2/3</td></tr>
+      </table></div>
+      <details><summary>Practica: en una clase de 30 personas, 2/5 son mujeres. ¿Cuántas mujeres hay?</summary><p>30 : 5 · 2 = <b>12 mujeres</b>.</p></details>`},
+    {h:'2. Sumar, restar, multiplicar y dividir fracciones', html:`
+      <ul>
+        <li><b>Mismo denominador:</b> se suman o restan los numeradores. 2/7 + 3/7 = <b>5/7</b>.</li>
+        <li><b>Distinto denominador:</b> se buscan fracciones equivalentes con denominador común (el m.c.m.). 1/2 + 1/3 = 3/6 + 2/6 = <b>5/6</b>.</li>
+        <li><b>Multiplicar:</b> en línea, arriba por arriba y abajo por abajo. 2/3 · 4/5 = <b>8/15</b>.</li>
+        <li><b>Dividir:</b> en cruz. 2/3 : 4/5 = (2·5)/(3·4) = 10/12 = <b>5/6</b>.</li>
+      </ul>
+      <p class="ojo"><b>Truco para el denominador común:</b> si no encuentras el m.c.m., multiplica los denominadores: 1/4 + 1/6 = 6/24 + 4/24 = 10/24 = 5/12.</p>
+      <details><summary>Practica: calcula 3/4 − 1/6.</summary><p>Denominador común 12: 9/12 − 2/12 = <b>7/12</b>.</p></details>`},
+    {h:'3. Fracciones y decimales', html:`
+      <p>Para pasar una fracción a decimal se <b>divide</b> el numerador entre el denominador: 3/4 = 3 : 4 = <b>0,75</b>.</p>
+      <div class="tabla"><table>
+        <tr><th>Tipo de decimal</th><th>Ejemplo</th></tr>
+        <tr><td><b>Exacto</b>: tiene fin</td><td>1/4 = 0,25</td></tr>
+        <tr><td><b>Periódico puro</b>: se repite desde la coma</td><td>1/3 = 0,333…</td></tr>
+        <tr><td><b>Periódico mixto</b>: se repite más tarde</td><td>1/6 = 0,1666…</td></tr>
+      </table></div>
+      <p>Para pasar un decimal exacto a fracción: 0,35 = 35/100 = <b>7/20</b>.</p>
+      <p><b>Porcentajes:</b> un tanto por ciento es una fracción de denominador 100: 25 % = 25/100 = 1/4 = 0,25. El 20 % de 80 = 80 · 0,20 = <b>16</b>.</p>
+      <details><summary>Practica: una chaqueta de 60 € tiene un 15 % de descuento. ¿Cuánto pagas?</summary><p>Descuento: 60 · 0,15 = 9 €. Pagas 60 − 9 = <b>51 €</b> (o 60 · 0,85 = 51 €).</p></details>`},
+    {h:'4. Comparar y ordenar', html:`
+      <ul>
+        <li>Con el <b>mismo denominador</b>, es mayor la de mayor numerador: 5/8 &gt; 3/8.</li>
+        <li>Con distinto denominador, lo más fácil es <b>pasarlas a decimal</b>: 2/3 = 0,67 y 3/5 = 0,6 → 2/3 &gt; 3/5.</li>
+      </ul>
+      <details><summary>Practica: ordena de menor a mayor: 0,5 · 3/4 · 2/5.</summary><p>2/5 = 0,4; 3/4 = 0,75 → <b>2/5 &lt; 0,5 &lt; 3/4</b>.</p></details>`},
+    {h:'5. Cómo resolver un problema', html:`
+      <ol>
+        <li><b>Leer</b> dos veces y subrayar los datos y la pregunta.</li>
+        <li><b>Pensar</b> qué operación hace falta (y en qué orden).</li>
+        <li><b>Operar</b> paso a paso, escribiendo cada cálculo.</li>
+        <li><b>Comprobar</b> si el resultado tiene sentido y <b>contestar con una frase</b> y las unidades.</li>
+      </ol>
+      <p class="ej"><b>Ejemplo:</b> Luis cobra 900 €. Gasta 1/3 en el alquiler y 1/4 en comida. ¿Cuánto le queda?<br>
+      Alquiler: 900 : 3 = 300 €. Comida: 900 : 4 = 225 €. Gasta 300 + 225 = 525 €. Le quedan 900 − 525 = <b>375 €</b>.</p>
+      <details><summary>Practica: un depósito de 80 litros está lleno en sus 3/5 partes. ¿Cuántos litros faltan para llenarlo?</summary><p>Tiene 80 : 5 · 3 = 48 L. Faltan 80 − 48 = <b>32 litros</b>.</p></details>`}
+  ],
+  juego:'mat-racionales'
+};
+
+TEMAS['cie-biodiversidad-tic'] = { ambito:'cientifico', area:'Ciencias', clase:7, titulo:'La biodiversidad · Hardware y software',
+  intro:'Primera parte: cómo se clasifican los seres vivos y por qué hay que proteger la biodiversidad. Segunda parte: las partes de un ordenador y los programas que usamos.',
+  apartados:[
+    {h:'1. Los seres vivos y sus funciones', html:`
+      <p>Todos los seres vivos están formados por <b>células</b> y realizan tres <b>funciones vitales</b>:</p>
+      <ul><li><b>Nutrición:</b> obtener materia y energía (comer, respirar).</li>
+      <li><b>Relación:</b> captar lo que pasa a su alrededor y responder.</li>
+      <li><b>Reproducción:</b> tener descendencia.</li></ul>
+      <p>Según cómo se alimentan: <b>autótrofos</b> (fabrican su alimento con la fotosíntesis, como las plantas) y <b>heterótrofos</b> (se alimentan de otros seres vivos, como los animales).</p>`},
+    {h:'2. Los cinco reinos', html:`
+      <div class="tabla"><table>
+        <tr><th>Reino</th><th>Cómo son</th><th>Ejemplos</th></tr>
+        <tr><td><b>Moneras</b></td><td>Unicelulares, sin núcleo (procariotas)</td><td>Bacterias</td></tr>
+        <tr><td><b>Protoctistas</b></td><td>Unicelulares o sencillos, con núcleo</td><td>Algas, protozoos (ameba)</td></tr>
+        <tr><td><b>Hongos</b></td><td>Heterótrofos, se alimentan de restos</td><td>Setas, mohos, levaduras</td></tr>
+        <tr><td><b>Plantas</b></td><td>Pluricelulares, autótrofas (fotosíntesis)</td><td>Olivo, helecho, musgo</td></tr>
+        <tr><td><b>Animales</b></td><td>Pluricelulares, heterótrofos, se mueven</td><td>Vertebrados e invertebrados</td></tr>
+      </table></div>
+      <p><b>Vertebrados</b> (con columna vertebral): mamíferos, aves, reptiles, anfibios y peces. <b>Invertebrados</b>: insectos, arácnidos, moluscos, gusanos, medusas…</p>`},
+    {h:'3. La biodiversidad y su protección', html:`
+      <p>La <b>biodiversidad</b> es la variedad de seres vivos que hay en un lugar. España es uno de los países con más biodiversidad de Europa (lince ibérico, águila imperial, pinsapo…).</p>
+      <p><b>Amenazas:</b> destrucción de hábitats, contaminación, cambio climático, especies invasoras, caza y pesca excesivas.</p>
+      <p><b>Cómo se protege:</b> espacios protegidos (Doñana, Sierra Nevada, Sierra de las Nieves), leyes, recuperación de especies, consumo responsable y reciclaje.</p>`},
+    {h:'4. Hardware: las partes del ordenador', html:`
+      <p>El <b>hardware</b> es la parte física, lo que se puede tocar.</p>
+      <div class="tabla"><table>
+        <tr><th>Tipo</th><th>Qué hace</th><th>Ejemplos</th></tr>
+        <tr><td><b>Unidad central</b></td><td>Procesa y guarda</td><td>Procesador (CPU), memoria RAM, placa base</td></tr>
+        <tr><td><b>Almacenamiento</b></td><td>Guarda los datos aunque se apague</td><td>Disco duro, SSD, pendrive, la nube</td></tr>
+        <tr><td><b>Periféricos de entrada</b></td><td>Meten información</td><td>Teclado, ratón, micrófono, escáner, cámara</td></tr>
+        <tr><td><b>Periféricos de salida</b></td><td>Sacan información</td><td>Pantalla, impresora, altavoces</td></tr>
+        <tr><td><b>De entrada y salida</b></td><td>Las dos cosas</td><td>Pantalla táctil, impresora multifunción</td></tr>
+      </table></div>
+      <p class="ojo"><b>Unidades de información:</b> bit → byte (8 bits) → kilobyte (KB) → megabyte (MB) → gigabyte (GB) → terabyte (TB). Cada una es unas 1000 (1024) veces la anterior.</p>`},
+    {h:'5. Software: los programas', html:`
+      <ul><li><b>Sistema operativo:</b> el programa básico que hace funcionar el aparato: Windows, macOS, Linux, Android, iOS.</li>
+      <li><b>Aplicaciones:</b> programas para tareas concretas: procesador de textos (Word, Docs), hoja de cálculo (Excel), navegador (Chrome), correo, WhatsApp…</li></ul>
+      <p><b>Software libre</b> (se puede usar, copiar y modificar, como Linux o LibreOffice) frente a <b>software propietario</b> (de pago o con licencia, como Windows u Office).</p>`}
+  ],
+  juego:'cie-biodiversidad-tic'
+};
+
+TEMAS['mat-si-unidades'] = { ambito:'cientifico', area:'Matemáticas', clase:8, titulo:'El Sistema Internacional de Unidades',
+  intro:'Medir es comparar con una unidad. Aquí tienes las unidades del Sistema Internacional, sus múltiplos y submúltiplos y cómo pasar de una a otra sin equivocarte.',
+  apartados:[
+    {h:'1. Magnitudes y unidades', html:`
+      <p>Una <b>magnitud</b> es todo lo que se puede medir (longitud, masa, tiempo…). La <b>unidad</b> es con lo que la comparamos. El <b>Sistema Internacional (SI)</b> fija las unidades básicas que se usan en todo el mundo:</p>
+      <div class="tabla"><table>
+        <tr><th>Magnitud</th><th>Unidad SI</th><th>Símbolo</th></tr>
+        <tr><td>Longitud</td><td>metro</td><td>m</td></tr>
+        <tr><td>Masa</td><td>kilogramo</td><td>kg</td></tr>
+        <tr><td>Tiempo</td><td>segundo</td><td>s</td></tr>
+        <tr><td>Temperatura</td><td>kelvin</td><td>K</td></tr>
+        <tr><td>Intensidad de corriente</td><td>amperio</td><td>A</td></tr>
+        <tr><td>Cantidad de sustancia</td><td>mol</td><td>mol</td></tr>
+        <tr><td>Intensidad luminosa</td><td>candela</td><td>cd</td></tr>
+      </table></div>
+      <p class="ojo"><b>Ojo:</b> los símbolos van sin punto y sin plural: 5 km (no <s>5 kms.</s>).</p>`},
+    {h:'2. Múltiplos y submúltiplos', html:`
+      <div class="tabla"><table>
+        <tr><th>Prefijo</th><th>Símbolo</th><th>Valor</th></tr>
+        <tr><td>kilo</td><td>k</td><td>1000</td></tr>
+        <tr><td>hecto</td><td>h</td><td>100</td></tr>
+        <tr><td>deca</td><td>da</td><td>10</td></tr>
+        <tr><td>(unidad)</td><td>m, g, L</td><td>1</td></tr>
+        <tr><td>deci</td><td>d</td><td>0,1</td></tr>
+        <tr><td>centi</td><td>c</td><td>0,01</td></tr>
+        <tr><td>mili</td><td>m</td><td>0,001</td></tr>
+      </table></div>
+      <p><b>Para cambiar de unidad</b> en longitud, masa y capacidad: cada escalón hacia abajo <b>multiplica por 10</b>; cada escalón hacia arriba <b>divide entre 10</b>.</p>
+      <p class="ej">km → hm → dam → <b>m</b> → dm → cm → mm<br>3,5 km = 3500 m · 250 cm = 2,5 m · 750 g = 0,75 kg · 1,5 L = 1500 mL</p>
+      <details><summary>Practica: ¿cuántos metros son 4,2 km? ¿Y cuántos kg son 3200 g?</summary><p>4,2 · 1000 = <b>4200 m</b>. 3200 : 1000 = <b>3,2 kg</b>.</p></details>`},
+    {h:'3. El tiempo', html:`
+      <p>El tiempo <b>no</b> es decimal: 1 h = 60 min y 1 min = 60 s, así que 1 h = <b>3600 s</b>.</p>
+      <p class="ej">2 h 15 min = 2 · 60 + 15 = 135 min · 1,5 h = 1 h 30 min (¡no 1 h 50 min!)</p>
+      <details><summary>Practica: ¿cuántos segundos son 3 minutos y 20 segundos?</summary><p>3 · 60 + 20 = <b>200 s</b>.</p></details>`},
+    {h:'4. La temperatura', html:`
+      <p>En la vida diaria usamos <b>grados Celsius (°C)</b>, pero la unidad del SI es el <b>kelvin (K)</b>. Para pasar: <b>K = °C + 273</b>.</p>
+      <p class="ej">25 °C = 298 K · 0 °C = 273 K · 300 K = 27 °C</p>
+      <p>El <b>cero absoluto</b> (0 K = −273 °C) es la temperatura más baja posible.</p>`},
+    {h:'5. Precisión y redondeo', html:`
+      <p>Toda medida tiene un pequeño <b>error</b>. Por eso se redondea: si la cifra siguiente es 5 o más, se sube; si es menor de 5, se deja.</p>
+      <p class="ej">3,476 m redondeado a las centésimas = 3,48 m · a las décimas = 3,5 m</p>`}
+  ],
+  juego:'mat-si-unidades'
+};
+
+TEMAS['cie-aula-relieve'] = { ambito:'cientifico', area:'Ciencias', clase:8, titulo:'Un aula en mi casa · El relieve terrestre',
+  intro:'Primera parte: herramientas para estudiar desde casa y usar internet con seguridad. Segunda parte: cómo se forma y cambia el relieve de la Tierra.',
+  apartados:[
+    {h:'1. Un aula en mi casa: herramientas para aprender', html:`
+      <ul><li><b>Plataformas educativas:</b> como esta Aula Virtual o Moodle: materiales, tareas y mensajes.</li>
+      <li><b>Videollamadas:</b> Google Meet, Zoom, Teams.</li>
+      <li><b>Nube:</b> guardar y compartir archivos (Google Drive, OneDrive).</li>
+      <li><b>Ofimática:</b> procesador de textos, hojas de cálculo, presentaciones.</li>
+      <li><b>Correo electrónico:</b> asunto claro, saludo, mensaje breve y despedida; los archivos van como <b>adjuntos</b>.</li></ul>`},
+    {h:'2. Buscar información y usar internet con seguridad', html:`
+      <p><b>Buscar bien:</b> usa palabras clave concretas, compara varias fuentes y fíjate en quién firma la página (mejor organismos oficiales, universidades, medios conocidos). Desconfía de lo que no tiene autor ni fecha.</p>
+      <p><b>Seguridad:</b></p>
+      <ul><li>Contraseñas largas y distintas para cada servicio; nunca compartirlas.</li>
+      <li>No abrir enlaces ni archivos de desconocidos (<b>phishing</b>: mensajes falsos que se hacen pasar por un banco o empresa para robar datos).</li>
+      <li>Cuidar lo que publicas: tu <b>huella digital</b> queda para siempre.</li>
+      <li>Antivirus y actualizaciones al día.</li></ul>`},
+    {h:'3. Las capas de la Tierra', html:`
+      <div class="tabla"><table>
+        <tr><th>Capa</th><th>Cómo es</th></tr>
+        <tr><td><b>Corteza</b></td><td>La capa exterior y más fina. Continental (más gruesa) y oceánica.</td></tr>
+        <tr><td><b>Manto</b></td><td>La capa intermedia, de roca muy caliente que se mueve lentamente.</td></tr>
+        <tr><td><b>Núcleo</b></td><td>El centro, de hierro y níquel, a más de 5000 °C.</td></tr>
+      </table></div>
+      <p>La corteza y la parte de arriba del manto forman la <b>litosfera</b>, que está rota en grandes <b>placas tectónicas</b> que se mueven unos centímetros al año.</p>`},
+    {h:'4. Fuerzas que crean y destruyen el relieve', html:`
+      <ul><li><b>Fuerzas internas</b> (construyen): el movimiento de las placas levanta <b>montañas</b> (cordilleras), produce <b>terremotos</b> y <b>volcanes</b>.</li>
+      <li><b>Fuerzas externas</b> (desgastan): el agua, el viento, el hielo, los seres vivos y los cambios de temperatura. Hacen tres cosas: <b>erosión</b> (arrancar), <b>transporte</b> (llevar) y <b>sedimentación</b> (depositar).</li></ul>
+      <p class="ojo"><b>Meteorización</b> es la rotura de las rocas en su sitio, sin transporte (por ejemplo, el hielo que se mete en las grietas y las abre).</p>`},
+    {h:'5. Formas del relieve', html:`
+      <div class="tabla"><table>
+        <tr><th>Formas</th><th>Ejemplos</th></tr>
+        <tr><td><b>Elevadas</b></td><td>Montaña, cordillera, sierra, meseta (llanura alta)</td></tr>
+        <tr><td><b>Llanas o bajas</b></td><td>Llanura, valle, depresión</td></tr>
+        <tr><td><b>De costa</b></td><td>Cabo (tierra que entra en el mar), golfo (mar que entra en la tierra), playa, acantilado, península, istmo</td></tr>
+        <tr><td><b>Creadas por un río</b></td><td>Valle en V, meandro, delta (en la desembocadura)</td></tr>
+      </table></div>`}
+  ],
+  juego:'cie-aula-relieve'
+};
+
+TEMAS['mat-unidades-derivadas'] = { ambito:'cientifico', area:'Matemáticas', clase:9, titulo:'Unidades derivadas: superficie, volumen, capacidad, densidad y velocidad',
+  intro:'Las unidades derivadas se forman combinando las básicas: metros cuadrados, metros cúbicos, kilómetros por hora… Aquí aprendes a usarlas y a pasar de unas a otras.',
+  apartados:[
+    {h:'1. ¿Qué es una unidad derivada?', html:`
+      <p>Es la que se obtiene combinando unidades básicas. Por ejemplo, la velocidad es longitud entre tiempo: <b>m/s</b>.</p>
+      <div class="tabla"><table>
+        <tr><th>Magnitud</th><th>Unidad SI</th><th>Cómo se calcula</th></tr>
+        <tr><td>Superficie</td><td>m²</td><td>largo · ancho</td></tr>
+        <tr><td>Volumen</td><td>m³</td><td>largo · ancho · alto</td></tr>
+        <tr><td>Velocidad</td><td>m/s</td><td>distancia : tiempo</td></tr>
+        <tr><td>Densidad</td><td>kg/m³</td><td>masa : volumen</td></tr>
+      </table></div>`},
+    {h:'2. Superficie (m²)', html:`
+      <p>En superficie cada escalón vale <b>100</b>: para bajar un escalón se multiplica por 100 y para subir se divide entre 100.</p>
+      <p class="ej">km² → hm² → dam² → <b>m²</b> → dm² → cm² → mm²<br>1 m² = 100 dm² = 10 000 cm² · 3 km² = 3 000 000 m²</p>
+      <p><b>Medidas agrarias:</b> 1 hectárea (ha) = 1 hm² = <b>10 000 m²</b>; 1 área = 100 m².</p>
+      <details><summary>Practica: un piso mide 8 m de largo y 9 m de ancho. ¿Cuántos m² tiene? ¿Y cuántos cm²?</summary><p>8 · 9 = <b>72 m²</b> = 72 · 10 000 = <b>720 000 cm²</b>.</p></details>`},
+    {h:'3. Volumen y capacidad', html:`
+      <p>En volumen cada escalón vale <b>1000</b>: 1 m³ = 1000 dm³ = 1 000 000 cm³.</p>
+      <p class="ojo"><b>La relación clave:</b> <b>1 dm³ = 1 litro</b> · 1 cm³ = 1 mL · 1 m³ = 1000 L.</p>
+      <details><summary>Practica: una piscina mide 10 m × 5 m × 2 m. ¿Cuántos litros caben?</summary><p>10 · 5 · 2 = 100 m³ = 100 · 1000 = <b>100 000 L</b>.</p></details>`},
+    {h:'4. Densidad', html:`
+      <p>La <b>densidad</b> dice cuánta masa hay en cada unidad de volumen: <b>d = m : V</b>. Se mide en kg/m³ o en g/cm³.</p>
+      <p class="ej">El agua tiene una densidad de 1 g/cm³ (1000 kg/m³). Lo que tiene menos densidad que el agua flota (aceite, corcho, hielo); lo que tiene más, se hunde (hierro, piedra).</p>
+      <details><summary>Practica: una piedra de 300 g ocupa 120 cm³. ¿Cuál es su densidad? ¿Flota?</summary><p>300 : 120 = <b>2,5 g/cm³</b>. Es mayor que 1, así que <b>se hunde</b>.</p></details>`},
+    {h:'5. Velocidad', html:`
+      <p><b>v = distancia : tiempo</b>. Se usa en km/h (coches) o en m/s (SI).</p>
+      <p class="ojo"><b>Pasar de km/h a m/s:</b> se divide entre <b>3,6</b>. De m/s a km/h: se multiplica por 3,6. 72 km/h = 72 : 3,6 = <b>20 m/s</b>.</p>
+      <details><summary>Practica: un autobús recorre 150 km en 2 horas. ¿A qué velocidad media va? ¿Cuánto tarda en 225 km?</summary><p>150 : 2 = <b>75 km/h</b>. Tiempo = 225 : 75 = <b>3 horas</b>.</p></details>`}
+  ],
+  juego:'mat-unidades-derivadas'
+};
+
+TEMAS['cie-energia-celula'] = { ambito:'cientifico', area:'Ciencias', clase:9, titulo:'La energía interna de la Tierra · La célula y la genética',
+  intro:'Primera parte: volcanes, terremotos y tectónica de placas. Segunda parte: la célula, unidad de vida, y cómo se heredan los caracteres a través del ADN.',
+  apartados:[
+    {h:'1. La tectónica de placas', html:`
+      <p>El calor del interior de la Tierra mueve el manto, y con él las <b>placas tectónicas</b>. En sus bordes pasan las cosas importantes:</p>
+      <div class="tabla"><table>
+        <tr><th>Borde</th><th>Qué pasa</th><th>Ejemplo</th></tr>
+        <tr><td><b>Divergente</b></td><td>Las placas se separan y sale magma: se forma corteza nueva</td><td>Dorsal del Atlántico</td></tr>
+        <tr><td><b>Convergente</b></td><td>Las placas chocan: se forman cordilleras, volcanes y terremotos</td><td>Himalaya, Andes, Béticas</td></tr>
+        <tr><td><b>Transformante</b></td><td>Las placas se deslizan de lado</td><td>Falla de San Andrés</td></tr>
+      </table></div>
+      <p>Andalucía está cerca del choque entre la placa <b>africana</b> y la <b>euroasiática</b>: por eso hay terremotos (sobre todo en Granada) y se formaron las Béticas.</p>`},
+    {h:'2. Volcanes y terremotos', html:`
+      <p><b>Volcán:</b> lugar por donde sale el <b>magma</b> (roca fundida). Cuando sale a la superficie se llama <b>lava</b>. Partes: cámara magmática, chimenea, cráter y cono. En España hay volcanes activos en <b>Canarias</b> (La Palma, 2021).</p>
+      <p><b>Terremoto o seísmo:</b> vibración brusca de la corteza. El punto del interior donde se origina es el <b>hipocentro</b>; el punto de la superficie justo encima, el <b>epicentro</b>. Se miden con el <b>sismógrafo</b>, y su energía con la <b>escala de Richter</b> (magnitud). Si ocurre en el mar puede provocar un <b>tsunami</b>.</p>
+      <p class="ojo"><b>Qué hacer en un terremoto:</b> protegerte bajo una mesa fuerte o junto a un muro de carga, lejos de ventanas; no usar el ascensor; si estás en la calle, alejarte de edificios y cables.</p>`},
+    {h:'3. La célula', html:`
+      <p>La <b>célula</b> es la unidad más pequeña con vida. Todo ser vivo está formado por una (<b>unicelular</b>) o muchas (<b>pluricelular</b>). Partes básicas: <b>membrana</b> (la envuelve), <b>citoplasma</b> (el interior) y <b>material genético</b> (ADN).</p>
+      <div class="tabla"><table>
+        <tr><th>Tipo</th><th>Cómo es</th></tr>
+        <tr><td><b>Procariota</b></td><td>Sin núcleo: el ADN está suelto. Bacterias.</td></tr>
+        <tr><td><b>Eucariota animal</b></td><td>Con núcleo. Sin pared celular ni cloroplastos.</td></tr>
+        <tr><td><b>Eucariota vegetal</b></td><td>Con núcleo, <b>pared celular</b> y <b>cloroplastos</b> (para la fotosíntesis).</td></tr>
+      </table></div>
+      <p>Orgánulos importantes: <b>mitocondrias</b> (producen energía), <b>cloroplastos</b> (fotosíntesis, solo en plantas), <b>ribosomas</b> (fabrican proteínas).</p>`},
+    {h:'4. El ADN, los genes y los cromosomas', html:`
+      <ul><li>El <b>ADN</b> es la molécula que guarda la información para construir y hacer funcionar un ser vivo. Tiene forma de <b>doble hélice</b>.</li>
+      <li>Un <b>gen</b> es un trozo de ADN con la información de un carácter (por ejemplo, el color de los ojos).</li>
+      <li>El ADN se organiza en <b>cromosomas</b>. Las personas tenemos <b>46</b> (23 parejas): la mitad vienen de la madre y la otra mitad del padre.</li>
+      <li>Los cromosomas sexuales: <b>XX</b> mujer, <b>XY</b> hombre.</li></ul>`},
+    {h:'5. La herencia: las leyes de Mendel', html:`
+      <p>Gregor <b>Mendel</b> estudió cómo se heredan los caracteres cruzando guisantes. De cada gen tenemos dos versiones (<b>alelos</b>), una de cada progenitor:</p>
+      <ul><li><b>Dominante</b> (mayúscula, A): se manifiesta aunque solo haya uno.</li>
+      <li><b>Recesivo</b> (minúscula, a): solo se manifiesta si hay dos (aa).</li></ul>
+      <p class="ej">Ojos oscuros (A) dominan sobre claros (a). Padre Aa × madre Aa → hijos: AA, Aa, Aa, aa → 3 de cada 4 con ojos oscuros y 1 de cada 4 con ojos claros.</p>
+      <p><b>Genotipo:</b> los genes que tienes (Aa). <b>Fenotipo:</b> lo que se ve (ojos oscuros). Una <b>mutación</b> es un cambio en el ADN.</p>`}
+  ],
+  juego:'cie-energia-celula'
+};
+
+JUEGOS['mat-racionales'] = { ambito:'cientifico', titulo:'Fracciones y decimales', preguntas:[
+  {q:'En la fracción 3/4, el 4 es el…', op:['Denominador','Numerador','Cociente','Divisor común'], ok:0, ex:'El de abajo: en cuántas partes se divide.'},
+  {q:'3/4 de 200 € son…', op:['150 €','75 €','50 €','600 €'], ok:0, ex:'200 : 4 · 3 = 150.'},
+  {q:'2/5 de 30 personas son…', op:['12','6','15','10'], ok:0, ex:'30 : 5 · 2 = 12.'},
+  {q:'¿Qué fracción es equivalente a 1/2?', op:['5/10','2/3','1/4','3/5'], ok:0, ex:'5/10 = 0,5.'},
+  {q:'12/18 simplificada es…', op:['2/3','3/4','6/8','4/9'], ok:0, ex:'Dividiendo entre 6.'},
+  {q:'2/7 + 3/7 =', op:['5/7','5/14','6/7','1/7'], ok:0, ex:'Mismo denominador: se suman los numeradores.'},
+  {q:'1/2 + 1/3 =', op:['5/6','2/5','2/6','1/6'], ok:0, ex:'3/6 + 2/6 = 5/6.'},
+  {q:'3/4 − 1/6 =', op:['7/12','2/2','1/3','5/12'], ok:0, ex:'9/12 − 2/12.'},
+  {q:'2/3 · 4/5 =', op:['8/15','6/8','10/12','8/8'], ok:0, ex:'En línea: arriba por arriba, abajo por abajo.'},
+  {q:'2/3 : 4/5 =', op:['5/6','8/15','6/20','4/5'], ok:0, ex:'En cruz: 10/12 = 5/6.'},
+  {q:'3/4 en decimal es…', op:['0,75','0,34','1,33','0,43'], ok:0, ex:'3 : 4 = 0,75.'},
+  {q:'1/3 en decimal es…', op:['0,333…','0,3','0,13','3,1'], ok:0, ex:'Periódico puro.'},
+  {q:'0,25 en fracción es…', op:['1/4','2/5','1/25','25/10'], ok:0, ex:'25/100 = 1/4.'},
+  {q:'El 25 % equivale a…', op:['1/4','1/25','2/5','1/2'], ok:0, ex:'25/100.'},
+  {q:'El 20 % de 80 es…', op:['16','20','4','60'], ok:0, ex:'80 · 0,20 = 16.'},
+  {q:'Una chaqueta de 60 € con un 15 % de descuento cuesta…', op:['51 €','45 €','9 €','57 €'], ok:0, ex:'60 · 0,85 = 51.'},
+  {q:'¿Cuál es mayor?', op:['2/3','3/5','1/2','0,6'], ok:0, ex:'2/3 = 0,67.'},
+  {q:'Ordena de menor a mayor: 0,5 · 3/4 · 2/5', op:['2/5 < 0,5 < 3/4','3/4 < 0,5 < 2/5','0,5 < 2/5 < 3/4','2/5 < 3/4 < 0,5'], ok:0, ex:'0,4 < 0,5 < 0,75.'},
+  {q:'Luis cobra 900 € y gasta 1/3 en alquiler. ¿Cuánto paga de alquiler?', op:['300 €','450 €','600 €','270 €'], ok:0, ex:'900 : 3.'},
+  {q:'Un depósito de 80 L está a 3/5. ¿Cuántos litros tiene?', op:['48 L','32 L','24 L','53 L'], ok:0, ex:'80 : 5 · 3.'},
+  {q:'1/6 en decimal es un decimal…', op:['Periódico mixto','Exacto','Periódico puro','Entero'], ok:0, ex:'0,1666…'},
+  {q:'Los números racionales son los que…', op:['Se pueden escribir como fracción','Solo son negativos','No tienen decimales','Son solo enteros'], ok:0, ex:'Enteros, fracciones y decimales exactos o periódicos.'},
+  {q:'El último paso al resolver un problema es…', op:['Comprobar y contestar con una frase','Leer el enunciado','Subrayar los datos','Elegir la operación'], ok:0, ex:'Con las unidades.'},
+  {q:'La mitad de un cuarto es…', op:['1/8','1/6','2/4','1/2'], ok:0, ex:'1/2 · 1/4 = 1/8.'},
+  {q:'5 en forma de fracción es…', op:['5/1','1/5','5/5','0/5'], ok:0, ex:'Todo entero es una fracción de denominador 1.'}
+]};
+
+JUEGOS['cie-biodiversidad-tic'] = { ambito:'cientifico', titulo:'Biodiversidad · Hardware y software', preguntas:[
+  {q:'Las tres funciones vitales son…', op:['Nutrición, relación y reproducción','Comer, dormir y andar','Respirar, crecer y morir','Nacer, crecer y reproducirse'], ok:0, ex:'Las realizan todos los seres vivos.'},
+  {q:'Un ser autótrofo…', op:['Fabrica su propio alimento','Come otros seres vivos','Vive de restos','No se alimenta'], ok:0, ex:'Por la fotosíntesis: las plantas.'},
+  {q:'Las bacterias pertenecen al reino…', op:['Moneras','Hongos','Protoctistas','Plantas'], ok:0, ex:'Unicelulares sin núcleo.'},
+  {q:'Las setas y los mohos pertenecen al reino…', op:['Hongos','Plantas','Moneras','Animales'], ok:0, ex:'No hacen la fotosíntesis.'},
+  {q:'Las algas pertenecen al reino…', op:['Protoctistas','Plantas','Hongos','Moneras'], ok:0, ex:'Con los protozoos.'},
+  {q:'Los animales con columna vertebral son…', op:['Vertebrados','Invertebrados','Moluscos','Artrópodos'], ok:0, ex:'Mamíferos, aves, reptiles, anfibios, peces.'},
+  {q:'¿Cuál es un invertebrado?', op:['Araña','Lagarto','Sardina','Rana'], ok:0, ex:'Arácnido.'},
+  {q:'La biodiversidad es…', op:['La variedad de seres vivos de un lugar','El número de personas','Un tipo de clima','Un parque natural'], ok:0, ex:'Hay que protegerla.'},
+  {q:'Una amenaza para la biodiversidad es…', op:['La destrucción de hábitats','Los espacios protegidos','El reciclaje','Las leyes ambientales'], ok:0, ex:'También contaminación, cambio climático e invasoras.'},
+  {q:'Un animal en peligro típico de Andalucía es…', op:['El lince ibérico','El canguro','El oso polar','El pingüino'], ok:0, ex:'Doñana y Sierra Morena.'},
+  {q:'Doñana es…', op:['Un espacio natural protegido','Una cordillera','Un río','Un tipo de árbol'], ok:0, ex:'Parque nacional entre Huelva, Sevilla y Cádiz.'},
+  {q:'El hardware es…', op:['La parte física del ordenador','Los programas','Internet','Las contraseñas'], ok:0, ex:'Lo que se puede tocar.'},
+  {q:'El software es…', op:['Los programas','La pantalla','El teclado','El disco duro'], ok:0, ex:'Lo que no se toca.'},
+  {q:'El «cerebro» del ordenador es…', op:['El procesador (CPU)','El ratón','La impresora','El altavoz'], ok:0, ex:'Hace los cálculos.'},
+  {q:'El teclado es un periférico de…', op:['Entrada','Salida','Almacenamiento','Procesamiento'], ok:0, ex:'Mete información.'},
+  {q:'La impresora es un periférico de…', op:['Salida','Entrada','Memoria','Red'], ok:0, ex:'Saca información.'},
+  {q:'Una pantalla táctil es un periférico de…', op:['Entrada y salida','Solo entrada','Solo salida','Almacenamiento'], ok:0, ex:'Muestra y recibe.'},
+  {q:'¿Qué sirve para guardar datos?', op:['Un pendrive','Un micrófono','Unos altavoces','Un ratón'], ok:0, ex:'También disco duro, SSD o la nube.'},
+  {q:'1 byte son…', op:['8 bits','10 bits','1000 bits','2 bits'], ok:0, ex:'La unidad básica de información.'},
+  {q:'¿Qué es mayor?', op:['1 GB','1 MB','1 KB','1 byte'], ok:0, ex:'byte < KB < MB < GB < TB.'},
+  {q:'Android, Windows e iOS son…', op:['Sistemas operativos','Navegadores','Procesadores de texto','Virus'], ok:0, ex:'El programa básico del aparato.'},
+  {q:'Chrome es un…', op:['Navegador','Sistema operativo','Antivirus','Procesador'], ok:0, ex:'Sirve para entrar en internet.'},
+  {q:'Un programa que se puede usar, copiar y modificar libremente es…', op:['Software libre','Software propietario','Hardware','Un periférico'], ok:0, ex:'Como Linux o LibreOffice.'},
+  {q:'Excel es una…', op:['Hoja de cálculo','Red social','Base de datos de imágenes','Presentación'], ok:0, ex:'Para tablas y cálculos.'}
+]};
+
+JUEGOS['mat-si-unidades'] = { ambito:'cientifico', titulo:'El Sistema Internacional', preguntas:[
+  {q:'La unidad de longitud del SI es…', op:['El metro','El kilómetro','El centímetro','La milla'], ok:0, ex:'Símbolo m.'},
+  {q:'La unidad de masa del SI es…', op:['El kilogramo','El gramo','La tonelada','La libra'], ok:0, ex:'Símbolo kg.'},
+  {q:'La unidad de tiempo del SI es…', op:['El segundo','El minuto','La hora','El día'], ok:0, ex:'Símbolo s.'},
+  {q:'La unidad de temperatura del SI es…', op:['El kelvin','El grado Celsius','El grado Fahrenheit','El julio'], ok:0, ex:'Símbolo K.'},
+  {q:'«Kilo» significa…', op:['1000','100','10','0,001'], ok:0, ex:'1 km = 1000 m.'},
+  {q:'«Mili» significa…', op:['0,001','1000','0,01','0,1'], ok:0, ex:'1 mm = 0,001 m.'},
+  {q:'«Centi» significa…', op:['0,01','100','0,1','0,001'], ok:0, ex:'1 cm = 0,01 m.'},
+  {q:'3,5 km son…', op:['3500 m','350 m','35 m','35 000 m'], ok:0, ex:'× 1000.'},
+  {q:'250 cm son…', op:['2,5 m','25 m','0,25 m','2500 m'], ok:0, ex:': 100.'},
+  {q:'750 g son…', op:['0,75 kg','7,5 kg','75 kg','0,075 kg'], ok:0, ex:': 1000.'},
+  {q:'1,5 L son…', op:['1500 mL','150 mL','15 mL','15 000 mL'], ok:0, ex:'× 1000.'},
+  {q:'4,2 km en metros:', op:['4200 m','420 m','42 m','42 000 m'], ok:0, ex:'× 1000.'},
+  {q:'3200 g en kilogramos:', op:['3,2 kg','32 kg','0,32 kg','320 kg'], ok:0, ex:': 1000.'},
+  {q:'1 hora tiene…', op:['3600 segundos','100 segundos','600 segundos','1000 segundos'], ok:0, ex:'60 · 60.'},
+  {q:'1,5 horas son…', op:['1 h 30 min','1 h 50 min','1 h 15 min','150 min'], ok:0, ex:'0,5 h = 30 min.'},
+  {q:'2 h 15 min son…', op:['135 min','215 min','125 min','120 min'], ok:0, ex:'2 · 60 + 15.'},
+  {q:'3 min 20 s son…', op:['200 s','320 s','180 s','230 s'], ok:0, ex:'3 · 60 + 20.'},
+  {q:'25 °C en kelvin son…', op:['298 K','248 K','25 K','273 K'], ok:0, ex:'K = °C + 273.'},
+  {q:'0 °C en kelvin son…', op:['273 K','0 K','100 K','−273 K'], ok:0, ex:'El agua se congela.'},
+  {q:'El cero absoluto es…', op:['0 K = −273 °C','0 °C','−100 °C','273 °C'], ok:0, ex:'La temperatura más baja posible.'},
+  {q:'¿Cómo se escribe bien?', op:['5 km','5 kms.','5 Km.','5 KM'], ok:0, ex:'Sin punto ni plural, en minúscula.'},
+  {q:'3,476 redondeado a las centésimas es…', op:['3,48','3,47','3,5','3,4'], ok:0, ex:'La siguiente cifra (6) es 5 o más: se sube.'},
+  {q:'Una magnitud es…', op:['Algo que se puede medir','Una unidad','Un instrumento','Un número negativo'], ok:0, ex:'Longitud, masa, tiempo…'},
+  {q:'Para pasar de m a cm se…', op:['Multiplica por 100','Divide entre 100','Multiplica por 10','Divide entre 1000'], ok:0, ex:'Dos escalones hacia abajo.'}
+]};
+
+JUEGOS['cie-aula-relieve'] = { ambito:'cientifico', titulo:'Aula en casa · El relieve', preguntas:[
+  {q:'Google Drive y OneDrive sirven para…', op:['Guardar archivos en la nube','Hacer videollamadas','Editar fotos','Navegar'], ok:0, ex:'Y compartirlos.'},
+  {q:'Google Meet, Zoom y Teams sirven para…', op:['Hacer videollamadas','Escribir textos','Guardar fotos','Calcular'], ok:0, ex:'Clases y reuniones a distancia.'},
+  {q:'Un archivo que se envía con un correo se llama…', op:['Adjunto','Asunto','Destinatario','Firma'], ok:0, ex:'Se adjunta con el clip.'},
+  {q:'El phishing es…', op:['Un mensaje falso para robar datos','Un antivirus','Un tipo de cable','Una red social'], ok:0, ex:'Suplanta a bancos o empresas.'},
+  {q:'Una buena contraseña es…', op:['Larga y distinta para cada servicio','Tu fecha de nacimiento','123456','La misma para todo'], ok:0, ex:'Y nunca se comparte.'},
+  {q:'La huella digital es…', op:['El rastro que dejas en internet','Un antivirus','Un tipo de pantalla','La contraseña'], ok:0, ex:'Lo que publicas queda.'},
+  {q:'Una fuente fiable en internet suele…', op:['Tener autor y fecha y ser de un organismo conocido','No decir quién la escribe','Tener muchos anuncios','Pedir tus datos'], ok:0, ex:'Compara varias fuentes.'},
+  {q:'La capa exterior de la Tierra es…', op:['La corteza','El manto','El núcleo','La atmósfera'], ok:0, ex:'La más fina.'},
+  {q:'La capa intermedia de la Tierra es…', op:['El manto','El núcleo','La corteza','La litosfera'], ok:0, ex:'Roca muy caliente.'},
+  {q:'El núcleo de la Tierra está formado sobre todo por…', op:['Hierro y níquel','Agua y sal','Arena','Aire'], ok:0, ex:'A más de 5000 °C.'},
+  {q:'La litosfera está rota en…', op:['Placas tectónicas','Continentes fijos','Ríos','Capas de hielo'], ok:0, ex:'Que se mueven unos cm al año.'},
+  {q:'Las fuerzas internas de la Tierra…', op:['Construyen el relieve','Lo desgastan','No existen','Solo actúan en el mar'], ok:0, ex:'Montañas, volcanes, terremotos.'},
+  {q:'El agua, el viento y el hielo son agentes…', op:['Externos','Internos','Volcánicos','Tectónicos'], ok:0, ex:'Desgastan el relieve.'},
+  {q:'Arrancar materiales del relieve se llama…', op:['Erosión','Sedimentación','Transporte','Meteorización'], ok:0, ex:'Erosión → transporte → sedimentación.'},
+  {q:'Depositar los materiales se llama…', op:['Sedimentación','Erosión','Transporte','Plegamiento'], ok:0, ex:'Por ejemplo en un delta.'},
+  {q:'Romper las rocas en su sitio, sin transporte, es la…', op:['Meteorización','Sedimentación','Erosión','Tectónica'], ok:0, ex:'Por ejemplo, el hielo en las grietas.'},
+  {q:'Una llanura alta es una…', op:['Meseta','Depresión','Bahía','Cordillera'], ok:0, ex:'Como la Meseta Central.'},
+  {q:'Una porción de tierra que entra en el mar es un…', op:['Cabo','Golfo','Valle','Istmo'], ok:0, ex:'Golfo es al revés.'},
+  {q:'Una parte de mar que entra en la tierra es un…', op:['Golfo','Cabo','Delta','Acantilado'], ok:0, ex:'Golfo de Cádiz.'},
+  {q:'La curva que hace un río en su curso bajo es un…', op:['Meandro','Delta','Cabo','Acantilado'], ok:0, ex:'Por la poca pendiente.'},
+  {q:'La desembocadura de un río en forma de triángulo es un…', op:['Delta','Estuario','Meandro','Golfo'], ok:0, ex:'Delta del Ebro.'},
+  {q:'Una costa alta y cortada en vertical es un…', op:['Acantilado','Playa','Golfo','Valle'], ok:0, ex:'Erosionada por las olas.'}
+]};
+
+JUEGOS['mat-unidades-derivadas'] = { ambito:'cientifico', titulo:'Unidades derivadas', preguntas:[
+  {q:'La unidad de superficie del SI es…', op:['m²','m','m³','L'], ok:0, ex:'Metro cuadrado.'},
+  {q:'La unidad de volumen del SI es…', op:['m³','m²','L','kg'], ok:0, ex:'Metro cúbico.'},
+  {q:'En superficie, cada escalón vale…', op:['100','10','1000','60'], ok:0, ex:'m² → dm²: × 100.'},
+  {q:'En volumen, cada escalón vale…', op:['1000','100','10','60'], ok:0, ex:'m³ → dm³: × 1000.'},
+  {q:'1 m² son…', op:['10 000 cm²','100 cm²','1000 cm²','10 cm²'], ok:0, ex:'Dos escalones de 100.'},
+  {q:'1 hectárea son…', op:['10 000 m²','100 m²','1000 m²','1 km²'], ok:0, ex:'1 ha = 1 hm².'},
+  {q:'Un piso de 8 m × 9 m tiene…', op:['72 m²','17 m²','72 m','34 m²'], ok:0, ex:'Largo por ancho.'},
+  {q:'1 dm³ equivale a…', op:['1 litro','1 mililitro','10 litros','1000 litros'], ok:0, ex:'La relación clave.'},
+  {q:'1 m³ equivale a…', op:['1000 L','100 L','10 L','1 L'], ok:0, ex:'1 m³ = 1000 dm³.'},
+  {q:'1 cm³ equivale a…', op:['1 mL','1 L','10 mL','1 dL'], ok:0, ex:'Por eso las jeringas van en cm³ o mL.'},
+  {q:'Una piscina de 10 × 5 × 2 m tiene…', op:['100 000 L','100 L','17 000 L','10 000 L'], ok:0, ex:'100 m³ = 100 000 L.'},
+  {q:'La densidad se calcula…', op:['masa : volumen','volumen : masa','masa · volumen','masa + volumen'], ok:0, ex:'d = m : V.'},
+  {q:'La densidad del agua es…', op:['1 g/cm³','10 g/cm³','0,1 g/cm³','100 g/cm³'], ok:0, ex:'1000 kg/m³.'},
+  {q:'Un objeto con densidad menor que el agua…', op:['Flota','Se hunde','Se disuelve','Se evapora'], ok:0, ex:'Corcho, aceite, hielo.'},
+  {q:'Una piedra de 300 g y 120 cm³ tiene una densidad de…', op:['2,5 g/cm³','0,4 g/cm³','36 g/cm³','420 g/cm³'], ok:0, ex:'300 : 120.'},
+  {q:'La velocidad se calcula…', op:['distancia : tiempo','tiempo : distancia','distancia · tiempo','distancia + tiempo'], ok:0, ex:'v = d : t.'},
+  {q:'150 km en 2 horas es una velocidad de…', op:['75 km/h','300 km/h','152 km/h','148 km/h'], ok:0, ex:'150 : 2.'},
+  {q:'A 75 km/h, 225 km se recorren en…', op:['3 horas','2 horas','4 horas','300 horas'], ok:0, ex:'t = d : v.'},
+  {q:'Para pasar de km/h a m/s se…', op:['Divide entre 3,6','Multiplica por 3,6','Divide entre 60','Multiplica por 1000'], ok:0, ex:'72 km/h = 20 m/s.'},
+  {q:'72 km/h son…', op:['20 m/s','259 m/s','72 m/s','7,2 m/s'], ok:0, ex:'72 : 3,6.'},
+  {q:'10 m/s son…', op:['36 km/h','10 km/h','2,8 km/h','100 km/h'], ok:0, ex:'10 · 3,6.'},
+  {q:'Una unidad derivada es…', op:['La que combina unidades básicas','La más pequeña','La que no se usa','Una unidad antigua'], ok:0, ex:'m/s, m², kg/m³…'},
+  {q:'3 km² son…', op:['3 000 000 m²','3000 m²','300 m²','30 000 m²'], ok:0, ex:'Tres escalones de 100.'}
+]};
+
+JUEGOS['cie-energia-celula'] = { ambito:'cientifico', titulo:'Energía interna · La célula', preguntas:[
+  {q:'Las placas tectónicas se mueven por…', op:['El calor del interior de la Tierra','El viento','Las mareas','La Luna'], ok:0, ex:'El manto se mueve lentamente.'},
+  {q:'Cuando dos placas chocan se forman…', op:['Cordilleras, volcanes y terremotos','Océanos nuevos','Desiertos','Ríos'], ok:0, ex:'Borde convergente.'},
+  {q:'Cuando dos placas se separan…', op:['Se forma corteza nueva','Se forman montañas','Desaparece el mar','No pasa nada'], ok:0, ex:'Borde divergente: dorsales.'},
+  {q:'Andalucía está cerca del choque entre la placa euroasiática y la…', op:['Africana','Americana','Pacífica','Antártica'], ok:0, ex:'Por eso hay terremotos en Granada.'},
+  {q:'El magma que sale a la superficie se llama…', op:['Lava','Ceniza','Cráter','Roca'], ok:0, ex:'Dentro es magma; fuera, lava.'},
+  {q:'La abertura por donde sale la lava es el…', op:['Cráter','Hipocentro','Epicentro','Manto'], ok:0, ex:'En la parte de arriba del volcán.'},
+  {q:'En España hay volcanes activos en…', op:['Canarias','Galicia','Madrid','Baleares'], ok:0, ex:'La Palma, 2021.'},
+  {q:'El punto del interior donde se origina un terremoto es el…', op:['Hipocentro','Epicentro','Cráter','Núcleo'], ok:0, ex:'El epicentro está en la superficie.'},
+  {q:'El punto de la superficie justo encima del origen del terremoto es el…', op:['Epicentro','Hipocentro','Manto','Sismógrafo'], ok:0, ex:'Donde más se nota.'},
+  {q:'Los terremotos se registran con el…', op:['Sismógrafo','Barómetro','Termómetro','Telescopio'], ok:0, ex:'Y se miden en la escala de Richter.'},
+  {q:'Un terremoto en el mar puede provocar un…', op:['Tsunami','Tornado','Volcán','Huracán'], ok:0, ex:'Ola gigante.'},
+  {q:'Durante un terremoto debes…', op:['Protegerte bajo una mesa fuerte, lejos de ventanas','Usar el ascensor','Asomarte a la ventana','Correr por las escaleras'], ok:0, ex:'Y alejarte de edificios si estás en la calle.'},
+  {q:'La unidad más pequeña con vida es…', op:['La célula','El átomo','El órgano','El tejido'], ok:0, ex:'Todos los seres vivos tienen células.'},
+  {q:'Una célula sin núcleo es…', op:['Procariota','Eucariota','Vegetal','Animal'], ok:0, ex:'Como las bacterias.'},
+  {q:'Solo las células vegetales tienen…', op:['Pared celular y cloroplastos','Membrana','Núcleo','Citoplasma'], ok:0, ex:'Para la fotosíntesis.'},
+  {q:'Los orgánulos que producen energía son las…', op:['Mitocondrias','Paredes','Vacuolas','Membranas'], ok:0, ex:'Respiración celular.'},
+  {q:'El ADN tiene forma de…', op:['Doble hélice','Círculo','Estrella','Cubo'], ok:0, ex:'Como una escalera retorcida.'},
+  {q:'Un gen es…', op:['Un trozo de ADN con la información de un carácter','Una célula','Un órgano','Una proteína del músculo'], ok:0, ex:'Por ejemplo, el color de ojos.'},
+  {q:'Las personas tenemos…', op:['46 cromosomas','23 cromosomas','48 cromosomas','12 cromosomas'], ok:0, ex:'23 parejas.'},
+  {q:'Los cromosomas sexuales de un hombre son…', op:['XY','XX','YY','X'], ok:0, ex:'Mujer: XX.'},
+  {q:'Las leyes de la herencia las descubrió…', op:['Mendel','Darwin','Newton','Einstein'], ok:0, ex:'Con guisantes.'},
+  {q:'Un alelo dominante (A)…', op:['Se manifiesta aunque solo haya uno','Solo se manifiesta si hay dos','No se manifiesta nunca','Es siempre una enfermedad'], ok:0, ex:'El recesivo necesita aa.'},
+  {q:'Padre Aa × madre Aa: ¿qué proporción de hijos muestra el carácter recesivo?', op:['1 de cada 4','La mitad','3 de cada 4','Ninguno'], ok:0, ex:'Solo los aa.'},
+  {q:'Lo que se ve de un ser vivo (ojos oscuros) es el…', op:['Fenotipo','Genotipo','Cromosoma','Alelo'], ok:0, ex:'El genotipo son los genes (Aa).'},
+  {q:'Un cambio en el ADN se llama…', op:['Mutación','Herencia','Fenotipo','Célula'], ok:0, ex:'Puede ser beneficioso, neutro o perjudicial.'}
 ]};
 
 /* ===== DIBUJOS DE LAS DIAPOSITIVAS ===== */

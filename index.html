@@ -606,6 +606,9 @@ const AGENDA = {
 };
 
 /* Temario: s = lunes de la semana de clase (AAAA-MM-DD). a / b = contenidos */
+/* ===== TUTORÍAS: enlace de la página de reservas de Microsoft Bookings. Mientras esté vacío, la pestaña no aparece. ===== */
+const TUTORIAS_URL = '';
+
 const AMBITOS = [
   { id:'comunicacion', c:'--com', ico:'com', nombre:'Comunicación', sub:'Lengua e Inglés',
     intro:'Lengua castellana y Literatura + Inglés, para preparar la prueba libre de ESO.',
@@ -687,6 +690,9 @@ const AMBITOS = [
   { id:'orientacion', c:'--ori', ico:'ori', nombre:'Recursos', sub:'Prueba libre, empleo, digitalización y herramientas',
     intro:'La prueba libre, trámites, empleo, qué hacer después de la ESO, digitalización y herramientas útiles.',
     secciones:[
+      ...(TUTORIAS_URL ? [{ nombre:'Tutorías', info:'<b>¿Quieres hablar a solas con una profesional de la escuela?</b> Pide una tutoría individual: para organizar tu estudio, resolver dudas sobre la prueba, hablar de tu futuro o de cualquier cosa que te preocupe. Elige el día y la hora entre los huecos libres y escribe tu nombre, tu correo y tu teléfono. Te llegará un correo de confirmación y un recordatorio el día antes. Si al final no puedes ir, cancélala desde ese mismo correo para dejar el hueco a otra persona.', items:[
+        {tipo:'enlace', url:TUTORIAS_URL, titulo:'Pedir una tutoría', desc:'Elige día y hora entre los huecos libres'}
+      ]}] : []),
       { nombre:'Prueba libre', info:'<b>Prueba para el título de Graduado en ESO (mayores de 18 años).</b> Aquí tienes la información oficial de la Junta de Andalucía: exámenes de años anteriores con soluciones, contenidos para preparar cada ámbito, fechas, inscripción y dudas frecuentes.', items:[
         {tipo:'guia', guia:'inscripcion', titulo:'Cómo inscribirte en la prueba', desc:'Paso a paso, qué necesitas y cuándo'},
         ...LINKS_EXAMEN,

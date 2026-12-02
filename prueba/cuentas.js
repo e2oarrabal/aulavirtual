@@ -709,22 +709,22 @@ function normTel(t){
 }
 function mensajeAcceso(nombre, usuario, pass){
   const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
-  return `¡Hola, ${nombre.split(' ')[0]}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal.
+  return `¡Hola, ${nombre.split(' ')[0]}! 👋️ Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal.
 
-🔗 ${url}
-👤 Usuario: *${usuario}*
-🔑 Contraseña: *${pass}*
+🔗️ ${url}
+👤️ Usuario: *${usuario}*
+🔑️ Contraseña: *${pass}*
 
 Solo tienes que escribirlos la primera vez; después el aula te recuerda.
 
-✅ *Si ya tienes el Aula Virtual instalada*, no hace falta hacer nada más: ábrela y te pedirá estos datos.
+✅️ *Si ya tienes el Aula Virtual instalada*, no hace falta hacer nada más: ábrela y te pedirá estos datos.
 
-📲 *Si todavía no la tienes, instálala en tu móvil como una app:*
+📲️ *Si todavía no la tienes, instálala en tu móvil como una app:*
 • *Android:* abre el enlace en Chrome → menú ⋮ (arriba a la derecha) → «Instalar aplicación» o «Añadir a pantalla de inicio».
 • *iPhone:* abre el enlace en Safari → botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».
 • *Ordenador:* abre el enlace en Chrome y pulsa el icono de instalar en la barra de direcciones.
 
-🔔 Al entrar, pulsa «Activar avisos» para enterarte de las clases, los cambios de calendario y tus tutorías.
+🔔️ Al entrar, pulsa «Activar avisos» para enterarte de las clases, los cambios de calendario y tus tutorías.
 
 Cualquier duda, pregúntanos. ¡Nos vemos en clase!`;
 }
@@ -743,11 +743,11 @@ const waEnlace = (tel, txt) => 'https://wa.me/' + normTel(tel) + '?text=' + enco
 function mensajeCita(nombre, c, cancelada){
   const n = nombre.split(' ')[0];
   if (cancelada) return `¡Hola, ${n}! Te escribimos de la Escuela de Segunda Oportunidad de Arrabal: hemos tenido que *cancelar tu tutoría* del ${fCita(c.fecha)}. Te propondremos otra fecha muy pronto. Disculpa las molestias.`;
-  return `¡Hola, ${n}! 📅 Te hemos reservado una *tutoría individual* en la Escuela de Segunda Oportunidad de Arrabal:
+  return `¡Hola, ${n}! 📅️ Te hemos reservado una *tutoría individual* en la Escuela de Segunda Oportunidad de Arrabal:
 
-🗓 *${fCita(c.fecha)}* (${c.dur||30} min)
-📍 ${c.lugar || LUGAR_DEF}${c.nota ? `
-📝 ${c.nota}` : ''}
+📆️ *${fCita(c.fecha)}* (${c.dur||30} min)
+📍️ ${c.lugar || LUGAR_DEF}${c.nota ? `
+📝️ ${c.nota}` : ''}
 
 La tienes también en el *Aula Virtual*, en Mis notas → Mis tutorías, y te avisaremos el día antes. Si no puedes venir, avísanos por aquí, por favor.`;
 }

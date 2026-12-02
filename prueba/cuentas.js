@@ -435,10 +435,30 @@ function citaHTML(c, conBotones){
   return `<div class="cu-cita ${canc?'canc':''} ${pasada?'pas':''}"><b>📅 ${fCita(c.fecha)}</b>${canc?' · <i>cancelada</i>':''}${pasada&&!canc?' · <i>ya pasó</i>':''}
     <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
 }
+/* Las tutorías del alumno se añaden a la agenda de la semana (como «Tu tutoría») */
+const enAgenda = new Set();
+function citasEnAgenda(cs){
+  if (typeof AGENDA === 'undefined') return false;
+  let hay = false;
+  proximas(cs).forEach(c => {
+    if (enAgenda.has(c.id)) return;
+    const dsem = c.fecha.getDay(); if (dsem < 1 || dsem > 5) return;
+    const lun = new Date(c.fecha); lun.setHours(0,0,0,0); lun.setDate(lun.getDate() - (dsem - 1));
+    const k = isoLunes(lun);
+    if (!AGENDA.semanas[k]) AGENDA.semanas[k] = { copia:true, dias: JSON.parse(JSON.stringify(AGENDA.habitual)) };
+    const dias = AGENDA.semanas[k].dias; dias[dsem] = dias[dsem] || [];
+    dias[dsem].push({ h: fHora(c.fecha), t:'Tu tutoría individual', tipo:'tutoria', lugar: (c.lugar || LUGAR_DEF) + (c.nota ? ' · ' + c.nota : '') });
+    dias[dsem].sort((a,b) => String(a.h).localeCompare(String(b.h)));
+    enAgenda.add(c.id); hay = true;
+  });
+  return hay;
+}
 async function bannerCitas(){
   if (!yo || yo.admin) return;
   try{
-    const cs = proximas(await B.citas(yo.usuario)).filter(c => c.fecha - Date.now() < 14*864e5);
+    const todas = await B.citas(yo.usuario);
+    if (citasEnAgenda(todas) && document.getElementById('agenda') && typeof pintarAgenda === 'function') pintarAgenda();
+    const cs = proximas(todas).filter(c => c.fecha - Date.now() < 14*864e5);
     const app = appEl(); if (!cs.length || !app || app.querySelector('.cu-citas-b') || !app.querySelector('.cu-bar')) return;
     const c = cs[0], manana = new Date(); manana.setDate(manana.getDate()+1);
     const cuando = c.fecha.toDateString() === new Date().toDateString() ? 'Hoy' : c.fecha.toDateString() === manana.toDateString() ? 'Mañana' : 'Tienes tutoría el';

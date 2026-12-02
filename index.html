@@ -349,6 +349,13 @@ body.con-visor{overflow:hidden}
 .ag-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .ag{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--e2o) 8%,var(--surface));border-left:4px solid var(--e2o)}
 .ag.extra{background:color-mix(in srgb,var(--brand) 10%,var(--surface));border-left-color:var(--brand)}
+.ag.tutoria{background:color-mix(in srgb,#16357F 9%,var(--surface));border-left-color:#16357F}
+.ag.tutoria .ag-tag{color:#16357F}
+.tut-card{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#16357F,#2C55C8);box-shadow:0 6px 18px rgba(22,53,127,.25)}
+.tut-card .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:rgba(255,255,255,.18)}
+.tut-card b{display:block;font-size:16px;line-height:1.25}
+.tut-card small{display:block;font-size:13px;opacity:.88;margin-top:3px}
+.tut-card .go{margin-left:auto;font-size:26px;opacity:.8}
 .ag.taller{border-left-color:var(--soc);background:color-mix(in srgb,var(--soc) 8%,var(--surface))}
 .ag-h{flex:none;font-weight:700;font-size:14px;min-width:92px;font-variant-numeric:tabular-nums}
 .ag-t{display:flex;flex-direction:column;min-width:0}
@@ -4214,7 +4221,7 @@ function pintarAgenda(diaSel){
     return `<button class="dia" data-d="${i+1}" aria-pressed="${i+1===sel}"><small>${n.slice(0,3)}</small><b>${d.getDate()}</b><i class="${extra?'ex':tiene?'si':''}"></i></button>`; }).join('');
   const box = document.getElementById('agenda'); if (!box) return;
   box.innerHTML = `<div class="ag-nav"><button class="ag-flecha" id="ag-ant" aria-label="Semana anterior">‹</button>
-      <span><b>Semana del ${rango}</b>${AG_OFF===0?'<small>Esta semana</small>':AG_OFF<0?'<small>Semana pasada</small>':'<small>Próximamente</small>'}${!sem?'<small>Horario habitual</small>':''}</span>
+      <span><b>Semana del ${rango}</b>${AG_OFF===0?'<small>Esta semana</small>':AG_OFF<0?'<small>Semana pasada</small>':'<small>Próximamente</small>'}${!sem||sem.copia?'<small>Horario habitual</small>':''}</span>
       <button class="ag-flecha" id="ag-sig" aria-label="Semana siguiente">›</button></div>
     ${AGENDA.aviso ? `<p class="ag-nota">${esc(AGENDA.aviso)}</p>` : ''}${sem && sem.nota ? `<p class="ag-nota">${esc(sem.nota)}</p>` : ''}
     <div class="dias">${chips}</div><div class="ag-list" id="aglist"></div>
@@ -4250,6 +4257,7 @@ function home(){
     <section class="hero"><p>Semana del ${hoyL.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][hoyL.getMonth()]}</p>
       <h1>¿Qué toca estudiar hoy?</h1><span class="pill">Prueba libre de ESO · Curso 2026-2027</span></section>
     ${agendaHTML()}
+    ${TUTORIAS_URL ? `<a class="tut-card" href="${TUTORIAS_URL}" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>¿Quieres hablar con nosotras? Pide una tutoría</b><small>Elige día y hora para una tutoría individual</small></span><span class="go">›</span></a>` : ''}
     </div><div class="hg-b">
     ${sem ? `<div class="sec-t"><h2>Esta semana en clase</h2><span class="desliza">Desliza →</span></div><div class="semana">${sem}</div>` : ''}
     </div></div>

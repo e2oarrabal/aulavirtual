@@ -1,7 +1,9 @@
 /* Cuentas del Aula Virtual: inicio de sesión, registro de accesos, notas, «Mis notas» y panel del profe.
    Se carga solo en la versión con usuarios. Usa Firebase (Auth + Firestore) o, para pruebas locales, un simulador (window.AULA_MOCK). */
 (function(){
-const ADMIN = 'e2oarrabalmalaga@gmail.com';
+const PROFES = ['e2oarrabalmalaga@gmail.com', 'a.martinez@arrabalempleo.org'];
+const ADMIN = PROFES[0];
+const esProfe = email => PROFES.includes(String(email||'').toLowerCase());
 const DOM = 'alumnos.aula-e2o.es';
 const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 
@@ -44,7 +46,7 @@ function backendFirebase(){
     estado(cb){
       auth.onAuthStateChanged(async u => {
         if (!u){ const m = aviso; aviso = null; return cb(null, m); }
-        if ((u.email||'').toLowerCase() === ADMIN) return cb({ admin:true, nombre:'Profe', email:u.email });
+        if (esProfe(u.email)) return cb({ admin:true, nombre:'Profe', email:u.email });
         try{
           const q = await db.collection('alumnos').where('uid','==',u.uid).where('activo','==',true).limit(1).get();
           if (q.empty) throw new Error('sin-alta');
@@ -71,6 +73,9 @@ function backendFirebase(){
     },
     latido(min){ if (visita) return visita.update({ ultimo: TS(), min }); },
     guardarIntento(u, o){ return col(u).collection('intentos').add({ ...o, fecha: TS() }); },
+    async citas(u){ const q = await col(u).collection('citas').orderBy('fecha').get(); return q.docs.map(d => ({ id:d.id, ...d.data(), fecha: fecha(d.data().fecha) })); },
+    crearCita(u, c){ return col(u).collection('citas').add({ ...c, estado:'activa', creada: TS(), creadaPor: (auth.currentUser||{}).email || '' }); },
+    cancelarCita(u, id){ return col(u).collection('citas').doc(id).update({ estado:'cancelada', cancelada: TS() }); },
     async activarAvisos(u){
       const reg = await navigator.serviceWorker.register(window.AULA_SW_AVISOS || 'sw-avisos.js', { scope: './' });
       await navigator.serviceWorker.ready;
@@ -120,7 +125,7 @@ function backendSimulado(){
   const guarda = () => localStorage.setItem(K, JSON.stringify(S));
   const fix = o => { for (const k of ['fecha','inicio','ultimo','ultimoAcceso','creado']) if (o[k]) o[k] = new Date(o[k]); return o; };
   let cbE = null, visita = null;
-  const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (u === ADMIN) return cbE({ admin:true, nombre:'Profe', email:u });
+  const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (esProfe(u)) return cbE({ admin:true, nombre:'Profe', email:u });
     const a = Object.entries(S.alumnos).find(([k,v]) => v.email === u && v.activo); if (!a) { S.sesion = null; guarda(); return cbE(null, 'Tu usuario ya no está activo. Habla con tu profe.'); }
     cbE({ admin:false, usuario:a[0], nombre:a[1].nombre }); };
   const espera = () => new Promise(r => setTimeout(r, 120));
@@ -128,12 +133,15 @@ function backendSimulado(){
     estado(cb){ cbE = cb; setTimeout(avisa, 100); },
     async entrar(usuario, pass){ await espera(); let email = usuario.trim();
       if (!email.includes('@')){ const a = S.alumnos[normUsuario(usuario)]; if (!a) { const e = new Error(); e.code = 'nouser'; throw e; } email = a.email; }
-      if (email === ADMIN ? pass !== 'admin123' : (S.cuentas[email] !== pass)) { const e = new Error(); e.code = 'auth/invalid-credential'; throw e; }
+      if (esProfe(email) ? pass !== 'admin123' : (S.cuentas[email] !== pass)) { const e = new Error(); e.code = 'auth/invalid-credential'; throw e; }
       S.sesion = email; guarda(); avisa(); },
     async salir(){ S.sesion = null; guarda(); avisa(); },
     async visitaInicio(u){ const a = S.alumnos[u]; a.accesos = (a.accesos||0)+1; a.ultimoAcceso = new Date(); a.visitas = a.visitas || []; visita = { inicio:new Date(), ultimo:new Date(), min:0 }; a.visitas.push(visita); guarda(); },
     async latido(min){ if (visita){ visita.ultimo = new Date(); visita.min = min; guarda(); } },
     async activarAvisos(u){ await espera(); S.alumnos[u].avisos = true; guarda(); return 'token-simulado'; },
+    async citas(u){ await espera(); S = lee(); return (S.alumnos[u].citas || []).map((c,i) => fix({ id:String(i), ...c })).sort((a,b)=>a.fecha-b.fecha); },
+    async crearCita(u, c){ await espera(); const a = S.alumnos[u]; (a.citas = a.citas || []).push({ ...c, estado:'activa' }); guarda(); },
+    async cancelarCita(u, id){ await espera(); S.alumnos[u].citas[+id].estado = 'cancelada'; guarda(); },
     async guardarIntento(u, o){ await espera(); const a = S.alumnos[u]; (a.intentos = a.intentos || []).push({ ...o, fecha:new Date() }); guarda(); },
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
@@ -183,6 +191,14 @@ p.cu-av{display:block}
 .cu-aviso{position:relative;background:var(--surface);color:var(--ink);border-left:6px solid #EF7D00;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .cu-aviso p{margin:0;font-size:14.5px}
 .cu-nuevo{float:right;margin-left:8px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:#EF7D00;color:#fff;border-radius:999px;padding:3px 9px}
+.cu-cita{border-left:5px solid #16357F;background:color-mix(in srgb,#16357F 6%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.cu-cita small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cu-cita p{margin:6px 0 0;font-size:14px}
+.cu-cita.canc{opacity:.6;border-left-color:#999}.cu-cita.pas{opacity:.65}
+.cu-cita .cu-btns{margin-top:8px}
+.cu-citas-b{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,#16357F,#2C55C8);border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 4px 14px rgba(22,53,127,.25)}
+.cu-citas-b b{display:block;font-size:15.5px}
+.cu-citas-b span{display:block;font-size:13px;opacity:.9;margin-top:3px}
 .cu-nota{margin:14px auto 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,transparent);font-weight:600}
 .cu-nota a{color:inherit}
 .cu-sec{background:var(--surface);color:var(--ink);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
@@ -367,6 +383,103 @@ async function pintaAviso(){
   if (!visto) localStorage.setItem('aula-aviso-visto', a.id);
 }
 
+
+/* ---------- tutorías ---------- */
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const fCita = d => `${DIAS[d.getDay()]} ${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} a las ${fHora(d)}`;
+const LUGAR_DEF = 'Escuela de Segunda Oportunidad · Arrabal';
+const proximas = cs => cs.filter(c => c.estado !== 'cancelada' && c.fecha.getTime() + (c.dur||30)*60000 > Date.now());
+function icsCita(c, titulo, desc){
+  const z = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const fin = new Date(c.fecha.getTime() + (c.dur||30)*60000);
+  const esc2 = t => String(t||'').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g,'\\n');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aula Virtual E2O//ES','BEGIN:VEVENT','UID:'+Date.now()+'@aula-e2o','DTSTAMP:'+z(new Date()),'DTSTART:'+z(c.fecha),'DTEND:'+z(fin),
+    'SUMMARY:'+esc2(titulo),'LOCATION:'+esc2(c.lugar),'DESCRIPTION:'+esc2(desc),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc2(titulo),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+}
+function outlookCita(c, alumno){
+  const fin = new Date(c.fecha.getTime() + (c.dur||30)*60000);
+  const q = new URLSearchParams({ path:'/calendar/action/compose', rru:'addevent', subject:'Tutoría: ' + alumno, startdt:c.fecha.toISOString(), enddt:fin.toISOString(), location:c.lugar||'', body:c.nota||'' });
+  return 'https://outlook.office.com/calendar/0/deeplink/compose?' + q.toString();
+}
+function citaHTML(c, conBotones){
+  const canc = c.estado === 'cancelada', pasada = c.fecha.getTime() + (c.dur||30)*60000 < Date.now();
+  return `<div class="cu-cita ${canc?'canc':''} ${pasada?'pas':''}"><b>📅 ${fCita(c.fecha)}</b>${canc?' · <i>cancelada</i>':''}${pasada&&!canc?' · <i>ya pasó</i>':''}
+    <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
+}
+async function bannerCitas(){
+  if (!yo || yo.admin) return;
+  try{
+    const cs = proximas(await B.citas(yo.usuario)).filter(c => c.fecha - Date.now() < 14*864e5);
+    const app = appEl(); if (!cs.length || !app || app.querySelector('.cu-citas-b') || !app.querySelector('.cu-bar')) return;
+    const c = cs[0], manana = new Date(); manana.setDate(manana.getDate()+1);
+    const cuando = c.fecha.toDateString() === new Date().toDateString() ? 'Hoy' : c.fecha.toDateString() === manana.toDateString() ? 'Mañana' : 'Tienes tutoría el';
+    app.querySelector('.cu-bar').insertAdjacentHTML('afterend', `<a class="cu-citas-b" href="#notas"><b>${cuando === 'Tienes tutoría el' ? '📅 Tienes tutoría el ' + fCita(c.fecha) : '⏰ ' + cuando + ' tienes tutoría a las ' + fHora(c.fecha)}</b><span>${h(c.lugar||LUGAR_DEF)}${cs.length>1?` · y ${cs.length-1} más`:''} · Ver mis tutorías ›</span></a>`);
+  }catch(e){ console.warn('citas', e); }
+}
+async function seccionCitasAlumno(){
+  try{
+    const cs = await B.citas(yo.usuario), pr = proximas(cs);
+    const el = $('#cu-mis-citas'); if (!el) return;
+    el.innerHTML = `<h2>Mis tutorías</h2>` + (pr.length ? pr.map(c => citaHTML(c, `<div class="cu-btns"><a class="cu-btn sec" href="${icsCita(c, 'Tutoría en la E2O', c.nota||'')}" download="tutoria.ics">Añadir a mi calendario</a></div>`)).join('')
+      : '<p class="cu-vacio">No tienes ninguna tutoría próxima. Si quieres una, pídela en Recursos → Tutorías.</p>');
+  }catch(e){ console.warn(e); const el = $('#cu-mis-citas'); if (el) el.remove(); }
+}
+function formCita(destino, alumnos, fijo){
+  const hoy = new Date(); const lugar = (() => { try{ return localStorage.getItem('aula-lugar') || LUGAR_DEF; }catch(e){ return LUGAR_DEF; } })();
+  destino.innerHTML = `<form class="cu-form" id="fc">
+    ${fijo ? '' : `<label><span>Alumno/a</span><select id="fc-a" required style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option value="">Elige…</option>${alumnos.filter(a=>a.activo).map(a=>`<option value="${h(a.usuario)}">${h(a.nombre)}</option>`).join('')}</select></label>`}
+    <div style="display:flex;gap:10px"><label style="flex:1"><span>Día</span><input id="fc-d" type="date" required min="${hoy.toISOString().slice(0,10)}"></label><label style="flex:1"><span>Hora</span><input id="fc-h" type="time" required step="300"></label></div>
+    <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
+    <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
+    <label><span>Nota para el alumno (opcional)</span><input id="fc-n" placeholder="Por ejemplo: trae tu DNI"></label>
+    <div class="cu-btns" style="margin:0"><button class="cu-btn">Guardar y avisar</button><button type="button" class="cu-btn sec" id="fc-x">Cancelar</button></div>
+    <p class="cu-msg" id="fc-msg"></p></form>`;
+  $('#fc-x').onclick = () => { destino.innerHTML = ''; };
+  $('#fc').onsubmit = async e => {
+    e.preventDefault();
+    const u = fijo ? fijo.usuario : $('#fc-a').value, a = fijo || alumnos.find(x => x.usuario === u), msg = $('#fc-msg');
+    const [Y,M,D] = $('#fc-d').value.split('-').map(Number), [hh,mm] = $('#fc-h').value.split(':').map(Number);
+    if (!u || !Y || isNaN(hh)) { msg.className = 'cu-msg err'; msg.textContent = 'Elige alumno, día y hora.'; return; }
+    const c = { fecha: new Date(Y, M-1, D, hh, mm), dur: +$('#fc-m').value, lugar: $('#fc-l').value.trim(), nota: $('#fc-n').value.trim() };
+    if (c.fecha < new Date()) { msg.className = 'cu-msg err'; msg.textContent = 'Esa fecha ya ha pasado.'; return; }
+    try{ localStorage.setItem('aula-lugar', c.lugar); }catch(x){}
+    msg.className = 'cu-msg'; msg.textContent = 'Guardando…';
+    try{
+      await B.crearCita(u, c);
+      if (location.hash === '#panel') await cargaCitasPanel(); else if (fijo) await cargaCitasFicha(fijo);
+      destino = $(fijo ? '#cu-fcita-a' : '#cu-fcita') || destino;
+      destino.innerHTML = `<div class="cu-ok"><b>Tutoría guardada.</b> ${h(a.nombre)} la verá en el aula y recibirá un aviso en el móvil en unos minutos, y otro el día antes.
+        <div class="cu-btns"><a class="cu-btn" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div></div>`;
+    }catch(x){ console.error(x); msg.className = 'cu-msg err'; msg.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
+  };
+}
+async function cargaCitasPanel(){
+  const el = $('#cu-tut'); if (!el) return;
+  try{
+    const al = (await B.alumnos()).filter(a => a.activo);
+    const todas = [];
+    for (const a of al){ (await B.citas(a.usuario)).forEach(c => todas.push({ ...c, a })); }
+    const pr = proximas(todas).sort((x,y)=>x.fecha-y.fecha);
+    el.innerHTML = `<h2>Próximas tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita">+ Nueva tutoría</button></div><div id="cu-fcita"></div>` +
+      (pr.length ? pr.map(c => citaHTML(c).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('') : '<p class="cu-vacio">No hay tutorías programadas desde el aula. Las que pide el alumnado por Bookings están en tu Outlook.</p>');
+    $('#cu-nueva-cita').onclick = () => formCita($('#cu-fcita'), al);
+  }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
+}
+async function cargaCitasFicha(a){
+  const el = $('#cu-tut-a'); if (!el) return;
+  try{
+    const cs = (await B.citas(a.usuario)).sort((x,y)=>y.fecha-x.fecha).slice(0,10);
+    el.innerHTML = `<h2>Tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita-a">+ Nueva tutoría</button></div><div id="cu-fcita-a"></div>` +
+      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns"><a class="cu-btn sec" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
+    $('#cu-nueva-cita-a').onclick = () => formCita($('#cu-fcita-a'), null, a);
+    el.querySelectorAll('[data-cancela]').forEach(b => b.onclick = async () => {
+      if (!confirm('¿Cancelar esta tutoría? ' + a.nombre + ' recibirá un aviso en el móvil. Recuerda borrarla también de tu Outlook.')) return;
+      b.disabled = true; try{ await B.cancelarCita(a.usuario, b.dataset.cancela); cargaCitasFicha(a); }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido cancelar.'); }
+    });
+  }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
+}
+
 /* ---------- vistas ---------- */
 const appEl = () => document.getElementById('app');
 const cabecera = (t, sub) => `<a class="back" href="#inicio">${I.back} Inicio</a><section class="head" style="--c:#16357F"><p class="kicker">${sub}</p><h1>${t}</h1></section>`;
@@ -378,7 +491,8 @@ async function misNotas(){
   try{
     const its = await B.intentos(yo.usuario);
     if (location.hash !== '#notas') return;
-    app.innerHTML = cabecera('Mis notas', h(yo.nombre)) + notasHTML(its, 'Todavía no has hecho ninguna actividad. Cuando termines un juego o un reto, tu nota aparecerá aquí.');
+    app.innerHTML = cabecera('Mis notas', h(yo.nombre)) + '<section class="cu-sec" id="cu-mis-citas"><p class="cu-vacio">Cargando tus tutorías…</p></section>' + notasHTML(its, 'Todavía no has hecho ninguna actividad. Cuando termines un juego o un reto, tu nota aparecerá aquí.');
+    seccionCitasAlumno();
   }catch(e){ console.error(e); app.querySelector('.cu-sec').innerHTML = '<p class="cu-msg err">No se han podido cargar tus notas. Comprueba la conexión.</p>'; }
 }
 
@@ -408,9 +522,11 @@ async function panel(){
   app.innerHTML = cabecera('Panel del profe','Alumnado') + `
     <section class="cu-sec"><div class="cu-btns" style="margin:0"><button class="cu-btn" id="cu-nuevo">+ Nuevo alumno</button><button class="cu-btn" id="cu-grupo">+ Alta de un grupo</button><button class="cu-btn sec" id="cu-xls">Descargar Excel</button></div>
       <p class="cu-msg" id="cu-xmsg"></p><div id="cu-alta"></div></section>
+    <section class="cu-sec" id="cu-tut"><p class="cu-vacio">Cargando tutorías…</p></section>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;
   $('#cu-nuevo').onclick = formAlta;
   $('#cu-grupo').onclick = formGrupo;
+  cargaCitasPanel();
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
   cargaLista();
 }
@@ -551,9 +667,11 @@ async function fichaAlumno(u){
         <button class="cu-btn sec" id="fa-pass">Nueva contraseña</button>
         <button class="cu-btn sec" id="fa-act">${a.activo?'Dar de baja':'Reactivar'}</button>
         <button class="cu-btn peligro" id="fa-del">Borrar</button></div><p class="cu-msg" id="fa-m"></p><div id="fa-out"></div></section>
+      <section class="cu-sec" id="cu-tut-a"><p class="cu-vacio">Cargando tutorías…</p></section>
       ${notasHTML(its, 'Todavía no ha hecho ninguna actividad.')}
       <section class="cu-sec"><h2>Accesos</h2>${vis.length ? `<table class="cu-tabla">${vis.slice(0,40).map(v=>`<tr><td>${fFecha(v.inicio)}</td><td>${fHora(v.inicio)}</td><td>${v.min?`${v.min} min`:'menos de 1 min'}</td></tr>`).join('')}</table>${vis.length>40?`<p class="cu-msg">Se muestran los 40 últimos. El Excel los incluye todos.</p>`:''}` : '<p class="cu-vacio">Todavía no ha entrado.</p>'}</section>`;
     const m = $('#fa-m');
+    cargaCitasFicha(a);
     $('#fa-xls').onclick = e => excel(u, e.currentTarget, m);
     $('#fa-pass').onclick = async e => {
       const p = prompt('Nueva contraseña para ' + a.nombre + ' (mínimo 6 caracteres):', sugerirPass()); if (p == null) return;
@@ -650,6 +768,7 @@ window.AULA = {
     $('#cu-salir').onclick = () => { if (confirm('¿Cerrar la sesión? Tendrás que volver a escribir tu usuario y contraseña.')) { location.hash = ''; B.salir(); } };
     const av = bloqueAvisos(); if (av) app.querySelector('.cu-bar').insertAdjacentHTML('afterend', av);
     const bo = $('#cu-av-on'); if (bo) bo.onclick = () => activarAvisos(bo);
+    bannerCitas();
   },
   async notaFicha(r){
     if (!yo) return;

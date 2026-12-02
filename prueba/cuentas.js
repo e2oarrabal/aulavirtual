@@ -433,6 +433,7 @@ function formCita(destino, alumnos, fijo){
     <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
     <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
     <label><span>Nota para el alumno (opcional)</span><input id="fc-n" placeholder="Por ejemplo: trae tu DNI"></label>
+    <p class="cu-msg">Al guardar, el alumno lo verá en el aula y recibirá el aviso en el móvil. Después te saldrá el botón <b>«Añadir a mi Outlook»</b> para ponerla en tu calendario.</p>
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Guardar y avisar</button><button type="button" class="cu-btn sec" id="fc-x">Cancelar</button></div>
     <p class="cu-msg" id="fc-msg"></p></form>`;
   $('#fc-x').onclick = () => { destino.innerHTML = ''; };

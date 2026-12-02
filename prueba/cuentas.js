@@ -89,25 +89,26 @@ function backendFirebase(){
     },
     async intentos(u){ const q = await col(u).collection('intentos').orderBy('fecha').get(); return q.docs.map(d => ({ ...d.data(), fecha: fecha(d.data().fecha) || new Date() })); },
     async visitas(u){ const q = await col(u).collection('visitas').orderBy('inicio','desc').limit(300).get(); return q.docs.map(d => ({ ...d.data(), inicio: fecha(d.data().inicio), ultimo: fecha(d.data().ultimo) })); },
-    async alumnos(){ const q = await db.collection('alumnos').get(); return q.docs.map(d => ({ usuario:d.id, ...d.data(), ultimoAcceso: fecha(d.data().ultimoAcceso), creado: fecha(d.data().creado) })); },
+    async alumnos(){ const q = await db.collection('alumnos').get(); return q.docs.map(d => ({ usuario:d.id, ...d.data(), ultimoAcceso: fecha(d.data().ultimoAcceso), creado: fecha(d.data().creado), waEnviado: fecha(d.data().waEnviado) })); },
     async crear(nombre, usuario, pass, tel){
       const l = db.collection('logins').doc(usuario);
       if ((await l.get()).exists) { const e = new Error('existe'); e.code = 'existe'; throw e; }
       const c = await cuentaNueva(usuario, pass);
       const b = db.batch();
       b.set(l, { email: c.email });
-      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '' });
+      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '', pass });
       await b.commit();
     },
     async cambiarPass(usuario, pass){
       const c = await cuentaNueva(usuario, pass);
       const b = db.batch();
-      b.update(col(usuario), { uid: c.uid, email: c.email });
+      b.update(col(usuario), { uid: c.uid, email: c.email, pass, waEnviado: null });
       b.set(db.collection('logins').doc(usuario), { email: c.email });
       await b.commit();
     },
     activo(usuario, si){ return col(usuario).update({ activo: si }); },
     marcarWa(usuario){ return col(usuario).update({ waEnviado: TS() }); },
+    ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
     async borrar(usuario){
       for (const sub of ['intentos','visitas']){
         const q = await col(usuario).collection(sub).get();
@@ -124,7 +125,7 @@ function backendSimulado(){
   const lee = () => { try{ const s = JSON.parse(localStorage.getItem(K)); if (s) return s; }catch(e){} return { cuentas:{}, alumnos:{}, sesion:null }; };
   let S = lee();
   const guarda = () => localStorage.setItem(K, JSON.stringify(S));
-  const fix = o => { for (const k of ['fecha','inicio','ultimo','ultimoAcceso','creado']) if (o[k]) o[k] = new Date(o[k]); return o; };
+  const fix = o => { for (const k of ['fecha','inicio','ultimo','ultimoAcceso','creado','waEnviado']) if (o[k]) o[k] = new Date(o[k]); return o; };
   let cbE = null, visita = null;
   const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (esProfe(u)) return cbE({ admin:true, nombre:'Profe', email:u });
     const a = Object.entries(S.alumnos).find(([k,v]) => v.email === u && v.activo); if (!a) { S.sesion = null; guarda(); return cbE(null, 'Tu usuario ya no está activo. Habla con tu profe.'); }
@@ -148,10 +149,11 @@ function backendSimulado(){
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
     async alumnos(){ await espera(); S = lee(); return Object.entries(S.alumnos).map(([k,v]) => fix({ usuario:k, ...v, intentos:undefined, visitas:undefined })); },
     async crear(nombre, usuario, pass, tel){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
-      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'' }; guarda(); },
-    async cambiarPass(usuario, pass){ await espera(); S.cuentas[S.alumnos[usuario].email] = pass; guarda(); },
+      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'', pass }; guarda(); },
+    async cambiarPass(usuario, pass){ await espera(); S.cuentas[S.alumnos[usuario].email] = pass; Object.assign(S.alumnos[usuario], { pass, waEnviado:null }); guarda(); },
     async activo(usuario, si){ S.alumnos[usuario].activo = si; guarda(); },
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
+    async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
   };
 }
@@ -777,6 +779,23 @@ function credenciales(nombre, usuario, pass, t, tel){
     <div class="cu-btns">${ok ? botonWa(tel, mensajeAcceso(nombre, usuario, pass), usuario) : ''}<button class="cu-btn ${ok?'sec':''}" id="cu-copia">Copiar mensaje</button></div>
     ${ok ? '' : '<p class="cu-msg">Si añades su WhatsApp, podrás enviárselo con un clic.</p>'}</div>`;
 }
+function pintaAcceso(a, aviso){
+  const sec = $('#cu-acc'); if (!sec) return;
+  const tel = normTel(a.tel), env = a.waEnviado ? new Date(a.waEnviado) : null;
+  sec.innerHTML = `<h2>Datos de acceso</h2>${aviso ? `<div class="cu-ok" style="margin:0 0 10px"><b>${h(aviso)}</b></div>` : ''}
+    <p style="margin:0 0 6px">Usuario: <code>${h(a.usuario)}</code>${a.pass ? `<br>Contraseña: <code>${h(a.pass)}</code>` : ''}<br>WhatsApp: ${tel ? h(a.tel) : '<i>sin teléfono</i>'} <button class="cu-btn sec" id="acc-tel" style="padding:4px 10px;font-size:12.5px;margin-left:4px">${tel ? 'Cambiar' : 'Añadir'}</button></p>
+    ${a.pass ? `<p class="cu-msg" style="margin:0 0 8px">${env ? `<b style="color:#1FA855">✓ Enviado por WhatsApp el ${fFecha(env)} a las ${fHora(env)}</b>` : '<b style="color:#C0392B">Todavía no se le han enviado los datos</b>'}</p>
+      <div class="cu-btns" style="margin:0">${tel ? `<a class="cu-wa${env?' ok':''}" href="${waEnlace(a.tel, mensajeAcceso(a.nombre, a.usuario, a.pass))}" target="_blank" rel="noopener">${WA_ICO}<span>${env ? 'Enviado · Reenviar' : 'Enviar por WhatsApp'}</span></a>` : ''}<button class="cu-btn sec" id="cu-copia">Copiar mensaje</button></div>`
+    : `<p class="cu-msg">La contraseña de este alumno no está guardada porque se creó antes de esta mejora. Pulsa <b>Nueva contraseña</b> (arriba) y podrás enviársela desde aquí.</p>`}`;
+  const w = sec.querySelector('a.cu-wa');
+  if (w) w.addEventListener('click', () => { Promise.resolve(B.marcarWa(a.usuario)).catch(()=>{}); a.waEnviado = new Date(); setTimeout(() => pintaAcceso(a), 400); });
+  if (a.pass) enlazarCopiar(a.nombre, a.usuario, a.pass);
+  $('#acc-tel').onclick = async () => {
+    const t = prompt('Teléfono de WhatsApp de ' + a.nombre + ':', a.tel || ''); if (t == null) return;
+    if (t.trim() && !normTel(t)) { alert('Ese número no parece válido. Escríbelo con 9 cifras.'); return; }
+    try{ await B.ponerTel(a.usuario, t.trim()); a.tel = t.trim(); pintaAcceso(a); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); }
+  };
+}
 function enlazarCopiar(nombre, usuario, pass){
   const b = $('#cu-copia'); if (!b) return;
   const txt = mensajeAcceso(nombre, usuario, pass).replace(/\*/g,'');
@@ -800,17 +819,19 @@ async function fichaAlumno(u){
         <button class="cu-btn sec" id="fa-pass">Nueva contraseña</button>
         <button class="cu-btn sec" id="fa-act">${a.activo?'Dar de baja':'Reactivar'}</button>
         <button class="cu-btn peligro" id="fa-del">Borrar</button></div><p class="cu-msg" id="fa-m"></p><div id="fa-out"></div></section>
+      <section class="cu-sec" id="cu-acc"></section>
       <section class="cu-sec" id="cu-tut-a"><p class="cu-vacio">Cargando tutorías…</p></section>
       ${notasHTML(its, 'Todavía no ha hecho ninguna actividad.')}
       <section class="cu-sec"><h2>Accesos</h2>${vis.length ? `<table class="cu-tabla">${vis.slice(0,40).map(v=>`<tr><td>${fFecha(v.inicio)}</td><td>${fHora(v.inicio)}</td><td>${v.min?`${v.min} min`:'menos de 1 min'}</td></tr>`).join('')}</table>${vis.length>40?`<p class="cu-msg">Se muestran los 40 últimos. El Excel los incluye todos.</p>`:''}` : '<p class="cu-vacio">Todavía no ha entrado.</p>'}</section>`;
     const m = $('#fa-m');
+    pintaAcceso(a);
     cargaCitasFicha(a);
     $('#fa-xls').onclick = e => excel(u, e.currentTarget, m);
     $('#fa-pass').onclick = async e => {
       const p = prompt('Nueva contraseña para ' + a.nombre + ' (mínimo 6 caracteres):', sugerirPass()); if (p == null) return;
       if (p.length < 6) { m.className = 'cu-msg err'; m.textContent = 'Mínimo 6 caracteres.'; return; }
       e.currentTarget.disabled = true; m.className = 'cu-msg'; m.textContent = 'Cambiando…';
-      try{ await B.cambiarPass(u, p); m.textContent = ''; $('#fa-out').innerHTML = credenciales(a.nombre, u, p, 'Contraseña cambiada.', a.tel); enlazarWa($('#fa-out')); enlazarCopiar(a.nombre, u, p); }
+      try{ await B.cambiarPass(u, p); m.textContent = ''; a.pass = p; a.waEnviado = null; pintaAcceso(a, 'Contraseña cambiada. Envíale los datos nuevos:'); }
       catch(x){ console.error(x); m.className = 'cu-msg err'; m.textContent = 'No se ha podido cambiar. Comprueba la conexión.'; }
       e.currentTarget.disabled = false;
     };

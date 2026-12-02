@@ -90,13 +90,13 @@ function backendFirebase(){
     async intentos(u){ const q = await col(u).collection('intentos').orderBy('fecha').get(); return q.docs.map(d => ({ ...d.data(), fecha: fecha(d.data().fecha) || new Date() })); },
     async visitas(u){ const q = await col(u).collection('visitas').orderBy('inicio','desc').limit(300).get(); return q.docs.map(d => ({ ...d.data(), inicio: fecha(d.data().inicio), ultimo: fecha(d.data().ultimo) })); },
     async alumnos(){ const q = await db.collection('alumnos').get(); return q.docs.map(d => ({ usuario:d.id, ...d.data(), ultimoAcceso: fecha(d.data().ultimoAcceso), creado: fecha(d.data().creado) })); },
-    async crear(nombre, usuario, pass){
+    async crear(nombre, usuario, pass, tel){
       const l = db.collection('logins').doc(usuario);
       if ((await l.get()).exists) { const e = new Error('existe'); e.code = 'existe'; throw e; }
       const c = await cuentaNueva(usuario, pass);
       const b = db.batch();
       b.set(l, { email: c.email });
-      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null });
+      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '' });
       await b.commit();
     },
     async cambiarPass(usuario, pass){
@@ -146,8 +146,8 @@ function backendSimulado(){
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
     async alumnos(){ await espera(); S = lee(); return Object.entries(S.alumnos).map(([k,v]) => fix({ usuario:k, ...v, intentos:undefined, visitas:undefined })); },
-    async crear(nombre, usuario, pass){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
-      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null }; guarda(); },
+    async crear(nombre, usuario, pass, tel){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
+      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'' }; guarda(); },
     async cambiarPass(usuario, pass){ await espera(); S.cuentas[S.alumnos[usuario].email] = pass; guarda(); },
     async activo(usuario, si){ S.alumnos[usuario].activo = si; guarda(); },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
@@ -191,6 +191,7 @@ p.cu-av{display:block}
 .cu-aviso{position:relative;background:var(--surface);color:var(--ink);border-left:6px solid #EF7D00;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .cu-aviso p{margin:0;font-size:14.5px}
 .cu-nuevo{float:right;margin-left:8px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:#EF7D00;color:#fff;border-radius:999px;padding:3px 9px}
+.cu-btn.wa{background:#1FA855;color:#fff}.cu-btn.wa.sec{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .cu-cards{display:grid;gap:14px;margin:0 0 14px}
 @media (min-width:760px){.cu-cards{grid-template-columns:1fr 1fr;align-items:start}}
 .cu-card{background:var(--surface);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -520,8 +521,12 @@ async function misNotas(){
 const FORMATOS = { inicial:'Inicial del nombre + apellidos (m.lopezgarcia)', iniciales:'Nombre + iniciales de los apellidos (maria.lg)' };
 const formato = () => { try{ return localStorage.getItem('aula-formato') || 'inicial'; }catch(e){ return 'inicial'; } };
 const PARTICULAS = ['de','del','la','las','los','y','e','van','von','da','do','dos','das','di','el'];
+function separaTel(linea){
+  const m = String(linea).match(/(\+|00)?\d[\d\s.-]{7,}\d/);
+  return m ? { resto: String(linea).replace(m[0],' ').replace(/[;|]/g,' ').replace(/\s*\t\s*\t+/g,'\t').trim(), tel: m[0] } : { resto: String(linea), tel:'' };
+}
 function partesNombre(linea){
-  const r = String(linea).trim();
+  const r = String(linea).trim().replace(/\t+$/,'');
   if (r.includes('\t')){ const c = r.split('\t').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean); return { nombre:c[0]||'', apellidos:c.slice(1).join(' ') }; }
   const t = r.replace(/\s+/g,' ');
   if (t.includes(',')){ const [ap, no] = t.split(',').map(x=>x.trim()); return { nombre:no||'', apellidos:ap||'' }; }
@@ -582,6 +587,7 @@ function formAlta(){
     <label><span>Nombre y apellidos</span><input id="fa-n" required autocomplete="off"></label>
     <label><span>Usuario (se rellena solo con el formato elegido)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
+    <label><span>WhatsApp (opcional, para enviarle sus datos)</span><input id="fa-w" type="tel" inputmode="tel" autocomplete="off" placeholder="600 123 456"></label>
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Dar de alta</button><button type="button" class="cu-btn sec" id="fa-x">Cancelar</button></div>
     <p class="cu-msg" id="fa-m"></p></form>`;
   let tocado = false;
@@ -591,14 +597,14 @@ function formAlta(){
   $('#fa-n').focus();
   $('#cu-fa').onsubmit = async e => {
     e.preventDefault();
-    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value;
+    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value, tel = $('#fa-w').value.trim();
     const m = $('#fa-m'), b = e.submitter || c.querySelector('.cu-btn');
     if (!usuario) { m.className = 'cu-msg err'; m.textContent = 'Escribe un usuario.'; return; }
     if (pass.length < 6) { m.className = 'cu-msg err'; m.textContent = 'La contraseña necesita al menos 6 caracteres.'; return; }
     b.disabled = true; m.className = 'cu-msg'; m.textContent = 'Creando…';
     try{
-      await B.crear(nombre, usuario, pass);
-      c.innerHTML = credenciales(nombre, usuario, pass, 'Alta hecha.');
+      await B.crear(nombre, usuario, pass, normTel(tel));
+      c.innerHTML = credenciales(nombre, usuario, pass, 'Alta hecha.', tel);
       enlazarCopiar(nombre, usuario, pass);
       cargaLista();
     }catch(x){ console.error(x); b.disabled = false; m.className = 'cu-msg err';
@@ -611,7 +617,7 @@ function formGrupo(){
   c.innerHTML = `<div class="cu-form">
     <label><span>Pega la lista de alumnos: una persona por línea</span>
       <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
-    <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o dos o tres columnas copiadas de un Excel (nombre | apellidos).</p>
+    <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o columnas copiadas de un Excel. Si pones su <b>WhatsApp</b> en la misma línea (por ejemplo «María López García 600123456»), podrás enviarle sus datos con un clic.</p>
     <label><span>Formato del usuario (será siempre el mismo)</span>
       <select id="fg-f" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">
         ${Object.entries(FORMATOS).map(([k,v])=>`<option value="${k}" ${k===formato()?'selected':''}>${v}</option>`).join('')}</select></label>
@@ -632,29 +638,32 @@ async function previsualiza(){
   let usados;
   try{ usados = new Set((await B.alumnos()).map(a=>a.usuario)); }catch(e){ out.innerHTML = '<p class="cu-msg err">No se ha podido comprobar el alumnado. Revisa la conexión.</p>'; return; }
   grupo = lineas.map(l => {
-    const p = partesNombre(l); const nombre = (p.nombre + ' ' + p.apellidos).trim();
+    const st = separaTel(l); const p = partesNombre(st.resto); const nombre = (p.nombre + ' ' + p.apellidos).trim();
     const base = sugerirUsuario(p, fmt) || 'alumno';
     let u = base, k = 2; while (usados.has(u)) u = base + (k++);
     usados.add(u);
-    return { nombre, usuario:u, pass:sugerirPass(), estado:'' };
+    return { nombre, usuario:u, pass:sugerirPass(), tel: normTel(st.tel), estado:'' };
   });
   pintaGrupo();
 }
 function pintaGrupo(hecho){
   const out = $('#fg-prev');
   out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'}${hecho?'':' · revisa y corrige si hace falta'}</h3>
-    <table class="cu-tabla"><tr><td><b>Nombre</b></td><td><b>Usuario</b></td><td><b>Contraseña</b></td></tr>
-    ${grupo.map((g,i)=>`<tr><td>${h(g.nombre)}</td><td>${hecho?h(g.usuario):`<input data-i="${i}" data-k="usuario" value="${h(g.usuario)}" style="width:100%;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px">`}</td>
-      <td style="text-align:left">${h(g.pass)} ${g.estado?`<small>${g.estado}</small>`:''}</td></tr>`).join('')}</table>
+    <table class="cu-tabla"><tr><td><b>Nombre</b></td><td><b>Usuario</b></td><td><b>Contraseña</b></td><td></td></tr>
+    ${grupo.map((g,i)=>`<tr><td>${h(g.nombre)}${g.tel?`<small style="display:block;color:var(--muted)">📱 ${h(g.tel.replace(/^34/,''))}</small>`:''}</td><td>${hecho?h(g.usuario):`<input data-i="${i}" data-k="usuario" value="${h(g.usuario)}" style="width:100%;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px">`}</td>
+      <td style="text-align:left">${h(g.pass)} ${g.estado?`<small>${g.estado}</small>`:''}</td>
+      <td>${hecho && g.estado.startsWith('✓') ? (g.tel ? `<a class="cu-btn wa" style="padding:7px 10px;font-size:12.5px" href="${waEnlace(g.tel, mensajeAcceso(g.nombre, g.usuario, g.pass))}" target="_blank" rel="noopener">WhatsApp</a>` : `<button class="cu-btn sec" style="padding:7px 10px;font-size:12.5px" data-copia="${i}">Copiar</button>`) : ''}</td></tr>`).join('')}</table>
     <div class="cu-btns">${hecho
       ? '<button class="cu-btn" id="fg-xls">Descargar Excel con usuarios y contraseñas</button><button class="cu-btn sec" id="fg-copia">Copiar todo</button>'
       : '<button class="cu-btn" id="fg-ok">Crear las cuentas</button>'}</div><p class="cu-msg" id="fg-m"></p>`;
   out.querySelectorAll('input[data-i]').forEach(el => el.oninput = () => { grupo[+el.dataset.i].usuario = normUsuario(el.value); });
   if (!hecho) $('#fg-ok').onclick = creaGrupo;
   else {
-    $('#fg-xls').onclick = async () => { try{ await cargaXLSX(); const f = [['Nombre','Usuario','Contraseña','Estado'], ...grupo.map(g=>[g.nombre,g.usuario,g.pass,g.estado.replace(/[✓✗] ?/,'')])];
+    $('#fg-xls').onclick = async () => { try{ await cargaXLSX(); const f = [['Nombre','Usuario','Contraseña','WhatsApp','Estado'], ...grupo.map(g=>[g.nombre,g.usuario,g.pass,g.tel?'+'+g.tel:'',g.estado.replace(/[✓✗] ?/,'')])];
       const ws = XLSX.utils.aoa_to_sheet(f); ws['!cols'] = [{wch:32},{wch:20},{wch:14},{wch:30}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Usuarios');
       XLSX.writeFile(wb, 'Aula Virtual - usuarios del grupo.xlsx'); }catch(e){ $('#fg-m').textContent = 'No se ha podido descargar el Excel.'; } };
+    out.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { const g = grupo[+b.dataset.copia]; const t = mensajeAcceso(g.nombre, g.usuario, g.pass).replace(/\*/g,''); try{ await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓'; }catch(e){ prompt('Copia:', t); } });
+    out.querySelectorAll('a.wa').forEach(a => a.addEventListener('click', () => { a.textContent = 'Enviado ✓'; a.classList.add('sec'); }));
     $('#fg-copia').onclick = async () => { const url = location.href.split('#')[0].replace(/prueba\/?(index\.html)?$/, '');
       const txt = 'Aula Virtual: ' + url + '\n\n' + grupo.filter(g=>g.estado.startsWith('✓')).map(g=>`${g.nombre}\nUsuario: ${g.usuario}\nContraseña: ${g.pass}`).join('\n\n');
       try{ await navigator.clipboard.writeText(txt); $('#fg-copia').textContent = 'Copiado ✓'; }catch(e){ prompt('Copia:', txt); } };
@@ -668,21 +677,49 @@ async function creaGrupo(){
   let ok = 0;
   for (let i = 0; i < grupo.length; i++){
     const g = grupo[i]; m.textContent = `Creando ${i+1} de ${grupo.length}: ${g.nombre}…`;
-    try{ await B.crear(g.nombre, g.usuario, g.pass); g.estado = '✓ creado'; ok++; }
+    try{ await B.crear(g.nombre, g.usuario, g.pass, g.tel); g.estado = '✓ creado'; ok++; }
     catch(x){ console.error(x); g.estado = x.code === 'existe' ? '✗ ese usuario ya existe' : '✗ no se ha podido crear'; }
   }
   pintaGrupo(true);
-  $('#fg-m').textContent = `Hecho: ${ok} de ${grupo.length} cuentas creadas. Descarga el Excel ahora: las contraseñas no se vuelven a mostrar.`;
+  $('#fg-m').textContent = `Hecho: ${ok} de ${grupo.length} cuentas creadas. Envía ahora los WhatsApp (uno a uno) y descarga el Excel: las contraseñas no se vuelven a mostrar.`;
   cargaLista();
 }
-function credenciales(nombre, usuario, pass, t){
+/* ---------- mensaje de bienvenida (WhatsApp o copiar) ---------- */
+function normTel(t){
+  let d = String(t||'').replace(/[^\d+]/g,'');
+  if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2);
+  if (/^[6789]\d{8}$/.test(d)) d = '34' + d;
+  return d.length >= 10 ? d : '';
+}
+function mensajeAcceso(nombre, usuario, pass){
+  const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
+  return `¡Hola, ${nombre.split(' ')[0]}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal.
+
+🔗 ${url}
+👤 Usuario: *${usuario}*
+🔑 Contraseña: *${pass}*
+
+Solo tienes que escribirlos la primera vez; después el aula te recuerda.
+
+📲 *Instálala en tu móvil como una app:*
+• *Android:* abre el enlace en Chrome → menú ⋮ (arriba a la derecha) → «Instalar aplicación» o «Añadir a pantalla de inicio».
+• *iPhone:* abre el enlace en Safari → botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».
+• *Ordenador:* abre el enlace en Chrome y pulsa el icono de instalar en la barra de direcciones.
+
+🔔 Al entrar, pulsa «Activar avisos» para enterarte de las clases, los cambios de calendario y tus tutorías.
+
+Cualquier duda, pregúntanos. ¡Nos vemos en clase!`;
+}
+const waEnlace = (tel, txt) => 'https://wa.me/' + normTel(tel) + '?text=' + encodeURIComponent(txt);
+function credenciales(nombre, usuario, pass, t, tel){
+  const ok = normTel(tel);
   return `<div class="cu-ok"><b>${t}</b> Pásale estos datos a ${h(nombre)}:<br>Usuario: <code>${h(usuario)}</code><br>Contraseña: <code>${h(pass)}</code>
-    <div class="cu-btns"><button class="cu-btn" id="cu-copia">Copiar mensaje</button></div></div>`;
+    <div class="cu-btns">${ok ? `<a class="cu-btn wa" href="${waEnlace(tel, mensajeAcceso(nombre, usuario, pass))}" target="_blank" rel="noopener">Enviar por WhatsApp</a>` : ''}<button class="cu-btn ${ok?'sec':''}" id="cu-copia">Copiar mensaje</button></div>
+    ${ok ? '' : '<p class="cu-msg">Si añades su WhatsApp, podrás enviárselo con un clic.</p>'}</div>`;
 }
 function enlazarCopiar(nombre, usuario, pass){
   const b = $('#cu-copia'); if (!b) return;
-  const url = location.href.split('#')[0].replace(/prueba\/?(index\.html)?$/, '');
-  const txt = `Hola, ${nombre.split(' ')[0]}. Estos son tus datos para entrar en el Aula Virtual:\n${url}\nUsuario: ${usuario}\nContraseña: ${pass}\nSolo tienes que ponerlos la primera vez.`;
+  const txt = mensajeAcceso(nombre, usuario, pass).replace(/\*/g,'');
   b.onclick = async () => { try{ await navigator.clipboard.writeText(txt); b.textContent = 'Copiado ✓'; }catch(e){ prompt('Copia este mensaje:', txt); } };
 }
 
@@ -713,7 +750,7 @@ async function fichaAlumno(u){
       const p = prompt('Nueva contraseña para ' + a.nombre + ' (mínimo 6 caracteres):', sugerirPass()); if (p == null) return;
       if (p.length < 6) { m.className = 'cu-msg err'; m.textContent = 'Mínimo 6 caracteres.'; return; }
       e.currentTarget.disabled = true; m.className = 'cu-msg'; m.textContent = 'Cambiando…';
-      try{ await B.cambiarPass(u, p); m.textContent = ''; $('#fa-out').innerHTML = credenciales(a.nombre, u, p, 'Contraseña cambiada.'); enlazarCopiar(a.nombre, u, p); }
+      try{ await B.cambiarPass(u, p); m.textContent = ''; $('#fa-out').innerHTML = credenciales(a.nombre, u, p, 'Contraseña cambiada.', a.tel); enlazarCopiar(a.nombre, u, p); }
       catch(x){ console.error(x); m.className = 'cu-msg err'; m.textContent = 'No se ha podido cambiar. Comprueba la conexión.'; }
       e.currentTarget.disabled = false;
     };

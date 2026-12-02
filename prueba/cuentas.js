@@ -382,16 +382,35 @@ async function misNotas(){
   }catch(e){ console.error(e); app.querySelector('.cu-sec').innerHTML = '<p class="cu-msg err">No se han podido cargar tus notas. Comprueba la conexión.</p>'; }
 }
 
-function sugerirUsuario(nombre){ const p = normUsuario(nombre).split('.').filter(Boolean); return p.length > 1 ? p[0] + '.' + p[1] : (p[0] || ''); }
+/* Usuarios: siempre con el mismo formato (se elige en «Alta de un grupo» y se recuerda) */
+const FORMATOS = { inicial:'Inicial del nombre + apellidos (m.lopezgarcia)', iniciales:'Nombre + iniciales de los apellidos (maria.lg)' };
+const formato = () => { try{ return localStorage.getItem('aula-formato') || 'inicial'; }catch(e){ return 'inicial'; } };
+const PARTICULAS = ['de','del','la','las','los','y','e','van','von','da','do','dos','das','di','el'];
+function partesNombre(linea){
+  const r = String(linea).trim();
+  if (r.includes('\t')){ const c = r.split('\t').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean); return { nombre:c[0]||'', apellidos:c.slice(1).join(' ') }; }
+  const t = r.replace(/\s+/g,' ');
+  if (t.includes(',')){ const [ap, no] = t.split(',').map(x=>x.trim()); return { nombre:no||'', apellidos:ap||'' }; }
+  const w = t.split(' '); return { nombre:w[0]||'', apellidos:w.slice(1).join(' ') };
+}
+function sugerirUsuario(texto, fmt){
+  const { nombre, apellidos } = typeof texto === 'string' ? partesNombre(texto) : texto;
+  const n = normUsuario(nombre).split('.')[0] || '';
+  const aps = normUsuario(apellidos).split('.').filter(Boolean);
+  if (!aps.length) return n;
+  if ((fmt || formato()) === 'iniciales') return n + '.' + aps.filter(x=>!PARTICULAS.includes(x)).map(x=>x[0]).join('');
+  return n.slice(0,1) + '.' + aps.join('');
+}
 function sugerirPass(){ const w = ['sol','mar','luna','tigre','rio','nube','faro','roca','lobo','pino','ola','cielo']; return w[Math.floor(Math.random()*w.length)] + (100 + Math.floor(Math.random()*900)); }
 
 async function panel(){
   const app = appEl();
   app.innerHTML = cabecera('Panel del profe','Alumnado') + `
-    <section class="cu-sec"><div class="cu-btns" style="margin:0"><button class="cu-btn" id="cu-nuevo">+ Nuevo alumno</button><button class="cu-btn sec" id="cu-xls">Descargar Excel</button></div>
+    <section class="cu-sec"><div class="cu-btns" style="margin:0"><button class="cu-btn" id="cu-nuevo">+ Nuevo alumno</button><button class="cu-btn" id="cu-grupo">+ Alta de un grupo</button><button class="cu-btn sec" id="cu-xls">Descargar Excel</button></div>
       <p class="cu-msg" id="cu-xmsg"></p><div id="cu-alta"></div></section>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;
   $('#cu-nuevo').onclick = formAlta;
+  $('#cu-grupo').onclick = formGrupo;
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
   cargaLista();
 }
@@ -409,7 +428,7 @@ function formAlta(){
   const c = $('#cu-alta');
   c.innerHTML = `<form class="cu-form" id="cu-fa">
     <label><span>Nombre y apellidos</span><input id="fa-n" required autocomplete="off"></label>
-    <label><span>Usuario (sin espacios ni tildes)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
+    <label><span>Usuario (se rellena solo con el formato elegido)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Dar de alta</button><button type="button" class="cu-btn sec" id="fa-x">Cancelar</button></div>
     <p class="cu-msg" id="fa-m"></p></form>`;
@@ -433,6 +452,76 @@ function formAlta(){
     }catch(x){ console.error(x); b.disabled = false; m.className = 'cu-msg err';
       m.textContent = x.code === 'existe' ? 'Ese usuario ya existe. Elige otro (por ejemplo, añade la segunda letra del apellido).' : /weak-password/.test(x.code||'') ? 'La contraseña es demasiado débil.' : 'No se ha podido crear. Comprueba la conexión.'; }
   };
+}
+/* ---------- alta de un grupo ---------- */
+function formGrupo(){
+  const c = $('#cu-alta');
+  c.innerHTML = `<div class="cu-form">
+    <label><span>Pega la lista de alumnos: una persona por línea</span>
+      <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
+    <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o dos o tres columnas copiadas de un Excel (nombre | apellidos).</p>
+    <label><span>Formato del usuario (será siempre el mismo)</span>
+      <select id="fg-f" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">
+        ${Object.entries(FORMATOS).map(([k,v])=>`<option value="${k}" ${k===formato()?'selected':''}>${v}</option>`).join('')}</select></label>
+    <div class="cu-btns" style="margin:0"><button class="cu-btn" id="fg-ver">Ver cómo quedan</button><button class="cu-btn sec" id="fg-x">Cancelar</button></div>
+    <div id="fg-prev"></div></div>`;
+  $('#fg-x').onclick = () => { c.innerHTML = ''; };
+  $('#fg-f').onchange = () => { try{ localStorage.setItem('aula-formato', $('#fg-f').value); }catch(e){} if ($('#fg-prev').innerHTML) previsualiza(); };
+  $('#fg-ver').onclick = previsualiza;
+  $('#fg-t').focus();
+}
+let grupo = [];
+async function previsualiza(){
+  const fmt = $('#fg-f').value; try{ localStorage.setItem('aula-formato', fmt); }catch(e){}
+  const lineas = $('#fg-t').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const out = $('#fg-prev');
+  if (!lineas.length){ out.innerHTML = '<p class="cu-msg err">Pega al menos un nombre.</p>'; return; }
+  out.innerHTML = '<p class="cu-msg">Comprobando usuarios…</p>';
+  let usados;
+  try{ usados = new Set((await B.alumnos()).map(a=>a.usuario)); }catch(e){ out.innerHTML = '<p class="cu-msg err">No se ha podido comprobar el alumnado. Revisa la conexión.</p>'; return; }
+  grupo = lineas.map(l => {
+    const p = partesNombre(l); const nombre = (p.nombre + ' ' + p.apellidos).trim();
+    const base = sugerirUsuario(p, fmt) || 'alumno';
+    let u = base, k = 2; while (usados.has(u)) u = base + (k++);
+    usados.add(u);
+    return { nombre, usuario:u, pass:sugerirPass(), estado:'' };
+  });
+  pintaGrupo();
+}
+function pintaGrupo(hecho){
+  const out = $('#fg-prev');
+  out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'}${hecho?'':' · revisa y corrige si hace falta'}</h3>
+    <table class="cu-tabla"><tr><td><b>Nombre</b></td><td><b>Usuario</b></td><td><b>Contraseña</b></td></tr>
+    ${grupo.map((g,i)=>`<tr><td>${h(g.nombre)}</td><td>${hecho?h(g.usuario):`<input data-i="${i}" data-k="usuario" value="${h(g.usuario)}" style="width:100%;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px">`}</td>
+      <td style="text-align:left">${h(g.pass)} ${g.estado?`<small>${g.estado}</small>`:''}</td></tr>`).join('')}</table>
+    <div class="cu-btns">${hecho
+      ? '<button class="cu-btn" id="fg-xls">Descargar Excel con usuarios y contraseñas</button><button class="cu-btn sec" id="fg-copia">Copiar todo</button>'
+      : '<button class="cu-btn" id="fg-ok">Crear las cuentas</button>'}</div><p class="cu-msg" id="fg-m"></p>`;
+  out.querySelectorAll('input[data-i]').forEach(el => el.oninput = () => { grupo[+el.dataset.i].usuario = normUsuario(el.value); });
+  if (!hecho) $('#fg-ok').onclick = creaGrupo;
+  else {
+    $('#fg-xls').onclick = async () => { try{ await cargaXLSX(); const f = [['Nombre','Usuario','Contraseña','Estado'], ...grupo.map(g=>[g.nombre,g.usuario,g.pass,g.estado.replace(/[✓✗] ?/,'')])];
+      const ws = XLSX.utils.aoa_to_sheet(f); ws['!cols'] = [{wch:32},{wch:20},{wch:14},{wch:30}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Usuarios');
+      XLSX.writeFile(wb, 'Aula Virtual - usuarios del grupo.xlsx'); }catch(e){ $('#fg-m').textContent = 'No se ha podido descargar el Excel.'; } };
+    $('#fg-copia').onclick = async () => { const url = location.href.split('#')[0].replace(/prueba\/?(index\.html)?$/, '');
+      const txt = 'Aula Virtual: ' + url + '\n\n' + grupo.filter(g=>g.estado.startsWith('✓')).map(g=>`${g.nombre}\nUsuario: ${g.usuario}\nContraseña: ${g.pass}`).join('\n\n');
+      try{ await navigator.clipboard.writeText(txt); $('#fg-copia').textContent = 'Copiado ✓'; }catch(e){ prompt('Copia:', txt); } };
+  }
+}
+async function creaGrupo(){
+  const b = $('#fg-ok'), m = $('#fg-m');
+  const vistos = new Set();
+  for (const g of grupo){ if (!g.usuario || vistos.has(g.usuario)){ m.className = 'cu-msg err'; m.textContent = 'Hay usuarios vacíos o repetidos: corrígelos antes de crear.'; return; } vistos.add(g.usuario); }
+  b.disabled = true; m.className = 'cu-msg';
+  let ok = 0;
+  for (let i = 0; i < grupo.length; i++){
+    const g = grupo[i]; m.textContent = `Creando ${i+1} de ${grupo.length}: ${g.nombre}…`;
+    try{ await B.crear(g.nombre, g.usuario, g.pass); g.estado = '✓ creado'; ok++; }
+    catch(x){ console.error(x); g.estado = x.code === 'existe' ? '✗ ese usuario ya existe' : '✗ no se ha podido crear'; }
+  }
+  pintaGrupo(true);
+  $('#fg-m').textContent = `Hecho: ${ok} de ${grupo.length} cuentas creadas. Descarga el Excel ahora: las contraseñas no se vuelven a mostrar.`;
+  cargaLista();
 }
 function credenciales(nombre, usuario, pass, t){
   return `<div class="cu-ok"><b>${t}</b> Pásale estos datos a ${h(nombre)}:<br>Usuario: <code>${h(usuario)}</code><br>Contraseña: <code>${h(pass)}</code>

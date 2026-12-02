@@ -620,8 +620,8 @@ const AMBITOS = [
         {n:6, s:'2026-11-09', ta:'lengua-narracion', tb:'ingles-can', a:'Tipos de texto I: narración y descripción', b:'Can (habilidad); las profesiones; preguntas con wh- (what, where, when, who, how)'},
         {n:7, s:'2026-11-16', ta:'lengua-palabras-2', tb:'ingles-present-continuous', a:'Clases de palabras II: pronombre, verbo, adverbio, preposición y conjunción', b:'Present continuous; la ropa y describir personas; pronombres objeto (me, him, them…) y genitivo ’s'},
         {n:8, s:'2026-11-23', ta:'lengua-literatura-1', tb:'ingles-past-simple', a:'Literatura I: géneros literarios y figuras retóricas; verso y rima', b:'Past simple de to be (was / were) y verbos regulares; preposiciones de tiempo (in, on, at)'},
-        {n:9, s:'2026-11-30', a:'Textos de la vida práctica: oferta de empleo, CV, carta de presentación, correo formal, solicitud y reclamación', b:'Past simple: verbos irregulares; past continuous; expresiones de tiempo'},
-        {n:10, s:'2026-12-07', a:'Léxico: formación de palabras; sinónimos, antónimos, polisemia, campo semántico', b:'El email informal de 50-70 palabras'},
+        {n:9, s:'2026-11-30', ta:'lengua-textos-practicos', tb:'ingles-past-irregular', a:'Textos de la vida práctica: oferta de empleo, CV, carta de presentación, correo formal, solicitud y reclamación', b:'Past simple: verbos irregulares; past continuous; expresiones de tiempo'},
+        {n:10, s:'2026-12-07', ta:'lengua-lexico', tb:'ingles-email-informal', a:'Léxico: formación de palabras; sinónimos, antónimos, polisemia, campo semántico', b:'El email informal de 50-70 palabras'},
         {n:11, s:'2026-12-14', a:'Ortografía II: b/v, g/j, h, ll/y y puntuación; repaso del trimestre', b:'Repaso del trimestre'},
         {n:12, s:'2027-01-11', a:'Tipos de texto II: exposición y argumentación; la noticia y el artículo de opinión', b:'Comparativos y superlativos'},
         {n:13, s:'2027-01-18', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
@@ -656,8 +656,8 @@ const AMBITOS = [
         {n:5, s:'2026-11-09', tt:'social-migraciones', t:'Geografía', a:'Migraciones: causas y consecuencias; desigualdad entre países'},
         {n:6, s:'2026-11-16', tt:'social-territorio', t:'Geografía', a:'Organización territorial de España: comunidades, provincias, instituciones básicas'},
         {n:7, s:'2026-11-23', tt:'social-economia', t:'Geografía', a:'Sectores económicos; espacio rural y urbano; turismo en la costa andaluza'},
-        {n:8, s:'2026-11-30', t:'Repaso', a:'Repaso de Geografía jugado. Cómo escribir el texto de 150 palabras sobre un tema actual'},
-        {n:9, s:'2026-12-07', t:'Historia', a:'Prehistoria: Paleolítico, Neolítico, Edad de los Metales; Andalucía prehistórica'},
+        {n:8, s:'2026-11-30', tt:'social-texto-opinion', t:'Repaso', a:'Repaso de Geografía jugado. Cómo escribir el texto de 150 palabras sobre un tema actual'},
+        {n:9, s:'2026-12-07', tt:'social-prehistoria', t:'Historia', a:'Prehistoria: Paleolítico, Neolítico, Edad de los Metales; Andalucía prehistórica'},
         {n:10, s:'2026-12-14', t:'Historia', a:'Edad Antigua: Egipto, Grecia, Roma; Tartessos e Hispania romana; el arte griego y romano'},
         {n:11, s:'2027-01-11', t:'Historia', a:'Edad Media: feudalismo, Al-Ándalus, reinos cristianos, románico, gótico y arte andalusí'},
         {n:12, s:'2027-01-18', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
@@ -3045,6 +3045,526 @@ JUEGOS['social-economia'] = { ambito:'social', titulo:'Sectores, campo, ciudad y
   {q:'La minería pertenece al sector…', op:['Primario','Secundario','Terciario','Ninguno'], ok:0, ex:'Extrae recursos de la naturaleza.'}
 ]};
 
+/* ===== TEMAS DE LAS SEMANAS DEL 30 DE NOVIEMBRE Y DEL 7 DE DICIEMBRE · COMUNICACIÓN Y SOCIAL ===== */
+TEMAS['lengua-textos-practicos'] = { ambito:'comunicacion', area:'Lengua', clase:9, titulo:'Textos de la vida práctica: empleo, currículum, correo formal, solicitud y reclamación',
+  intro:'Textos que vas a necesitar fuera de clase: buscar trabajo, escribir a una empresa o a la administración y reclamar cuando algo va mal. En el examen suele caer uno de ellos.',
+  apartados:[
+    {h:'1. La oferta de empleo: cómo leerla', html:`
+      <p>Una oferta de empleo tiene casi siempre las mismas partes. Aprende a localizarlas:</p>
+      <div class="tabla"><table>
+        <tr><th>Parte</th><th>Qué dice</th></tr>
+        <tr><td><b>Puesto</b></td><td>El trabajo que se ofrece: <i>Ayudante de cocina</i>.</td></tr>
+        <tr><td><b>Empresa y lugar</b></td><td>Quién contrata y dónde: <i>Hotel en Torremolinos</i>.</td></tr>
+        <tr><td><b>Requisitos</b></td><td>Lo que piden: estudios, experiencia, idiomas, carné de conducir…</td></tr>
+        <tr><td><b>Se valora</b></td><td>Lo que no es obligatorio pero suma puntos.</td></tr>
+        <tr><td><b>Se ofrece</b></td><td>Contrato, jornada, horario, sueldo.</td></tr>
+        <tr><td><b>Cómo inscribirse</b></td><td>Correo, web o teléfono, y el plazo.</td></tr>
+      </table></div>
+      <p class="ojo"><b>Antes de enviar tu CV</b>, comprueba que cumples los requisitos y responde exactamente como pide la oferta (por ejemplo, poniendo la referencia en el asunto).</p>`},
+    {h:'2. El currículum vítae (CV)', html:`
+      <p>Es un resumen de tu formación y experiencia. Debe ser <b>breve (una página)</b>, ordenado y sin faltas.</p>
+      <ol><li><b>Datos personales:</b> nombre, teléfono, correo electrónico serio, localidad. Foto opcional.</li>
+      <li><b>Perfil:</b> dos o tres líneas sobre ti y lo que buscas.</li>
+      <li><b>Experiencia laboral:</b> de lo más reciente a lo más antiguo: fechas, puesto, empresa y tareas.</li>
+      <li><b>Formación:</b> estudios, cursos (con horas), carnés profesionales.</li>
+      <li><b>Idiomas</b> e <b>informática</b>.</li>
+      <li><b>Otros datos:</b> carné de conducir, disponibilidad, voluntariado.</li></ul>
+      <p class="ojo"><b>Ojo:</b> correo tipo <i>nombre.apellido@…</i>, nunca uno como <i>elmasguapo99@…</i>. Y adapta el CV a cada oferta.</p>`},
+    {h:'3. La carta de presentación y el correo formal', html:`
+      <p>Acompaña al CV y explica <b>por qué quieres ese puesto</b> y qué puedes aportar. Estructura de un correo o carta formal:</p>
+      <ol><li><b>Asunto</b> (en el correo): claro y breve: <i>Candidatura: ayudante de cocina (ref. 245)</i>.</li>
+      <li><b>Saludo</b>: <i>Estimada señora / Estimado señor:</i> o <i>Buenos días:</i> (fíjate: con <b>dos puntos</b>).</li>
+      <li><b>Introducción</b>: quién eres y por qué escribes.</li>
+      <li><b>Cuerpo</b>: lo que quieres contar, en párrafos cortos.</li>
+      <li><b>Despedida</b>: <i>Quedo a la espera de su respuesta. Atentamente,</i> / <i>Un cordial saludo,</i></li>
+      <li><b>Firma</b>: nombre completo y teléfono.</li></ol>
+      <p class="ej"><i>Asunto: Candidatura para el puesto de dependienta (ref. 18)<br>Buenos días:<br>Me llamo Nadia El Amrani y les escribo para presentar mi candidatura a la oferta publicada en su web. Tengo experiencia de un año atendiendo al público en una tienda de ropa y me gusta el trato con la gente. Les adjunto mi currículum.<br>Quedo a su disposición para una entrevista. Atentamente,<br>Nadia El Amrani · 600 000 000</i></p>
+      <p class="ojo"><b>Registro formal:</b> se trata de <b>usted</b>, sin abreviaturas de chat, sin emoticonos y sin tutear.</p>`},
+    {h:'4. La solicitud o instancia', html:`
+      <p>Sirve para <b>pedir algo a una administración</b> (ayuntamiento, Junta, instituto…). Tiene un orden fijo:</p>
+      <ol><li><b>Datos de quien pide</b> (nombre, DNI/NIE, domicilio).</li>
+      <li><b>EXPONE:</b> los hechos o motivos, en párrafos que empiezan por <i>Que…</i></li>
+      <li><b>SOLICITA:</b> lo que se pide, de forma clara.</li>
+      <li><b>Lugar, fecha y firma.</b></li>
+      <li><b>A quién va dirigida</b>, al final y en mayúsculas: <i>SR. ALCALDE DEL AYUNTAMIENTO DE MÁLAGA</i>.</li></ol>
+      <p class="ej"><b>EXPONE:</b> Que estoy preparando la prueba libre para obtener el título de ESO en la Escuela de Segunda Oportunidad de Arrabal.<br><b>SOLICITA:</b> Que se me conceda la beca de transporte para el curso 2026-2027.</p>`},
+    {h:'5. La reclamación', html:`
+      <p>Se escribe cuando un producto o servicio ha fallado. Debe ser <b>educada pero firme</b> y con datos concretos.</p>
+      <ul><li>Qué compraste o contrataste, <b>dónde y cuándo</b> (con número de pedido o ticket).</li>
+      <li><b>Qué problema</b> hay, explicado con hechos, sin insultos.</li>
+      <li><b>Qué pides</b>: devolución del dinero, cambio, reparación…</li>
+      <li>Si adjuntas algo (ticket, fotos), dilo.</li></ul>
+      <p class="ojo"><b>Hoja de reclamaciones:</b> en Andalucía todos los negocios están obligados a tenerla y dártela si la pides. Te quedas una copia.</p>`}
+  ],
+  juego:'lengua-textos-practicos',
+  ficha:{ ejercicios:[
+    {e:'Lee la oferta y contesta.', items:['«Hotel en Torremolinos busca AYUDANTE DE COCINA. Requisitos: carné de manipulador de alimentos y disponibilidad de fines de semana. Se valora experiencia. Se ofrece contrato de 6 meses, jornada completa, 1.350 € brutos al mes. Envía tu CV a empleo@hotelsol.es con la referencia AC-12 antes del 15 de diciembre.»','a) ¿Qué puesto se ofrece?','b) ¿Qué es obligatorio tener?','c) ¿Qué no es obligatorio pero suma?','d) ¿Cuánto dura el contrato?','e) ¿Qué hay que poner en el asunto del correo?','f) ¿Hasta cuándo hay plazo?'], lineas:4,
+      sol:'a) Ayudante de cocina · b) Carné de manipulador de alimentos y disponibilidad de fines de semana · c) La experiencia · d) 6 meses · e) La referencia AC-12 · f) Hasta el 15 de diciembre'},
+    {e:'Ordena las partes de un currículum.', items:['Formación','Datos personales','Idiomas e informática','Experiencia laboral','Perfil'], lineas:0,
+      sol:'1. Datos personales · 2. Perfil · 3. Experiencia laboral · 4. Formación · 5. Idiomas e informática'},
+    {e:'¿Formal o informal?', items:['a) ¡Holaaa! ¿Qué tal?','b) Estimada señora:','c) Un besote','d) Atentamente,','e) Les adjunto mi currículum.','f) Porfa, contesta pronto.'], lineas:0,
+      sol:'a) Informal · b) Formal · c) Informal · d) Formal · e) Formal · f) Informal'},
+    {e:'En una solicitud, ¿qué va en EXPONE y qué en SOLICITA?', items:['a) Que se me conceda una plaza en el curso de cocina.','b) Que estoy en situación de desempleo desde marzo.','c) Que vivo en el barrio de Palma-Palmilla.','d) Que se me devuelva la fianza.'], lineas:0,
+      sol:'a) Solicita · b) Expone · c) Expone · d) Solicita'},
+    {e:'Escribe un correo formal (unas 100 palabras) respondiendo a la oferta del ejercicio 1. Incluye asunto, saludo, presentación, por qué te interesa, despedida y firma.', items:[], lineas:10,
+      sol:'Respuesta libre. Comprueba: asunto con la referencia AC-12; saludo formal con dos puntos; trato de usted; dices que adjuntas el CV; despedida (Atentamente / Un cordial saludo); nombre y teléfono.'},
+    {e:'Escribe una reclamación (unas 100 palabras): compraste unas zapatillas por internet el 2 de noviembre (pedido n.º 4587) y llegaron rotas. Pide el cambio o la devolución del dinero.', items:[], lineas:10,
+      sol:'Respuesta libre. Debe incluir: qué compraste, cuándo y número de pedido; el problema explicado con calma; qué pides; que adjuntas fotos; despedida formal.'}
+  ]}
+};
+
+JUEGOS['lengua-textos-practicos'] = { ambito:'comunicacion', titulo:'Textos de la vida práctica', preguntas:[
+  {q:'En una oferta de empleo, lo que es obligatorio tener aparece en…', op:['Requisitos','Se valora','Se ofrece','Puesto'], ok:0, ex:'«Se valora» no es obligatorio.'},
+  {q:'«Se valora experiencia» significa que la experiencia…', op:['Suma puntos pero no es obligatoria','Es obligatoria','No importa nada','Se paga aparte'], ok:0, ex:'Es un extra.'},
+  {q:'El sueldo y el tipo de contrato aparecen en…', op:['Se ofrece','Requisitos','Se valora','Cómo inscribirse'], ok:0, ex:'Lo que la empresa te da.'},
+  {q:'Un buen currículum ocupa…', op:['Una página','Cinco páginas','Media línea','Lo que haga falta, sin límite'], ok:0, ex:'Breve y claro.'},
+  {q:'La experiencia laboral en el CV se ordena…', op:['De lo más reciente a lo más antiguo','De lo más antiguo a lo más reciente','Por orden alfabético','Como quieras'], ok:0, ex:'Lo último primero.'},
+  {q:'¿Qué correo es adecuado para un CV?', op:['ana.ruiz@gmail.com','reinadelabarrio@gmail.com','anitaxx99@gmail.com','lamejor@gmail.com'], ok:0, ex:'Nombre y apellido.'},
+  {q:'La carta de presentación sirve para…', op:['Explicar por qué quieres el puesto y qué aportas','Reclamar un producto','Pedir algo al ayuntamiento','Contar tus vacaciones'], ok:0, ex:'Acompaña al CV.'},
+  {q:'¿Cuál es un saludo formal?', op:['Estimada señora:','¡Hola, guapa!','Qué pasa','Buenas, ¿qué tal?'], ok:0, ex:'Con dos puntos.'},
+  {q:'Detrás del saludo de una carta formal se ponen…', op:['Dos puntos','Una coma','Punto y coma','Nada'], ok:0, ex:'Estimado señor:'},
+  {q:'¿Cuál es una despedida formal?', op:['Atentamente,','Un besazo','Chao','Nos vemos'], ok:0, ex:'También «Un cordial saludo».'},
+  {q:'En un correo formal se trata a la otra persona de…', op:['Usted','Tú','Colega','Tío'], ok:0, ex:'Registro formal.'},
+  {q:'El asunto de un correo debe ser…', op:['Claro y breve','Muy largo','Vacío','Un emoticono'], ok:0, ex:'Candidatura: ayudante de cocina.'},
+  {q:'«Les adjunto mi currículum» significa que…', op:['Va como archivo en el correo','Lo llevarás en mano','No lo tienes','Lo enviarás por WhatsApp'], ok:0, ex:'Adjunto = archivo pegado al correo.'},
+  {q:'La solicitud o instancia se dirige a…', op:['Una administración','Un amigo','Una tienda de ropa','Una red social'], ok:0, ex:'Ayuntamiento, Junta…'},
+  {q:'En una instancia, los hechos y motivos van en…', op:['EXPONE','SOLICITA','La firma','El asunto'], ok:0, ex:'Empiezan por «Que…».'},
+  {q:'En una instancia, lo que se pide va en…', op:['SOLICITA','EXPONE','El saludo','La despedida'], ok:0, ex:'Que se me conceda…'},
+  {q:'En una instancia, la persona a quien va dirigida se escribe…', op:['Al final y en mayúsculas','Al principio y en minúsculas','En el asunto','No se escribe'], ok:0, ex:'SR. ALCALDE DEL AYUNTAMIENTO…'},
+  {q:'Una reclamación debe ser…', op:['Educada pero firme','Con insultos para que te hagan caso','Muy vaga','Anónima'], ok:0, ex:'Con datos concretos.'},
+  {q:'En una reclamación es importante poner…', op:['Fecha, lugar y número de pedido o ticket','Tu color favorito','Un chiste','Solo tu nombre'], ok:0, ex:'Datos que se puedan comprobar.'},
+  {q:'En Andalucía, la hoja de reclamaciones…', op:['Todos los negocios deben tenerla y darla','Solo la tienen los bancos','Es de pago','No existe'], ok:0, ex:'Te quedas una copia.'},
+  {q:'«Quedo a la espera de su respuesta» es una frase de…', op:['Despedida formal','Saludo informal','Asunto','Requisito'], ok:0, ex:'Muy útil.'},
+  {q:'¿Qué NO debe aparecer en un correo formal?', op:['Emoticonos y abreviaturas de chat','El asunto','La firma','La despedida'], ok:0, ex:'Nada de «q», «xq», 😂.'},
+  {q:'«Candidatura» quiere decir…', op:['Presentarse para un puesto','Reclamar dinero','Pedir una beca','Darse de baja'], ok:0, ex:'Te presentas como candidato.'},
+  {q:'El perfil del CV es…', op:['Dos o tres líneas sobre ti y lo que buscas','La foto','Tu dirección','La lista de cursos'], ok:0, ex:'Va al principio.'},
+  {q:'Antes de enviar el CV a una oferta conviene…', op:['Comprobar que cumples los requisitos y adaptarlo','Mandarlo sin leer la oferta','Enviarlo 10 veces','Ponerle muchas fotos'], ok:0, ex:'Un CV para cada oferta.'}
+]};
+
+TEMAS['ingles-past-irregular'] = { ambito:'comunicacion', area:'Inglés', clase:9, titulo:'Past simple: irregular verbs · past continuous',
+  intro:'The most common irregular verbs in the past, and the past continuous to say what was happening. Very frequent in the exam reading and the email.',
+  apartados:[
+    {h:'1. Irregular verbs: no -ed', html:`
+      <p>Los verbos irregulares <b>no añaden -ed</b>: cambian de forma. Hay que aprenderlos de memoria. Los más usados:</p>
+      <div class="tabla"><table>
+        <tr><th>Infinitivo</th><th>Pasado</th><th>Significado</th></tr>
+        <tr><td>be</td><td><b>was / were</b></td><td>ser, estar</td></tr>
+        <tr><td>go</td><td><b>went</b></td><td>ir</td></tr>
+        <tr><td>have</td><td><b>had</b></td><td>tener</td></tr>
+        <tr><td>do</td><td><b>did</b></td><td>hacer</td></tr>
+        <tr><td>make</td><td><b>made</b></td><td>hacer, fabricar</td></tr>
+        <tr><td>get</td><td><b>got</b></td><td>conseguir, llegar</td></tr>
+        <tr><td>see</td><td><b>saw</b></td><td>ver</td></tr>
+        <tr><td>come</td><td><b>came</b></td><td>venir</td></tr>
+        <tr><td>eat / drink</td><td><b>ate / drank</b></td><td>comer / beber</td></tr>
+        <tr><td>buy</td><td><b>bought</b></td><td>comprar</td></tr>
+        <tr><td>say / tell</td><td><b>said / told</b></td><td>decir / contar</td></tr>
+        <tr><td>take / give</td><td><b>took / gave</b></td><td>coger / dar</td></tr>
+        <tr><td>meet / leave</td><td><b>met / left</b></td><td>conocer, quedar / irse</td></tr>
+        <tr><td>write / read</td><td><b>wrote / read</b></td><td>escribir / leer</td></tr>
+        <tr><td>sleep / feel</td><td><b>slept / felt</b></td><td>dormir / sentir</td></tr>
+        <tr><td>think / know</td><td><b>thought / knew</b></td><td>pensar / saber</td></tr>
+        <tr><td>find / lose</td><td><b>found / lost</b></td><td>encontrar / perder</td></tr>
+        <tr><td>begin / swim</td><td><b>began / swam</b></td><td>empezar / nadar</td></tr>
+      </table></div>`},
+    {h:'2. Negative and questions: igual que los regulares', html:`
+      <p>En negativa y pregunta se usa <b>did / didn’t</b> y el verbo vuelve al <b>infinitivo</b>:</p>
+      <p class="ej">I <b>went</b> to Granada. → I <b>didn’t go</b> to Granada. → <b>Did</b> you <b>go</b> to Granada?<br>She <b>bought</b> a coat. → She <b>didn’t buy</b> a coat. → <b>Did</b> she <b>buy</b> a coat?</p>
+      <p class="ojo"><b>Error típico:</b> <s>I didn’t went</s> · <s>Did you saw…?</s> Después de <i>did</i>, siempre infinitivo.</p>`},
+    {h:'3. Past continuous', html:`
+      <p>Se forma con <b>was / were + verbo-ing</b>. Sirve para decir lo que <b>estaba pasando</b> en un momento del pasado.</p>
+      <div class="tabla"><table>
+        <tr><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr>
+        <tr><td>I / He / She <b>was working</b></td><td>I <b>wasn’t working</b></td><td><b>Was</b> she working?</td></tr>
+        <tr><td>You / We / They <b>were working</b></td><td>They <b>weren’t working</b></td><td><b>Were</b> they working?</td></tr>
+      </table></div>
+      <p class="ej">At 9 o’clock last night I <b>was watching</b> TV.</p>`},
+    {h:'4. Past simple + past continuous: when / while', html:`
+      <p>Se combinan para contar una acción larga interrumpida por una corta:</p>
+      <p class="ej">I <b>was cooking</b> (larga) <b>when</b> the phone <b>rang</b> (corta).<br><b>While</b> we <b>were walking</b> on the beach, we <b>saw</b> a dolphin.</p>
+      <p class="ojo"><b>Truco:</b> <i>when</i> + past simple (lo que interrumpe); <i>while</i> + past continuous (lo que estaba pasando).</p>`},
+    {h:'5. Time expressions y conectores para contar una historia', html:`
+      <p><b>Cuándo:</b> yesterday, last week, two years ago, in 2019, when I was a child.</p>
+      <p><b>Orden:</b> <b>first</b> (primero), <b>then / next</b> (luego), <b>after that</b> (después de eso), <b>finally</b> (al final).</p>
+      <p class="ej">Last Saturday I went to Málaga with my cousin. First we had breakfast in a café. Then we bought some clothes. While we were walking in the park, it started to rain. Finally we took the bus home.</p>`}
+  ],
+  juego:'ingles-past-irregular',
+  ficha:{ ejercicios:[
+    {e:'Write the past simple.', items:['a) go →','b) have →','c) buy →','d) see →','e) eat →','f) take →','g) meet →','h) write →','i) make →','j) get →'], lineas:0,
+      sol:'a) went · b) had · c) bought · d) saw · e) ate · f) took · g) met · h) wrote · i) made · j) got'},
+    {e:'Complete with the past simple.', items:['a) I ______ (go) to Sevilla last weekend.','b) She ______ (buy) a new phone yesterday.','c) We ______ (see) a film on Friday.','d) They ______ (come) home late.','e) He ______ (leave) the job two years ago.'], lineas:0,
+      sol:'a) went · b) bought · c) saw · d) came · e) left'},
+    {e:'Make the sentences negative.', items:['a) I went to work.','b) She had a car.','c) They ate fish.','d) He saw the match.'], lineas:0,
+      sol:'a) I didn’t go to work. · b) She didn’t have a car. · c) They didn’t eat fish. · d) He didn’t see the match.'},
+    {e:'Make questions.', items:['a) you / go / to the party?','b) she / buy / the tickets?','c) they / meet / at the station?'], lineas:0,
+      sol:'a) Did you go to the party? · b) Did she buy the tickets? · c) Did they meet at the station?'},
+    {e:'Complete with the past continuous.', items:['a) At 8 pm I ______ (have) dinner.','b) They ______ (play) football.','c) She ______ (not / sleep).','d) What ______ you ______ (do) at 10?'], lineas:0,
+      sol:'a) was having · b) were playing · c) wasn’t sleeping · d) were, doing'},
+    {e:'Choose: past simple or past continuous.', items:['a) I (cooked / was cooking) when the phone rang.','b) While we were walking, we (saw / were seeing) a dog.','c) She (watched / was watching) TV when I arrived.','d) The phone (rang / was ringing) while I was having a shower.'], lineas:0,
+      sol:'a) was cooking · b) saw · c) was watching · d) rang'},
+    {e:'Writing (50-70 words): tell a story about a day you remember. Use five irregular verbs and first, then, finally.', items:[], lineas:8,
+      sol:'Respuesta libre. Modelo: Last summer I went to the beach with my friends. First we had breakfast in a bar. Then we swam in the sea and we ate sandwiches. While we were playing volleyball, I lost my phone! Finally a girl found it and gave it to me. It was a great day.'}
+  ]}
+};
+
+JUEGOS['ingles-past-irregular'] = { ambito:'comunicacion', titulo:'Irregular verbs and past continuous', preguntas:[
+  {q:'Past of «go»:', op:['went','goed','gone','goes'], ok:0, ex:'go → went.'},
+  {q:'Past of «have»:', op:['had','haved','has','having'], ok:0, ex:'have → had.'},
+  {q:'Past of «buy»:', op:['bought','buyed','brought','buys'], ok:0, ex:'buy → bought (no confundir con brought, de bring).'},
+  {q:'Past of «see»:', op:['saw','seed','seen','sees'], ok:0, ex:'see → saw.'},
+  {q:'Past of «eat»:', op:['ate','eated','eaten','eats'], ok:0, ex:'eat → ate.'},
+  {q:'Past of «take»:', op:['took','taked','taken','tooked'], ok:0, ex:'take → took.'},
+  {q:'Past of «come»:', op:['came','comed','come','comes'], ok:0, ex:'come → came.'},
+  {q:'Past of «make»:', op:['made','maked','make','makes'], ok:0, ex:'make → made.'},
+  {q:'Past of «get»:', op:['got','getted','gets','gotten'], ok:0, ex:'get → got.'},
+  {q:'Past of «write»:', op:['wrote','writed','written','writes'], ok:0, ex:'write → wrote.'},
+  {q:'Past of «meet»:', op:['met','meeted','meet','meets'], ok:0, ex:'meet → met.'},
+  {q:'Past of «leave»:', op:['left','leaved','leaft','leaves'], ok:0, ex:'leave → left.'},
+  {q:'Past of «say»:', op:['said','sayed','says','sayd'], ok:0, ex:'say → said.'},
+  {q:'Past of «think»:', op:['thought','thinked','thank','thinks'], ok:0, ex:'think → thought.'},
+  {q:'Past of «lose»:', op:['lost','losed','loosed','loses'], ok:0, ex:'lose → lost.'},
+  {q:'I ___ to Granada last weekend.', op:['went','go','goed','was go'], ok:0, ex:'Last weekend = past simple.'},
+  {q:'Correct sentence:', op:['I didn’t go to work','I didn’t went to work','I not went to work','I don’t went to work'], ok:0, ex:'didn’t + infinitivo.'},
+  {q:'Correct question:', op:['Did you see the match?','Did you saw the match?','You saw the match?','Saw you the match?'], ok:0, ex:'Did + sujeto + infinitivo.'},
+  {q:'At 9 pm I ___ TV.', op:['was watching','watched always','am watching','were watching'], ok:0, ex:'I → was + -ing.'},
+  {q:'They ___ football when it started to rain.', op:['were playing','was playing','played always','are playing'], ok:0, ex:'They → were.'},
+  {q:'I was cooking ___ the phone rang.', op:['when','while','during','for'], ok:0, ex:'when + past simple.'},
+  {q:'___ we were walking, we saw a dolphin.', op:['While','When','Then','First'], ok:0, ex:'while + past continuous.'},
+  {q:'«Al final» in English:', op:['finally','first','then','while'], ok:0, ex:'first → then → finally.'},
+  {q:'Negative: «She was sleeping» →', op:['She wasn’t sleeping','She didn’t sleeping','She weren’t sleeping','She not sleeping'], ok:0, ex:'was not = wasn’t.'},
+  {q:'«I ___ my phone yesterday» (perder)', op:['lost','losed','lose','was lose'], ok:0, ex:'lose → lost.'}
+]};
+
+TEMAS['social-texto-opinion'] = { ambito:'social', area:'Geografía', clase:8, titulo:'Repaso de Geografía y el texto de 150 palabras',
+  intro:'Repasamos lo más importante de Geografía jugando y aprendemos a escribir el texto de unas 150 palabras sobre un tema actual, que vale muchos puntos en el examen de Social.',
+  apartados:[
+    {h:'1. Repaso de Geografía en un vistazo', html:`
+      <div class="tabla"><table>
+        <tr><th>Tema</th><th>Lo que no puede faltar</th></tr>
+        <tr><td><b>La Tierra y los mapas</b></td><td>Rotación (día y noche) y traslación (estaciones); paralelos, meridianos, latitud y longitud; escala; husos horarios.</td></tr>
+        <tr><td><b>Relieve y ríos</b></td><td>Meseta, sistemas montañosos, depresiones del Ebro y del Guadalquivir; vertientes atlántica, mediterránea y cantábrica; el Guadalquivir.</td></tr>
+        <tr><td><b>Climas</b></td><td>Tiempo y clima; mediterráneo costero y de interior, oceánico, árido, subtropical, de montaña; problemas ambientales.</td></tr>
+        <tr><td><b>Población</b></td><td>Densidad; crecimiento natural y real; pirámides; envejecimiento.</td></tr>
+        <tr><td><b>Migraciones</b></td><td>Emigración e inmigración; causas; saldo migratorio; remesas.</td></tr>
+        <tr><td><b>Territorio</b></td><td>17 comunidades, 2 ciudades autónomas, 50 provincias; Andalucía y sus 8 provincias; división de poderes.</td></tr>
+        <tr><td><b>Economía</b></td><td>Sectores primario, secundario y terciario; paro; campo y ciudad; turismo.</td></tr>
+      </table></div>`},
+    {h:'2. Cómo es el texto del examen', html:`
+      <p>En la prueba de Social suele haber una pregunta para escribir <b>unas 150 palabras</b> sobre un <b>tema actual</b>: el cambio climático, la inmigración, el turismo, la vivienda, el paro juvenil, la igualdad… Se puntúa:</p>
+      <ul><li><b>Contenido:</b> que respondas a lo que te piden, con ideas y ejemplos.</li>
+      <li><b>Organización:</b> introducción, desarrollo y conclusión, en párrafos.</li>
+      <li><b>Expresión:</b> conectores, vocabulario adecuado y frases completas.</li>
+      <li><b>Ortografía</b> y presentación.</li></ul>
+      <p class="ojo"><b>150 palabras</b> son unas 12-15 líneas a mano. Ni la mitad ni el doble.</p>`},
+    {h:'3. La estructura en tres párrafos', html:`
+      <ol><li><b>Introducción (2-3 líneas):</b> presenta el tema y di tu opinión. <i>«Hoy en día, el turismo es una de las principales actividades de Málaga. En mi opinión, tiene muchas ventajas, pero también problemas que hay que resolver.»</i></li>
+      <li><b>Desarrollo (7-9 líneas):</b> dos o tres argumentos con un ejemplo cada uno. Puedes hablar de ventajas e inconvenientes o de causas y consecuencias.</li>
+      <li><b>Conclusión (2-3 líneas):</b> resume y propone una solución. <i>«En conclusión, el turismo es necesario, pero debe ser sostenible para que también beneficie a los vecinos.»</i></li></ol>`},
+    {h:'4. Conectores que dan puntos', html:`
+      <div class="tabla"><table>
+        <tr><th>Para…</th><th>Conectores</th></tr>
+        <tr><td>Empezar</td><td>Hoy en día, En la actualidad, En primer lugar</td></tr>
+        <tr><td>Dar tu opinión</td><td>En mi opinión, Desde mi punto de vista, Creo que</td></tr>
+        <tr><td>Añadir</td><td>Además, También, Por otro lado</td></tr>
+        <tr><td>Oponer</td><td>Sin embargo, Pero, En cambio, Aunque</td></tr>
+        <tr><td>Causa / consecuencia</td><td>Porque, Ya que · Por eso, Por lo tanto</td></tr>
+        <tr><td>Poner un ejemplo</td><td>Por ejemplo, Como ocurre en</td></tr>
+        <tr><td>Terminar</td><td>En conclusión, Para terminar, En resumen</td></tr>
+      </table></div>`},
+    {h:'5. Plan de 5 minutos antes de escribir', html:`
+      <ol><li>Lee bien la pregunta y subraya lo que te piden.</li>
+      <li>Apunta en sucio 3 ideas y un ejemplo para cada una (mejor si son de Andalucía o de tu barrio).</li>
+      <li>Decide tu opinión y tu propuesta para la conclusión.</li>
+      <li>Escribe los tres párrafos usando conectores.</li>
+      <li>Relee: tildes, mayúsculas, puntos y que no te salgas del tema.</li></ol>
+      <details><summary>Ejemplo resuelto: «¿Qué consecuencias tiene la despoblación de los pueblos?»</summary><p>En la actualidad, muchos pueblos de España se están quedando vacíos, también en Andalucía. Creo que es un problema grave para todo el país.<br><br>En primer lugar, cuando los jóvenes se van a la ciudad, en el pueblo solo queda gente mayor y cierran escuelas, bares y centros de salud. Además, el campo se abandona y aumenta el riesgo de incendios. Por otro lado, las ciudades crecen demasiado y la vivienda se encarece, como ocurre en Málaga.<br><br>En conclusión, para frenar la despoblación hay que llevar internet, transporte y trabajo a los pueblos, por ejemplo con ayudas al teletrabajo y al turismo rural.</p></details>`}
+  ],
+  juego:'social-texto-opinion',
+  ficha:{ ejercicios:[
+    {e:'¿Qué parte del texto es: introducción, desarrollo o conclusión?', items:['a) En conclusión, hay que apostar por un turismo sostenible.','b) Hoy en día, el precio de la vivienda es uno de los mayores problemas de los jóvenes.','c) Además, los pisos turísticos reducen el número de viviendas para alquilar.','d) Por ejemplo, en el centro de Málaga muchos vecinos han tenido que irse.'], lineas:0,
+      sol:'a) Conclusión · b) Introducción · c) Desarrollo · d) Desarrollo'},
+    {e:'Completa con un conector: además, sin embargo, por eso, en conclusión, por ejemplo.', items:['a) El turismo crea empleo. ______, muchos contratos son solo de verano.','b) Hay mucho paro juvenil. ______, muchos jóvenes emigran.','c) Reciclar ahorra materias primas. ______, reduce la basura.','d) Hay soluciones. ______, usar más el transporte público.','e) ______, todos podemos hacer algo por el planeta.'], lineas:0,
+      sol:'a) Sin embargo · b) Por eso · c) Además · d) Por ejemplo · e) En conclusión'},
+    {e:'Repaso de Geografía: completa.', items:['a) El movimiento de la Tierra que produce el día y la noche es la ______.','b) El río más importante de Andalucía es el ______.','c) En España hay ______ comunidades autónomas.','d) El clima de la costa de Málaga es ______.','e) El turismo pertenece al sector ______.'], lineas:0,
+      sol:'a) rotación · b) Guadalquivir · c) 17 · d) mediterráneo (costero) · e) terciario'},
+    {e:'Haz el plan de un texto sobre «El cambio climático en Andalucía»: escribe tu opinión, tres ideas con un ejemplo cada una y una propuesta.', items:[], lineas:8,
+      sol:'Respuesta libre. Ideas posibles: sequía y falta de agua (embalses vacíos), olas de calor más fuertes (salud, trabajo al aire libre), incendios y pérdida de bosques; propuesta: ahorro de agua, energías renovables, transporte público.'},
+    {e:'Escribe un texto de unas 150 palabras: «¿El turismo es bueno para Málaga?». Tres párrafos y al menos cinco conectores.', items:[], lineas:15,
+      sol:'Respuesta libre. Comprueba: introducción con opinión; desarrollo con ventajas (empleo, dinero, cultura) e inconvenientes (vivienda cara, empleo estacional, masificación) con ejemplos; conclusión con propuesta de turismo sostenible; conectores; ortografía.'}
+  ]}
+};
+
+JUEGOS['social-texto-opinion'] = { ambito:'social', titulo:'Repaso de Geografía y texto de opinión', preguntas:[
+  {q:'El día y la noche se producen por el movimiento de…', op:['Rotación','Traslación','Precesión','Nutación'], ok:0, ex:'Dura 24 horas.'},
+  {q:'Las estaciones del año se producen por…', op:['La traslación y la inclinación del eje','La rotación','La Luna','Las mareas'], ok:0, ex:'365 días y 6 horas.'},
+  {q:'La línea imaginaria que divide la Tierra en norte y sur es el…', op:['Ecuador','Meridiano de Greenwich','Trópico de Cáncer','Círculo polar'], ok:0, ex:'Paralelo 0.'},
+  {q:'La escala 1:100 000 quiere decir que 1 cm del mapa son…', op:['1 km en la realidad','100 m','10 km','1 m'], ok:0, ex:'100 000 cm = 1 km.'},
+  {q:'El río más largo de Andalucía es el…', op:['Guadalquivir','Ebro','Tajo','Genil'], ok:0, ex:'Desemboca en Sanlúcar.'},
+  {q:'El pico más alto de la península es el…', op:['Mulhacén','Teide','Aneto','Veleta'], ok:0, ex:'En Sierra Nevada.'},
+  {q:'El clima de Galicia es…', op:['Oceánico','Árido','Subtropical','Mediterráneo de interior'], ok:0, ex:'Lluvias todo el año.'},
+  {q:'La densidad de población se calcula…', op:['Habitantes : km²','km² : habitantes','Nacimientos − muertes','Habitantes · km²'], ok:0, ex:'hab/km².'},
+  {q:'Una pirámide de base estrecha indica una población…', op:['Envejecida','Muy joven','Que crece mucho','Sin mujeres'], ok:0, ex:'Pocos nacimientos.'},
+  {q:'El dinero que los emigrantes envían a su país se llama…', op:['Remesas','Saldo','Impuestos','Becas'], ok:0, ex:'Muy importante para muchas familias.'},
+  {q:'¿Cuántas provincias tiene Andalucía?', op:['8','17','50','6'], ok:0, ex:'Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga, Sevilla.'},
+  {q:'El turismo pertenece al sector…', op:['Terciario','Primario','Secundario','Industrial'], ok:0, ex:'Servicios.'},
+  {q:'El texto del examen de Social tiene unas…', op:['150 palabras','15 palabras','1500 palabras','50 palabras'], ok:0, ex:'Unas 12-15 líneas.'},
+  {q:'Las tres partes del texto son…', op:['Introducción, desarrollo y conclusión','Saludo, cuerpo y firma','Título, foto y pie','Pregunta, respuesta y nota'], ok:0, ex:'En tres párrafos.'},
+  {q:'En la introducción conviene…', op:['Presentar el tema y dar tu opinión','Poner todos los ejemplos','Despedirte','Escribir la solución'], ok:0, ex:'2-3 líneas.'},
+  {q:'En la conclusión conviene…', op:['Resumir y proponer una solución','Empezar un tema nuevo','Copiar la pregunta','Poner un chiste'], ok:0, ex:'En conclusión…'},
+  {q:'«Sin embargo» sirve para…', op:['Oponer ideas','Añadir ideas','Terminar','Poner un ejemplo'], ok:0, ex:'Como «pero».'},
+  {q:'«Además» sirve para…', op:['Añadir ideas','Oponer ideas','Dar una causa','Terminar'], ok:0, ex:'También, por otro lado.'},
+  {q:'«Por eso» indica…', op:['Consecuencia','Oposición','Ejemplo','Opinión'], ok:0, ex:'Por lo tanto.'},
+  {q:'«En mi opinión» sirve para…', op:['Dar tu opinión','Poner un ejemplo','Oponer','Terminar'], ok:0, ex:'Desde mi punto de vista.'},
+  {q:'Un buen ejemplo en el texto es…', op:['Un caso concreto, mejor si es cercano','Repetir la pregunta','Una palabra suelta','Un emoticono'], ok:0, ex:'Por ejemplo, en Málaga…'},
+  {q:'Antes de escribir conviene…', op:['Hacer un plan con 3 ideas','Empezar sin pensar','Contar las palabras de la pregunta','Copiar el texto del compañero'], ok:0, ex:'5 minutos de plan.'},
+  {q:'Al terminar el texto hay que…', op:['Releer y corregir tildes y puntos','Entregarlo sin mirar','Borrar la conclusión','Añadir 300 palabras más'], ok:0, ex:'La ortografía puntúa.'},
+  {q:'Un tema actual típico para el texto es…', op:['El cambio climático','La Prehistoria','El Imperio romano','Los dinosaurios'], ok:0, ex:'También vivienda, inmigración, igualdad…'}
+]};
+
+TEMAS['lengua-lexico'] = { ambito:'comunicacion', area:'Lengua', clase:10, titulo:'El léxico: formación de palabras, sinónimos, antónimos, polisemia y campo semántico',
+  intro:'Cómo se forman las palabras y cómo se relacionan sus significados. En el examen suelen pedirte un sinónimo, un antónimo o que digas cómo está formada una palabra.',
+  apartados:[
+    {h:'1. Las partes de una palabra', html:`
+      <ul><li><b>Lexema o raíz:</b> la parte que lleva el significado: <i><b>pan</b>adero</i>.</li>
+      <li><b>Morfemas:</b> las partes que se añaden. Pueden ser:
+        <ul><li><b>Prefijos</b>, delante: <i><b>re</b>hacer, <b>des</b>hacer, <b>in</b>útil</i>.</li>
+        <li><b>Sufijos</b>, detrás: <i>pan<b>adero</b>, feliz<b>mente</b>, casi<b>ta</b></i>.</li>
+        <li><b>Desinencias</b> de género, número, persona: <i>niñ<b>a</b>s, cant<b>amos</b></i>.</li></ul></li></ul>
+      <div class="tabla"><table>
+        <tr><th>Prefijos útiles</th><th>Significado</th><th>Ejemplo</th></tr>
+        <tr><td>des-, in-, a-</td><td>negación</td><td>deshacer, incapaz, anormal</td></tr>
+        <tr><td>re-</td><td>repetición</td><td>releer, rehacer</td></tr>
+        <tr><td>pre- / pos-</td><td>antes / después</td><td>prehistoria, posguerra</td></tr>
+        <tr><td>sub- / super-</td><td>debajo / encima, mucho</td><td>subsuelo, supermercado</td></tr>
+        <tr><td>anti-</td><td>contra</td><td>antivirus</td></tr>
+      </table></div>`},
+    {h:'2. Cómo se forman las palabras', html:`
+      <div class="tabla"><table>
+        <tr><th>Tipo</th><th>Cómo se forma</th><th>Ejemplos</th></tr>
+        <tr><td><b>Simple</b></td><td>Un solo lexema, sin prefijos ni sufijos</td><td>mar, sol, pan</td></tr>
+        <tr><td><b>Derivada</b></td><td>Lexema + prefijo y/o sufijo</td><td>panadero, deshacer, marinero</td></tr>
+        <tr><td><b>Compuesta</b></td><td>Dos o más palabras unidas</td><td>sacacorchos, girasol, lavaplatos, hispanoamericano</td></tr>
+        <tr><td><b>Parasintética</b></td><td>Prefijo y sufijo a la vez (si quitas uno, no existe)</td><td>enrojecer, atardecer, embarcar</td></tr>
+        <tr><td><b>Siglas y acrónimos</b></td><td>Iniciales o trozos de varias palabras</td><td>ONU, DNI, ESO · ovni, Renfe</td></tr>
+      </table></div>
+      <p><b>Familia léxica:</b> palabras con el mismo lexema: <i>mar, marino, marinero, marea, submarino</i>.</p>`},
+    {h:'3. Sinónimos y antónimos', html:`
+      <ul><li><b>Sinónimos:</b> palabras con significado igual o parecido: <i>coche / automóvil, empezar / comenzar, alegre / contento</i>.</li>
+      <li><b>Antónimos:</b> significado contrario: <i>alto / bajo, entrar / salir, posible / imposible</i>.</li></ul>
+      <p class="ojo"><b>En el examen</b>, el sinónimo debe encajar en la frase del texto. «Tiene una <b>pesada</b> mochila» → <i>pesada = que pesa mucho</i>; pero «Es un tío muy <b>pesado</b>» → <i>pesado = molesto</i>.</p>`},
+    {h:'4. Polisemia y homonimia', html:`
+      <ul><li><b>Palabra polisémica:</b> una palabra con <b>varios significados relacionados</b>: <i>la <b>pata</b> de la mesa / la <b>pata</b> del perro; el <b>ratón</b> del ordenador / el <b>ratón</b> animal</i>.</li>
+      <li><b>Homónimas:</b> palabras distintas que suenan igual:
+        <ul><li><b>Homógrafas</b> (se escriben igual): <i>vino</i> (bebida) / <i>vino</i> (de venir).</li>
+        <li><b>Homófonas</b> (suenan igual, se escriben distinto): <i>hola / ola, vaca / baca, tuvo / tubo, hecho / echo</i>.</li></ul></li></ul>`},
+    {h:'5. Campo semántico y otras relaciones', html:`
+      <ul><li><b>Campo semántico:</b> palabras de la misma categoría gramatical que comparten un significado: <i>lunes, martes, miércoles…</i> (días de la semana); <i>cocinero, camarero, friegaplatos</i> (trabajos de hostelería).</li>
+      <li><b>Hiperónimo e hipónimos:</b> la palabra general y las concretas: <i><b>fruta</b> → manzana, plátano, naranja</i>.</li>
+      <li><b>Campo léxico o asociativo:</b> palabras relacionadas con un tema aunque sean de distinta clase: <i>playa: arena, bañarse, toalla, caluroso</i>.</li></ul>
+      <p class="ojo"><b>No confundas</b> familia léxica (mismo lexema: <i>pan, panadero</i>) con campo semántico (mismo significado común: <i>pan, bollo, magdalena</i>).</p>`}
+  ],
+  juego:'lengua-lexico',
+  ficha:{ ejercicios:[
+    {e:'Separa el lexema y los morfemas.', items:['a) panadería','b) deshacer','c) marinero','d) releer','e) felizmente'], lineas:3,
+      sol:'a) pan- (lexema) + -adería · b) des- + hac- + -er · c) mar- + -inero · d) re- + le- + -er · e) feliz- + -mente'},
+    {e:'¿Simple, derivada, compuesta o parasintética?', items:['a) sol','b) girasol','c) solar','d) enrojecer','e) sacacorchos','f) zapatero','g) atardecer','h) mesa'], lineas:0,
+      sol:'a) Simple · b) Compuesta · c) Derivada · d) Parasintética · e) Compuesta · f) Derivada · g) Parasintética · h) Simple'},
+    {e:'Escribe un sinónimo.', items:['a) comenzar','b) coche','c) contento','d) hablar','e) rápido'], lineas:0,
+      sol:'a) empezar · b) automóvil · c) alegre · d) conversar / charlar · e) veloz'},
+    {e:'Escribe un antónimo.', items:['a) alto','b) entrar','c) posible','d) rico','e) aparecer'], lineas:0,
+      sol:'a) bajo · b) salir · c) imposible · d) pobre · e) desaparecer'},
+    {e:'¿Polisemia u homonimia? Explica los dos significados.', items:['a) La pata de la mesa / la pata del gato','b) Vino a casa / un vaso de vino','c) Hola, ¿qué tal? / Una ola enorme','d) El ratón del ordenador / el ratón del campo'], lineas:4,
+      sol:'a) Polisemia · b) Homonimia (homógrafas) · c) Homonimia (homófonas) · d) Polisemia'},
+    {e:'Escribe la familia léxica de «flor» (cuatro palabras) y el campo semántico de «muebles» (cuatro palabras).', items:[], lineas:2,
+      sol:'Familia de flor: florero, floristería, florecer, florido, floral. Campo de muebles: mesa, silla, armario, sofá, cama.'},
+    {e:'Escribe el hiperónimo.', items:['a) rosa, clavel, margarita →','b) coche, autobús, moto →','c) perro, gato, caballo →'], lineas:0,
+      sol:'a) flor · b) vehículo · c) animal (mamífero)'}
+  ]}
+};
+
+JUEGOS['lengua-lexico'] = { ambito:'comunicacion', titulo:'El léxico', preguntas:[
+  {q:'La parte de la palabra que lleva el significado es el…', op:['Lexema','Prefijo','Sufijo','Morfema de número'], ok:0, ex:'También se llama raíz.'},
+  {q:'En «deshacer», «des-» es un…', op:['Prefijo','Sufijo','Lexema','Desinencia'], ok:0, ex:'Va delante.'},
+  {q:'En «panadero», «-adero» es un…', op:['Sufijo','Prefijo','Lexema','Acrónimo'], ok:0, ex:'Va detrás.'},
+  {q:'«Mar» es una palabra…', op:['Simple','Derivada','Compuesta','Parasintética'], ok:0, ex:'Un solo lexema.'},
+  {q:'«Marinero» es una palabra…', op:['Derivada','Simple','Compuesta','Sigla'], ok:0, ex:'mar + -inero.'},
+  {q:'«Girasol» es una palabra…', op:['Compuesta','Derivada','Simple','Parasintética'], ok:0, ex:'gira + sol.'},
+  {q:'«Enrojecer» es una palabra…', op:['Parasintética','Compuesta','Simple','Sigla'], ok:0, ex:'en- + roj- + -ecer a la vez.'},
+  {q:'«DNI» es una…', op:['Sigla','Palabra compuesta','Palabra derivada','Palabra polisémica'], ok:0, ex:'Documento Nacional de Identidad.'},
+  {q:'El prefijo «re-» significa…', op:['Repetición','Negación','Antes','Contra'], ok:0, ex:'releer, rehacer.'},
+  {q:'El prefijo «anti-» significa…', op:['Contra','Después','Mucho','Debajo'], ok:0, ex:'antivirus.'},
+  {q:'«Mar, marino, marea, submarino» forman una…', op:['Familia léxica','Campo semántico','Sigla','Polisemia'], ok:0, ex:'Mismo lexema.'},
+  {q:'Un sinónimo de «comenzar» es…', op:['empezar','terminar','seguir','parar'], ok:0, ex:'Mismo significado.'},
+  {q:'Un sinónimo de «alegre» es…', op:['contento','triste','serio','cansado'], ok:0, ex:'Significado parecido.'},
+  {q:'Un antónimo de «posible» es…', op:['imposible','probable','fácil','seguro'], ok:0, ex:'Prefijo im- de negación.'},
+  {q:'Un antónimo de «entrar» es…', op:['salir','pasar','venir','llegar'], ok:0, ex:'Significado contrario.'},
+  {q:'Una palabra con varios significados relacionados es…', op:['Polisémica','Homófona','Sinónima','Antónima'], ok:0, ex:'La pata de la mesa / del perro.'},
+  {q:'«Hola» y «ola» son palabras…', op:['Homófonas','Sinónimas','Polisémicas','Antónimas'], ok:0, ex:'Suenan igual, se escriben distinto.'},
+  {q:'«Vino» (bebida) y «vino» (de venir) son…', op:['Homógrafas','Sinónimas','Antónimas','Derivadas'], ok:0, ex:'Se escriben igual y son palabras distintas.'},
+  {q:'«Tuvo» y «tubo» son…', op:['Homófonas','Sinónimas','Familia léxica','Polisémicas'], ok:0, ex:'tuvo (tener) / tubo (cilindro).'},
+  {q:'«Lunes, martes, miércoles» forman un…', op:['Campo semántico','Familia léxica','Grupo de siglas','Conjunto de antónimos'], ok:0, ex:'Días de la semana.'},
+  {q:'El hiperónimo de «rosa, clavel, margarita» es…', op:['flor','planta de interior','jardín','perfume'], ok:0, ex:'La palabra general.'},
+  {q:'«Manzana» respecto a «fruta» es un…', op:['Hipónimo','Hiperónimo','Antónimo','Sinónimo'], ok:0, ex:'La palabra concreta.'},
+  {q:'«Pan, panadero, panadería» son…', op:['Familia léxica','Campo semántico','Antónimos','Homófonas'], ok:0, ex:'Mismo lexema: pan-.'},
+  {q:'«El ratón del ordenador» es un ejemplo de…', op:['Polisemia','Homofonía','Antonimia','Sigla'], ok:0, ex:'Se parece al animal.'},
+  {q:'«Supermercado» lleva el prefijo «super-», que significa…', op:['Mucho, encima','Contra','Repetición','Negación'], ok:0, ex:'super-, sobre-.'}
+]};
+
+TEMAS['ingles-email-informal'] = { ambito:'comunicacion', area:'Inglés', clase:10, titulo:'Writing: the informal email (50-70 words)',
+  intro:'In the exam you have to write a short email to a friend. Here you have the structure, useful phrases and models to get all the points.',
+  apartados:[
+    {h:'1. What the exam asks for', html:`
+      <p>Normalmente te piden un correo a un amigo o amiga de <b>50-70 palabras</b> para: contar qué hiciste (past), hablar de tus planes, describir tu casa, tu barrio o tu familia, invitar a alguien o responder a un correo.</p>
+      <p class="ojo"><b>Puntúa:</b> que respondas a <b>todo</b> lo que te piden, la estructura del correo, la gramática y el vocabulario. ¡Cuenta las palabras!</p>`},
+    {h:'2. The structure', html:`
+      <div class="tabla"><table>
+        <tr><th>Parte</th><th>Ejemplos</th></tr>
+        <tr><td><b>Greeting</b> (saludo)</td><td>Hi Laura, · Hello Tom, · Dear Ana,</td></tr>
+        <tr><td><b>Opening</b> (primera frase)</td><td>How are you? · Thanks for your email. · I hope you are well.</td></tr>
+        <tr><td><b>Body</b> (el mensaje)</td><td>2-4 frases que respondan a lo que te piden.</td></tr>
+        <tr><td><b>Closing</b> (cierre)</td><td>Write soon! · See you soon! · Let me know.</td></tr>
+        <tr><td><b>Sign off</b> (despedida y nombre)</td><td>Love, · Best wishes, · Bye for now, + tu nombre</td></tr>
+      </table></div>`},
+    {h:'3. Useful phrases', html:`
+      <ul><li><b>Contar algo:</b> <i>Last weekend I went to… / I had a great time. / It was amazing!</i></li>
+      <li><b>Planes:</b> <i>Next Saturday I’m going to… / Would you like to come?</i></li>
+      <li><b>Describir:</b> <i>My flat is small but nice. There are two bedrooms. / My brother is tall and he has got short hair.</i></li>
+      <li><b>Invitar y quedar:</b> <i>Do you want to…? / Let’s meet at 6 at the bus station.</i></li>
+      <li><b>Conectores:</b> <i>and, but, because, so, also, then</i>.</li></ul>`},
+    {h:'4. Models', html:`
+      <p class="ej"><b>Task:</b> Write an email to your friend Sam. Tell him what you did last weekend.<br><br>
+      <i>Hi Sam,<br>How are you? Last weekend was great! On Saturday I went to Málaga with my cousins. We visited the Alcazaba and then we had lunch on the beach. In the evening we watched a film at home. On Sunday I was very tired, so I stayed in bed. What did you do?<br>Write soon!<br>Love,<br>Nadia</i> (63 words)</p>
+      <p class="ej"><b>Task:</b> Invite your friend to your birthday party.<br><br>
+      <i>Hello Lucía,<br>Thanks for your email. Next Friday is my birthday and I’m going to have a party at my house. It starts at 8 pm. There is going to be music, pizza and a big cake! Would you like to come? My address is Calle Victoria 12. Let me know, please.<br>See you soon,<br>Omar</i> (58 words)</p>`},
+    {h:'5. Checklist before you finish', html:`
+      <ol><li>¿He contestado a <b>todas</b> las preguntas de la tarea?</li>
+      <li>¿Tiene saludo, despedida y mi nombre?</li>
+      <li>¿Está entre 50 y 70 palabras?</li>
+      <li>¿He usado el tiempo verbal correcto (past para lo que pasó, going to para planes)?</li>
+      <li>¿Mayúsculas en <b>I</b>, nombres, días y meses (<i>Monday, May</i>)?</li>
+      <li>¿He usado conectores (and, but, because, so)?</li></ol>`}
+  ],
+  juego:'ingles-email-informal',
+  ficha:{ ejercicios:[
+    {e:'Order the parts of the email.', items:['Love, Ana','Hi Pablo,','Write soon!','How are you? Thanks for your email.','Last Sunday I went to the beach with my family. It was sunny and we swam a lot.'], lineas:0,
+      sol:'1. Hi Pablo, · 2. How are you? Thanks for your email. · 3. Last Sunday I went to the beach… · 4. Write soon! · 5. Love, Ana'},
+    {e:'Greeting, opening, closing or sign off?', items:['a) Dear Tom,','b) Best wishes,','c) I hope you are well.','d) See you soon!','e) Hello Marta,','f) Love,'], lineas:0,
+      sol:'a) Greeting · b) Sign off · c) Opening · d) Closing · e) Greeting · f) Sign off'},
+    {e:'Complete with and, but, because or so.', items:['a) I like my flat ______ it is very small.','b) I was tired ______ I went to bed early.','c) I study English ______ I want a better job.','d) We had pizza ______ salad.'], lineas:0,
+      sol:'a) but · b) so · c) because · d) and'},
+    {e:'Correct the mistakes.', items:['a) i went to malaga on saturday.','b) Last weekend I go to the cinema.','c) Would you like come to my party?','d) Next friday I going to visit my aunt.'], lineas:0,
+      sol:'a) I went to Málaga on Saturday. · b) Last weekend I went to the cinema. · c) Would you like to come to my party? · d) Next Friday I am going to visit my aunt.'},
+    {e:'Writing (50-70 words): write an email to your friend Alex. Tell him about your new course at the E2O: where it is, what you study and what you like.', items:[], lineas:8,
+      sol:'Respuesta libre. Modelo: Hi Alex, How are you? I have got great news! I am studying at a school in Málaga to get my ESO certificate. I go on Mondays, Wednesdays and Thursdays. We study Maths, Spanish, English and Geography. I like it because the teachers are very nice and I have made new friends. What about you? Write soon! Love, Sara'},
+    {e:'Writing (50-70 words): invite a friend to go to the cinema next Saturday. Say which film, when and where you are going to meet.', items:[], lineas:8,
+      sol:'Respuesta libre. Debe incluir: saludo, la invitación (Would you like to…?), película, día y hora, lugar de encuentro (Let’s meet at…), cierre (Let me know!) y despedida con nombre.'}
+  ]}
+};
+
+JUEGOS['ingles-email-informal'] = { ambito:'comunicacion', titulo:'The informal email', preguntas:[
+  {q:'An informal email in the exam has…', op:['50-70 words','10-20 words','200-300 words','500 words'], ok:0, ex:'Cuenta las palabras.'},
+  {q:'Which is a greeting?', op:['Hi Laura,','Love,','Write soon!','Best wishes,'], ok:0, ex:'Saludo al principio.'},
+  {q:'Which is a sign off?', op:['Best wishes,','Hello Tom,','How are you?','Dear Ana,'], ok:0, ex:'Despedida antes del nombre.'},
+  {q:'Which is a good opening sentence?', op:['Thanks for your email.','Love, Ana','See you!','Dear Sir or Madam'], ok:0, ex:'Primera frase del correo.'},
+  {q:'«Write soon!» is a…', op:['Closing','Greeting','Opening','Subject'], ok:0, ex:'Va al final.'},
+  {q:'«Dear Sir or Madam» is…', op:['Formal, not for a friend','Informal','A sign off','A closing'], ok:0, ex:'Para un amigo: Hi / Hello / Dear + nombre.'},
+  {q:'To invite someone you say…', op:['Would you like to come?','I came yesterday.','Do you came?','I like come.'], ok:0, ex:'Would you like + to + verbo.'},
+  {q:'«Quedemos a las 6» in English:', op:['Let’s meet at 6.','Let’s meeting at 6.','We meet 6.','Meet us 6.'], ok:0, ex:'Let’s + infinitivo.'},
+  {q:'To talk about last weekend you use…', op:['Past simple','Present continuous','Future','Imperative'], ok:0, ex:'I went, I had, I visited…'},
+  {q:'To talk about plans you use…', op:['going to','past simple','was / were','did'], ok:0, ex:'I’m going to visit…'},
+  {q:'Last weekend I ___ to the beach.', op:['went','go','going','am going'], ok:0, ex:'Pasado irregular.'},
+  {q:'Next Friday I ___ have a party.', op:['am going to','went to','was','did'], ok:0, ex:'Plan futuro.'},
+  {q:'I was tired, ___ I went to bed.', op:['so','but','because','or'], ok:0, ex:'so = así que.'},
+  {q:'I like my flat ___ it is small.', op:['but','so','because','and then'], ok:0, ex:'but = pero.'},
+  {q:'I study English ___ I want a better job.', op:['because','so','but','or'], ok:0, ex:'because = porque.'},
+  {q:'Which needs a capital letter?', op:['Monday','house','beach','friend'], ok:0, ex:'Días, meses, nombres e I.'},
+  {q:'Correct:', op:['I went to Málaga on Saturday.','i went to málaga on saturday.','I go to Málaga on Saturday last.','I went to málaga On saturday.'], ok:0, ex:'Mayúsculas en I, Málaga y Saturday.'},
+  {q:'«Gracias por tu correo» in English:', op:['Thanks for your email.','Thank you for your mail me.','Thanks to email.','Thanks your email.'], ok:0, ex:'Thanks for…'},
+  {q:'«Espero que estés bien»:', op:['I hope you are well.','I wait you are good.','I hope you be well.','I expect you good.'], ok:0, ex:'Muy típica.'},
+  {q:'If the task has three questions, you must answer…', op:['All three','Only one','Only the first','None, just say hello'], ok:0, ex:'Si falta una, pierdes puntos.'},
+  {q:'Before you finish you should…', op:['Count the words and check the task','Add 100 more words','Remove the greeting','Write in Spanish'], ok:0, ex:'Checklist.'},
+  {q:'«There ___ two bedrooms in my flat.»', op:['are','is','be','has'], ok:0, ex:'There are + plural.'}
+]};
+
+TEMAS['social-prehistoria'] = { ambito:'social', area:'Historia', clase:9, titulo:'La Prehistoria: Paleolítico, Neolítico y Edad de los Metales',
+  intro:'Empezamos la Historia por el principio: cómo vivían los primeros seres humanos y qué huellas dejaron en Andalucía, desde la Cueva de Nerja hasta los Dólmenes de Antequera.',
+  apartados:[
+    {h:'1. Historia y Prehistoria', html:`
+      <p>La <b>Prehistoria</b> es la etapa más larga de la humanidad: va desde la aparición del ser humano (hace más de 2 millones de años) hasta la <b>invención de la escritura</b>, hacia el 3000 a. C. A partir de ahí empieza la <b>Historia</b>.</p>
+      <div class="tabla"><table>
+        <tr><th>Etapa</th><th>Cuándo</th><th>Lo más importante</th></tr>
+        <tr><td><b>Paleolítico</b> (piedra antigua)</td><td>Desde hace más de 2 millones de años hasta el 10 000 a. C.</td><td>Cazadores y recolectores nómadas</td></tr>
+        <tr><td><b>Neolítico</b> (piedra nueva)</td><td>10 000 – 4000 a. C. (en la península, algo más tarde)</td><td>Agricultura, ganadería y poblados</td></tr>
+        <tr><td><b>Edad de los Metales</b></td><td>4000 a. C. – llegada de los pueblos colonizadores</td><td>Cobre, bronce y hierro; comercio</td></tr>
+      </table></div>
+      <p class="ojo"><b>a. C.</b> = antes de Cristo; los años se cuentan hacia atrás (el 3000 a. C. es más antiguo que el 1000 a. C.). <b>d. C.</b> = después de Cristo.</p>`},
+    {h:'2. El Paleolítico', html:`
+      <ul><li><b>Forma de vida:</b> <b>nómadas</b>: se movían siguiendo a los animales. Vivían de la <b>caza, la pesca y la recolección</b>.</li>
+      <li><b>Viviendas:</b> cuevas, abrigos de roca y cabañas de pieles.</li>
+      <li><b>Herramientas:</b> de <b>piedra tallada</b> (golpeando una piedra con otra), hueso y madera.</li>
+      <li><b>Gran descubrimiento:</b> el <b>fuego</b>, para calentarse, cocinar y defenderse.</li>
+      <li><b>Arte rupestre:</b> pinturas en las paredes de las cuevas (animales, manos) y pequeñas figuras llamadas <i>venus</i>.</li></ul>
+      <p><b>En Andalucía:</b> la <b>Cueva de Nerja</b> (Málaga) tiene algunas de las pinturas más antiguas conocidas; también la Cueva de la Pileta (Benaoján). En el norte de España, la famosa <b>Cueva de Altamira</b> (Cantabria).</p>`},
+    {h:'3. El Neolítico: la gran revolución', html:`
+      <p>El clima se hizo más templado y el ser humano aprendió a <b>cultivar</b> (trigo, cebada) y a <b>domesticar animales</b> (ovejas, cabras, vacas). Fue tan importante que se llama <b>revolución neolítica</b>.</p>
+      <ul><li>Se hicieron <b>sedentarios</b>: vivían en <b>poblados</b> fijos junto a los campos.</li>
+      <li><b>Piedra pulida</b> (más fina y resistente), <b>cerámica</b> para guardar alimentos y <b>tejidos</b>.</li>
+      <li>Aparecen el <b>trabajo especializado</b> (agricultores, artesanos), el <b>comercio</b> y las primeras desigualdades.</li></ul>`},
+    {h:'4. La Edad de los Metales', html:`
+      <p>Se empezaron a trabajar los metales en este orden: <b>cobre → bronce</b> (cobre + estaño, más duro) <b>→ hierro</b>.</p>
+      <ul><li>Mejores armas y herramientas; más <b>comercio</b> y más guerras.</li>
+      <li>Poblados amurallados y jefes cada vez más poderosos.</li>
+      <li><b>Megalitismo:</b> grandes construcciones de piedra: <b>menhires</b> (piedra vertical), <b>dólmenes</b> (tumbas colectivas con grandes losas) y <b>cromlechs</b> (piedras en círculo).</li></ul>
+      <p><b>En Andalucía:</b> los <b>Dólmenes de Antequera</b> (Menga, Viera y El Romeral), Patrimonio de la Humanidad; el poblado de <b>Los Millares</b> (Almería), de la Edad del Cobre; y la cultura de <b>El Argar</b> (Edad del Bronce), en el sureste.</p>`},
+    {h:'5. Cómo lo sabemos: las fuentes', html:`
+      <p>Como no había escritura, conocemos la Prehistoria por los <b>restos materiales</b>: huesos, herramientas, cerámica, pinturas, tumbas y poblados. Los estudian los <b>arqueólogos</b> en los yacimientos.</p>
+      <p class="ojo"><b>Para el examen:</b> sabe ordenar las tres etapas, explicar la diferencia entre <b>nómada y sedentario</b>, y entre <b>piedra tallada y pulida</b>, y nombrar algún yacimiento andaluz.</p>`}
+  ],
+  juego:'social-prehistoria',
+  ficha:{ ejercicios:[
+    {e:'Ordena las etapas de la Prehistoria.', items:['Neolítico','Edad de los Metales','Paleolítico'], lineas:0,
+      sol:'1. Paleolítico · 2. Neolítico · 3. Edad de los Metales'},
+    {e:'¿Paleolítico, Neolítico o Edad de los Metales?', items:['a) Vivían de la caza y la recolección.','b) Aprendieron a cultivar trigo.','c) Fabricaban armas de bronce.','d) Herramientas de piedra tallada.','e) Vivían en poblados junto a sus campos.','f) Construyeron los Dólmenes de Antequera.','g) Pintaron animales en las cuevas.','h) Usaban cerámica para guardar alimentos.'], lineas:0,
+      sol:'a) Paleolítico · b) Neolítico · c) Metales · d) Paleolítico · e) Neolítico · f) Metales (megalitismo) · g) Paleolítico · h) Neolítico'},
+    {e:'Completa.', items:['a) La Prehistoria termina con la invención de la ______.','b) Los pueblos que se mueven de un sitio a otro son ______.','c) El bronce es una mezcla de cobre y ______.','d) Una tumba colectiva hecha con grandes losas de piedra es un ______.','e) Las pinturas en las paredes de las cuevas se llaman arte ______.'], lineas:0,
+      sol:'a) escritura · b) nómadas · c) estaño · d) dolmen · e) rupestre'},
+    {e:'Explica por qué el paso al Neolítico se llama «revolución».', items:[], lineas:4,
+      sol:'Porque cambió por completo la forma de vida: con la agricultura y la ganadería las personas dejaron de ser nómadas, vivieron en poblados, tuvieron excedentes, aparecieron oficios, el comercio y las primeras desigualdades.'},
+    {e:'Une cada lugar con su etapa.', items:['Cueva de Nerja','Dólmenes de Antequera','Los Millares','El Argar','→ Paleolítico','→ Edad del Cobre (megalitismo)','→ Edad del Cobre (poblado amurallado)','→ Edad del Bronce'], lineas:0,
+      sol:'Cueva de Nerja → Paleolítico · Dólmenes de Antequera → Edad del Cobre (megalitismo) · Los Millares → Edad del Cobre (poblado) · El Argar → Edad del Bronce'},
+    {e:'Verdadero o falso. Corrige las falsas.', items:['a) En el Paleolítico ya se cultivaba la tierra.','b) El fuego se descubrió en el Paleolítico.','c) El hierro se trabajó antes que el cobre.','d) Conocemos la Prehistoria por los restos materiales.','e) Los Dólmenes de Antequera son Patrimonio de la Humanidad.'], lineas:3,
+      sol:'a) F: la agricultura llega en el Neolítico. · b) V · c) F: primero cobre, luego bronce y luego hierro. · d) V · e) V'}
+  ]}
+};
+
+JUEGOS['social-prehistoria'] = { ambito:'social', titulo:'La Prehistoria', preguntas:[
+  {q:'La Prehistoria termina con…', op:['La invención de la escritura','La llegada de los romanos','El descubrimiento del fuego','La agricultura'], ok:0, ex:'Hacia el 3000 a. C.'},
+  {q:'La etapa más larga de la Prehistoria es el…', op:['Paleolítico','Neolítico','Edad del Bronce','Edad del Hierro'], ok:0, ex:'Más de 2 millones de años.'},
+  {q:'Orden correcto:', op:['Paleolítico, Neolítico, Edad de los Metales','Neolítico, Paleolítico, Metales','Metales, Neolítico, Paleolítico','Paleolítico, Metales, Neolítico'], ok:0, ex:'Piedra antigua, piedra nueva, metales.'},
+  {q:'En el Paleolítico vivían de…', op:['La caza, la pesca y la recolección','La agricultura','El comercio de metales','La industria'], ok:0, ex:'Eran nómadas.'},
+  {q:'Un pueblo nómada…', op:['Se desplaza de un lugar a otro','Vive siempre en el mismo poblado','Cultiva la tierra','Trabaja el hierro'], ok:0, ex:'Siguiendo a los animales.'},
+  {q:'Las herramientas del Paleolítico eran de piedra…', op:['Tallada','Pulida','Fundida','Pintada'], ok:0, ex:'Golpeando una piedra con otra.'},
+  {q:'El gran descubrimiento del Paleolítico fue…', op:['El fuego','La rueda','La escritura','El bronce'], ok:0, ex:'Calor, cocina y defensa.'},
+  {q:'Las pinturas en las paredes de las cuevas se llaman…', op:['Arte rupestre','Mosaicos','Frescos romanos','Megalitos'], ok:0, ex:'Animales y manos.'},
+  {q:'Una cueva malagueña con pinturas muy antiguas es…', op:['La Cueva de Nerja','La Cueva de Altamira','Los Millares','El Argar'], ok:0, ex:'Altamira está en Cantabria.'},
+  {q:'En el Neolítico el ser humano aprendió…', op:['A cultivar y domesticar animales','A escribir','A trabajar el hierro','A pintar cuevas'], ok:0, ex:'La revolución neolítica.'},
+  {q:'Un pueblo sedentario…', op:['Vive en un lugar fijo','Se mueve continuamente','No come carne','Vive en el mar'], ok:0, ex:'En poblados junto a los campos.'},
+  {q:'En el Neolítico las herramientas eran de piedra…', op:['Pulida','Tallada','De cobre','De hierro'], ok:0, ex:'Más fina y resistente.'},
+  {q:'La cerámica sirvió sobre todo para…', op:['Guardar y cocinar alimentos','Hacer armas','Pintar cuevas','Construir dólmenes'], ok:0, ex:'Gracias a los excedentes.'},
+  {q:'El primer metal que se trabajó fue el…', op:['Cobre','Hierro','Bronce','Oro'], ok:0, ex:'Cobre → bronce → hierro.'},
+  {q:'El bronce es una mezcla de…', op:['Cobre y estaño','Hierro y carbón','Oro y plata','Cobre y hierro'], ok:0, ex:'Más duro que el cobre.'},
+  {q:'Un dolmen es…', op:['Una tumba colectiva de grandes piedras','Una pintura','Una herramienta','Un tipo de cerámica'], ok:0, ex:'Megalitismo.'},
+  {q:'Una piedra grande colocada en vertical es un…', op:['Menhir','Dolmen','Cromlech','Bifaz'], ok:0, ex:'Cromlech: piedras en círculo.'},
+  {q:'Los Dólmenes de Antequera son…', op:['Patrimonio de la Humanidad','Un castillo árabe','Un teatro romano','Una cueva con pinturas'], ok:0, ex:'Menga, Viera y El Romeral.'},
+  {q:'Los Millares es un poblado de la Edad del Cobre en…', op:['Almería','Málaga','Sevilla','Cantabria'], ok:0, ex:'Poblado amurallado.'},
+  {q:'El Argar es una cultura de la Edad del…', op:['Bronce','Piedra tallada','Hierro romano','Paleolítico'], ok:0, ex:'En el sureste peninsular.'},
+  {q:'Conocemos la Prehistoria gracias a…', op:['Los restos materiales','Los libros de la época','Los periódicos','Las cartas'], ok:0, ex:'No había escritura.'},
+  {q:'Las personas que estudian los yacimientos son…', op:['Arqueólogos','Astrónomos','Geógrafos','Biólogos marinos'], ok:0, ex:'Excavan los restos.'},
+  {q:'«a. C.» significa…', op:['Antes de Cristo','Año común','Antes de la cultura','Arte cristiano'], ok:0, ex:'Se cuenta hacia atrás.'},
+  {q:'¿Qué es más antiguo?', op:['3000 a. C.','1000 a. C.','500 d. C.','2000 d. C.'], ok:0, ex:'Antes de Cristo, cuanto mayor el número, más antiguo.'},
+  {q:'Con la agricultura aparecieron…', op:['Los excedentes, el comercio y las desigualdades','Los ordenadores','Las cuevas','Los dinosaurios'], ok:0, ex:'Cambió la sociedad.'}
+]};
+
 /* ===== DIBUJOS DE LAS DIAPOSITIVAS ===== */
 const FIGS = {
   'social-mapas':{1:[['soc-lineas','Paralelos y meridianos']],2:[['soc-coordenadas','Latitud y longitud']],3:[['soc-tipos-mapa','Los tres tipos de mapa'],['soc-escala','La escala numérica y la gráfica']],4:[['soc-husos','Los husos horarios']]},
@@ -3297,6 +3817,47 @@ Object.assign(FICHAS_AUTO, {
   2:{op:['Ocupada','Parada','Inactiva'], r:['Ocupada','Parada','Inactiva','Inactiva','Ocupada']},
   3:{op:['Ortogonal','Irregular','Radiocéntrico'], r:['Ortogonal','Irregular','Radiocéntrico']},
   6:{op:OP_VF, r:['Falso','Verdadero','Falso','Verdadero','Falso']}
+}
+});
+Object.assign(FICHAS_AUTO, {
+'lengua-textos-practicos': {
+  0:{ctx:1, it:[['a) ¿Qué puesto se ofrece?','ayudante de cocina|de ayudante de cocina'],['b) ¿Qué es obligatorio tener?','Carné de manipulador de alimentos y disponibilidad de fines de semana',['Carné de manipulador de alimentos y disponibilidad de fines de semana','Experiencia en cocina','Carné de conducir','Nivel alto de inglés']],['c) ¿Qué no es obligatorio pero suma?','La experiencia',['La experiencia','El carné de manipulador','La disponibilidad de fines de semana','La referencia']],['d) ¿Cuántos meses dura el contrato?','n:6'],['e) ¿Qué hay que poner en el asunto?','AC-12|la referencia AC-12|referencia AC-12|AC12'],['f) ¿Hasta qué día hay plazo?','15 de diciembre|el 15 de diciembre|hasta el 15 de diciembre|15/12|15-12']]},
+  1:{op:['Datos personales','Perfil','Experiencia laboral','Formación','Idiomas e informática'], it:[['1.º','Datos personales'],['2.º','Perfil'],['3.º','Experiencia laboral'],['4.º','Formación'],['5.º','Idiomas e informática']]},
+  2:{op:['Formal','Informal'], r:['Informal','Formal','Informal','Formal','Formal','Informal']},
+  3:{op:['Expone','Solicita'], r:['Solicita','Expone','Expone','Solicita']}
+},
+'ingles-past-irregular': {
+  0:{r:['went','had','bought','saw','ate','took','met','wrote','made','got']},
+  1:{nota:'Escribe solo el verbo.', r:['went','bought','saw','came','left']},
+  2:{r:["I didn't go to work|I did not go to work","She didn't have a car|She did not have a car","They didn't eat fish|They did not eat fish","He didn't see the match|He did not see the match"]},
+  3:{r:['Did you go to the party','Did she buy the tickets','Did they meet at the station']},
+  4:{nota:'Escribe solo las palabras que faltan.', it:[['a) At 8 pm I ___ (have) dinner.','was having'],['b) They ___ (play) football.','were playing'],['c) She ___ (not / sleep).',"wasn't sleeping|was not sleeping"],['d) What ___ you … (do) at 10? (1)','were'],['d) What … you ___ (do) at 10? (2)','doing']]},
+  5:{it:[['a) I ___ when the phone rang.','was cooking',['cooked','was cooking']],['b) While we were walking, we ___ a dog.','saw',['saw','were seeing']],['c) She ___ TV when I arrived.','was watching',['watched','was watching']],['d) The phone ___ while I was having a shower.','rang',['rang','was ringing']]]}
+},
+'social-texto-opinion': {
+  0:{op:['Introducción','Desarrollo','Conclusión'], r:['Conclusión','Introducción','Desarrollo','Desarrollo']},
+  1:{op:['Además','Sin embargo','Por eso','Por ejemplo','En conclusión'], it:[['a) El turismo crea empleo. ___, muchos contratos son solo de verano.','Sin embargo'],['b) Hay mucho paro juvenil. ___, muchos jóvenes emigran.','Por eso'],['c) Reciclar ahorra materias primas. ___, reduce la basura.','Además'],['d) Hay soluciones. ___, usar más el transporte público.','Por ejemplo'],['e) ___, todos podemos hacer algo por el planeta.','En conclusión']]},
+  2:{r:['rotación|la rotación','Guadalquivir|el Guadalquivir','n:17','mediterráneo|mediterráneo costero|clima mediterráneo|mediterráneo de costa','terciario|el terciario|sector terciario|el sector terciario|servicios']}
+},
+'lengua-lexico': {
+  1:{op:['Simple','Derivada','Compuesta','Parasintética'], r:['Simple','Compuesta','Derivada','Parasintética','Compuesta','Derivada','Parasintética','Simple']},
+  2:{r:['empezar|iniciar|principiar','automóvil|auto|vehículo|carro|turismo','alegre|feliz|satisfecho|dichoso','conversar|charlar|dialogar|platicar|decir|comunicar','veloz|ligero|raudo|deprisa|rápidamente']},
+  3:{r:['bajo','salir','imposible','pobre','desaparecer']},
+  4:{op:['Polisemia','Homonimia'], r:['Polisemia','Homonimia','Homonimia','Polisemia']},
+  6:{r:['flor|flores','vehículo|vehículos|medio de transporte|medios de transporte|transporte','animal|animales|mamífero|mamíferos|mascota|mascotas|animales domésticos']}
+},
+'ingles-email-informal': {
+  0:{op:['Hi Pablo,','How are you? Thanks for your email.','Last Sunday I went to the beach with my family. It was sunny and we swam a lot.','Write soon!','Love, Ana'], it:[['1.º','Hi Pablo,'],['2.º','How are you? Thanks for your email.'],['3.º','Last Sunday I went to the beach with my family. It was sunny and we swam a lot.'],['4.º','Write soon!'],['5.º','Love, Ana']]},
+  1:{op:['Greeting','Opening','Closing','Sign off'], r:['Greeting','Sign off','Opening','Closing','Greeting','Sign off']},
+  2:{r:['but','so','because','and']},
+  3:{may:1, r:["I went to Málaga on Saturday","Last weekend I went to the cinema","Would you like to come to my party","Next Friday I am going to visit my aunt|Next Friday I'm going to visit my aunt"]}
+},
+'social-prehistoria': {
+  0:{op:['Paleolítico','Neolítico','Edad de los Metales'], it:[['1.ª etapa','Paleolítico'],['2.ª etapa','Neolítico'],['3.ª etapa','Edad de los Metales']]},
+  1:{op:['Paleolítico','Neolítico','Edad de los Metales'], r:['Paleolítico','Neolítico','Edad de los Metales','Paleolítico','Neolítico','Edad de los Metales','Paleolítico','Neolítico']},
+  2:{r:['escritura|la escritura','nómadas|nómada','estaño|el estaño','dolmen|un dolmen','rupestre']},
+  4:{op:['Paleolítico','Edad del Cobre (megalitismo)','Edad del Cobre (poblado amurallado)','Edad del Bronce'], it:[['Cueva de Nerja','Paleolítico'],['Dólmenes de Antequera','Edad del Cobre (megalitismo)'],['Los Millares','Edad del Cobre (poblado amurallado)'],['El Argar','Edad del Bronce']]},
+  5:{op:OP_VF, r:['Falso','Verdadero','Falso','Verdadero','Verdadero']}
 }
 });
 /* ===== Motor de fichas autocorregibles (solo con usuarios) ===== */
@@ -3588,6 +4149,18 @@ const app = document.getElementById('app');
 const byId = id => AMBITOS.find(a => a.id === id);
 const listo = it => (it.tipo === 'guia' && GUIAS[it.guia]) || (it.tipo === 'tema' && TEMAS[it.tema]) || (it.tipo === 'juego' && it.juego && JUEGOS[it.juego]) || (it.tipo !== 'juego' && it.tipo !== 'tema' && it.tipo !== 'guia' && it.url);
 function construirIndices(){
+/* Apertura automática: los temas de cada clase se abren el viernes anterior a su semana (ver todo: ?ver=todo) */
+if (!/ver=todo/.test(location.search)) {
+  const ahora = Date.now();
+  Object.keys(TEMAS).forEach(k => {
+    const t = TEMAS[k], a = byId(t.ambito), ts = a && a.secciones.find(x => x.temario);
+    const f = ts && ts.temario.filas.find(r => r.n === t.clase);
+    if (!f) return;
+    const abre = fecha(f.s); abre.setDate(abre.getDate() - 3);
+    if (ahora < abre.getTime()) { if (t.juego) delete JUEGOS[t.juego]; delete TEMAS[k]; }
+  });
+  AMBITOS.forEach(a => a.secciones.forEach(s => { if (s.temario) s.temario.filas.forEach(r => ['ta','tb','tt'].forEach(c => { if (r[c] && !TEMAS[r[c]]) delete r[c]; })); }));
+}
 Object.entries(TEMAS).sort((x,y)=>y[1].clase-x[1].clase).forEach(([k,t])=>{
   const sec = byId(t.ambito).secciones.find(x=>x.nombre===t.area);
   if (sec) sec.items.unshift({tipo:'tema', tema:k, titulo:'Tema: '+t.titulo, desc:'Clase '+t.clase+' · para estudiar, juego y ficha para imprimir'});

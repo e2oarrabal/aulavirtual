@@ -23,7 +23,8 @@ Aula Virtual de la Escuela de Segunda Oportunidad (E2O) de la **Asociación Arra
 1. **El ámbito** (`AMBITOS[...] = { ... }`): secciones y **temario**. Cada fila del temario es una clase:
    `{n:10, s:'2026-12-07', ta:'mat-algebra-1', tb:'cie-evolucion', a:'Texto de Matemáticas', b:'Texto de Ciencias'}`
    - `s`: lunes de la semana de la clase (AAAA-MM-DD).
-   - `ta` / `tb`: id del tema de Matemáticas / Ciencias. **Un tema solo aparece abierto al alumnado si su id está en `ta` o `tb`.** Sin `ta`/`tb`, la clase sale como «próximamente».
+   - `ta` / `tb`: id del tema de Matemáticas / Ciencias. Sin `ta`/`tb`, la clase sale como «próximamente».
+   - **Apertura automática:** cada tema se abre solo al alumnado **el viernes anterior a la semana de su clase** (según `clase` y la fecha `s` de su fila). Por eso conviene subir los temas con antelación: hasta ese viernes no se ven. Para revisarlos antes, abre el aula con `?ver=todo` al final de la dirección.
 2. **Temas**:
    ```js
    TEMAS['mat-algebra-1'] = { ambito:'cientifico', area:'Matemáticas', clase:10, titulo:'…',

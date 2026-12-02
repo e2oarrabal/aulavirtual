@@ -717,7 +717,9 @@ function mensajeAcceso(nombre, usuario, pass){
 
 Solo tienes que escribirlos la primera vez; después el aula te recuerda.
 
-📲 *Instálala en tu móvil como una app:*
+✅ *Si ya tienes el Aula Virtual instalada*, no hace falta hacer nada más: ábrela y te pedirá estos datos.
+
+📲 *Si todavía no la tienes, instálala en tu móvil como una app:*
 • *Android:* abre el enlace en Chrome → menú ⋮ (arriba a la derecha) → «Instalar aplicación» o «Añadir a pantalla de inicio».
 • *iPhone:* abre el enlace en Safari → botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».
 • *Ordenador:* abre el enlace en Chrome y pulsa el icono de instalar en la barra de direcciones.

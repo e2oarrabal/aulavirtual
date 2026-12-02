@@ -191,6 +191,25 @@ p.cu-av{display:block}
 .cu-aviso{position:relative;background:var(--surface);color:var(--ink);border-left:6px solid #EF7D00;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .cu-aviso p{margin:0;font-size:14.5px}
 .cu-nuevo{float:right;margin-left:8px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:#EF7D00;color:#fff;border-radius:999px;padding:3px 9px}
+.cu-cards{display:grid;gap:14px;margin:0 0 14px}
+@media (min-width:760px){.cu-cards{grid-template-columns:1fr 1fr;align-items:start}}
+.cu-card{background:var(--surface);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.cu-card-h{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff}
+.cu-card.al .cu-card-h{background:linear-gradient(135deg,#16357F,#2C55C8)}
+.cu-card.tu .cu-card-h{background:linear-gradient(135deg,#E86F00,#F59A2A)}
+.cu-card-h .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.22)}
+.cu-card-h h2{margin:0;font-size:20px;color:#fff}
+.cu-card-h small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.cu-card > :not(.cu-card-h){margin-left:16px;margin-right:16px}
+.cu-card > :last-child{margin-bottom:16px}
+.cu-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:14px}
+.cu-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
+.cu-tile b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:19px}
+.cu-card.al .cu-tile b{background:color-mix(in srgb,#16357F 12%,transparent);color:#16357F}
+.cu-card.tu .cu-tile b{background:color-mix(in srgb,#EF7D00 15%,transparent);color:#B35A00}
+.cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
+.cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.cu-card.tu .cu-cita{border-left-color:#EF7D00;background:color-mix(in srgb,#EF7D00 7%,transparent)}
 .cu-cita{border-left:5px solid #16357F;background:color-mix(in srgb,#16357F 6%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .cu-cita small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .cu-cita p{margin:6px 0 0;font-size:14px}
@@ -462,9 +481,9 @@ async function cargaCitasPanel(){
     const todas = [];
     for (const a of al){ (await B.citas(a.usuario)).forEach(c => todas.push({ ...c, a })); }
     const pr = proximas(todas).sort((x,y)=>x.fecha-y.fecha);
-    el.innerHTML = `<h2>Próximas tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita">+ Nueva tutoría</button></div><div id="cu-fcita"></div>` +
-      (pr.length ? pr.map(c => citaHTML(c).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('') : '<p class="cu-vacio">No hay tutorías programadas desde el aula. Las que pide el alumnado por Bookings están en tu Outlook.</p>');
-    $('#cu-nueva-cita').onclick = () => formCita($('#cu-fcita'), al);
+    const n = $('#cu-n-tu'); if (n) n.textContent = pr.length ? `${pr.length} ${pr.length===1?'próxima':'próximas'}` : 'Ninguna programada';
+    el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
+      : '<p class="cu-vacio">No hay tutorías programadas desde el aula. Las que pide el alumnado por Bookings están en tu Outlook.</p>';
   }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
 }
 async function cargaCitasFicha(a){
@@ -520,21 +539,37 @@ function sugerirPass(){ const w = ['sol','mar','luna','tigre','rio','nube','faro
 
 async function panel(){
   const app = appEl();
-  app.innerHTML = cabecera('Panel del profe','Alumnado') + `
-    <section class="cu-sec"><div class="cu-btns" style="margin:0"><button class="cu-btn" id="cu-nuevo">+ Nuevo alumno</button><button class="cu-btn" id="cu-grupo">+ Alta de un grupo</button><button class="cu-btn sec" id="cu-xls">Descargar Excel</button></div>
-      <p class="cu-msg" id="cu-xmsg"></p><div id="cu-alta"></div></section>
-    <section class="cu-sec" id="cu-tut"><p class="cu-vacio">Cargando tutorías…</p></section>
+  app.innerHTML = cabecera('Panel del profe','Aula Virtual') + `
+    <div class="cu-cards">
+      <section class="cu-card al">
+        <div class="cu-card-h"><span class="ic">👥</span><div><h2>Alumnado</h2><small id="cu-n-al">Cargando…</small></div></div>
+        <div class="cu-tiles">
+          <button class="cu-tile" id="cu-nuevo"><b>＋</b>Nuevo alumno</button>
+          <button class="cu-tile" id="cu-grupo"><b>👥</b>Alta de un grupo</button>
+          <button class="cu-tile" id="cu-xls"><b>⬇</b>Descargar Excel</button>
+        </div>
+        <p class="cu-msg" id="cu-xmsg"></p><div id="cu-alta"></div>
+      </section>
+      <section class="cu-card tu">
+        <div class="cu-card-h"><span class="ic">📅</span><div><h2>Tutorías</h2><small id="cu-n-tu">Cargando…</small></div></div>
+        <div class="cu-tiles"><button class="cu-tile" id="cu-nueva-cita"><b>＋</b>Nueva tutoría</button></div>
+        <div id="cu-fcita"></div>
+        <div id="cu-tut"></div>
+      </section>
+    </div>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;
-  $('#cu-nuevo').onclick = formAlta;
-  $('#cu-grupo').onclick = formGrupo;
-  cargaCitasPanel();
+  $('#cu-nuevo').onclick = () => { $('#cu-fcita').innerHTML = ''; formAlta(); };
+  $('#cu-grupo').onclick = () => { $('#cu-fcita').innerHTML = ''; formGrupo(); };
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
+  $('#cu-nueva-cita').onclick = async () => { $('#cu-alta').innerHTML = ''; formCita($('#cu-fcita'), (await B.alumnos()).filter(a => a.activo)); };
+  cargaCitasPanel();
   cargaLista();
 }
 async function cargaLista(){
   try{
     const al = (await B.alumnos()).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
     const l = $('#cu-lista'); if (location.hash !== '#panel' || !l) return;
+    const na = $('#cu-n-al'); if (na) na.textContent = `${al.filter(a=>a.activo).length} activos · ${al.filter(a=>a.activo&&a.avisos).length} con avisos 🔔`;
     l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}).</p>` + (al.length ? al.map(a => `
       <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}"><b class="av">${h((a.nombre||'?')[0].toUpperCase())}</b>
         <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${a.activo?'':' · de baja'}<small>${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')

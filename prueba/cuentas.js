@@ -479,7 +479,9 @@ function formCita(destino, alumnos, fijo){
       if (location.hash === '#panel') await cargaCitasPanel(); else if (fijo) await cargaCitasFicha(fijo);
       destino = $(fijo ? '#cu-fcita-a' : '#cu-fcita') || destino;
       destino.innerHTML = `<div class="cu-ok"><b>Tutoría guardada.</b> ${h(a.nombre)} la verá en el aula y recibirá un aviso en el móvil en unos minutos, y otro el día antes.
-        <div class="cu-btns"><a class="cu-btn" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div></div>`;
+        <div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}<a class="cu-btn" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div>
+        ${normTel(a.tel) ? '' : '<p class="cu-msg">Este alumno no tiene WhatsApp guardado: le llegará solo el aviso del aula.</p>'}</div>`;
+      enlazarWa(destino);
     }catch(x){ console.error(x); msg.className = 'cu-msg err'; msg.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
   };
 }
@@ -500,11 +502,16 @@ async function cargaCitasFicha(a){
   try{
     const cs = (await B.citas(a.usuario)).sort((x,y)=>y.fecha-x.fecha).slice(0,10);
     el.innerHTML = `<h2>Tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita-a">+ Nueva tutoría</button></div><div id="cu-fcita-a"></div>` +
-      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns"><a class="cu-btn sec" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
+      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}<a class="cu-btn sec" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
+    enlazarWa(el);
     $('#cu-nueva-cita-a').onclick = () => formCita($('#cu-fcita-a'), null, a);
     el.querySelectorAll('[data-cancela]').forEach(b => b.onclick = async () => {
       if (!confirm('¿Cancelar esta tutoría? ' + a.nombre + ' recibirá un aviso en el móvil. Recuerda borrarla también de tu Outlook.')) return;
-      b.disabled = true; try{ await B.cancelarCita(a.usuario, b.dataset.cancela); cargaCitasFicha(a); }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido cancelar.'); }
+      b.disabled = true;
+      const c = cs.find(x => x.id === b.dataset.cancela);
+      try{ await B.cancelarCita(a.usuario, b.dataset.cancela); await cargaCitasFicha(a);
+        if (normTel(a.tel)) { const f = $('#cu-fcita-a'); f.innerHTML = `<div class="cu-ok"><b>Tutoría cancelada.</b> Le llegará el aviso en el aula. ¿Se lo dices también por WhatsApp?<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c, true))}</div></div>`; enlazarWa(f); }
+      }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido cancelar.'); }
     });
   }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
 }
@@ -723,6 +730,7 @@ const WA_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tru
 function botonWa(tel, txt, usuario, peq){
   return `<a class="cu-wa${peq?' peq':''}" data-wa="${h(usuario||'')}" href="${waEnlace(tel, txt)}" target="_blank" rel="noopener">${WA_ICO}<span>${peq?'WhatsApp':'Enviar por WhatsApp'}</span></a>`;
 }
+function botonWaCita(tel, txt){ return normTel(tel) ? `<a class="cu-wa" href="${waEnlace(tel, txt)}" target="_blank" rel="noopener">${WA_ICO}<span>Avisar por WhatsApp</span></a>` : ''; }
 function enlazarWa(root){
   (root||document).querySelectorAll('a.cu-wa').forEach(a => a.addEventListener('click', () => {
     a.classList.add('ok'); a.querySelector('span').textContent = a.classList.contains('peq') ? 'Enviado' : 'Enviado por WhatsApp';
@@ -730,6 +738,17 @@ function enlazarWa(root){
   }));
 }
 const waEnlace = (tel, txt) => 'https://wa.me/' + normTel(tel) + '?text=' + encodeURIComponent(txt);
+function mensajeCita(nombre, c, cancelada){
+  const n = nombre.split(' ')[0];
+  if (cancelada) return `¡Hola, ${n}! Te escribimos de la Escuela de Segunda Oportunidad de Arrabal: hemos tenido que *cancelar tu tutoría* del ${fCita(c.fecha)}. Te propondremos otra fecha muy pronto. Disculpa las molestias.`;
+  return `¡Hola, ${n}! 📅 Te hemos reservado una *tutoría individual* en la Escuela de Segunda Oportunidad de Arrabal:
+
+🗓 *${fCita(c.fecha)}* (${c.dur||30} min)
+📍 ${c.lugar || LUGAR_DEF}${c.nota ? `
+📝 ${c.nota}` : ''}
+
+La tienes también en el *Aula Virtual*, en Mis notas → Mis tutorías, y te avisaremos el día antes. Si no puedes venir, avísanos por aquí, por favor.`;
+}
 function credenciales(nombre, usuario, pass, t, tel){
   const ok = normTel(tel);
   return `<div class="cu-ok"><b>${t}</b> Pásale estos datos a ${h(nombre)}:<br>Usuario: <code>${h(usuario)}</code><br>Contraseña: <code>${h(pass)}</code>

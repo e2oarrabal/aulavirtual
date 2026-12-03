@@ -1,7 +1,7 @@
-name: Avisos de tutorías
+name: Avisos de tutorías y avisos del panel
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 jobs:
   avisar:
@@ -11,6 +11,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save firebase-admin@12
+      - run: node avisos/difusion.js
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
       - run: node avisos/citas.js
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

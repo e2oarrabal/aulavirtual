@@ -88,6 +88,8 @@ function backendFirebase(){
     cancelarCita(u, id){ return col(u).collection('citas').doc(id).update({ estado:'cancelada', cancelada: TS() }); },
     editarCita(u, id, c){ return col(u).collection('citas').doc(id).update({ ...c, cambiada: TS(), avisoCreada: false, avisoDiaAntes: false }); },
     borrarCita(u, id){ return col(u).collection('citas').doc(id).delete(); },
+    crearDifusion(d){ return db.collection('ajustes').doc('difusion-' + Date.now()).set({ tipo:'difusion', ...d, estado:'pendiente', creado: TS(), por: (auth.currentUser||{}).email || '' }); },
+    async difusiones(){ const q = await db.collection('ajustes').get(); return q.docs.filter(d => d.data().tipo === 'difusion').map(d => ({ id:d.id, ...d.data(), creado: fecha(d.data().creado), enviado: fecha(d.data().enviado) })).sort((a,b) => (b.creado||0) - (a.creado||0)); },
     async activarAvisos(u){
       const reg = await navigator.serviceWorker.register(window.AULA_SW_AVISOS || 'sw-avisos.js', { scope: './' });
       await navigator.serviceWorker.ready;
@@ -163,6 +165,8 @@ function backendSimulado(){
     async cancelarCita(u, id){ await espera(); S.alumnos[u].citas[+id].estado = 'cancelada'; guarda(); },
     async editarCita(u, id, c){ await espera(); Object.assign(S.alumnos[u].citas[+id], c, { cambiada:new Date() }); guarda(); },
     async borrarCita(u, id){ await espera(); S.alumnos[u].citas[+id].borrada = true; guarda(); },
+    async crearDifusion(d){ await espera(); S = lee(); (S.difusion = S.difusion || []).push({ ...d, estado:'pendiente', creado:new Date() }); guarda(); },
+    async difusiones(){ await espera(); S = lee(); return (S.difusion || []).map(d => ({ ...d, creado:new Date(d.creado) })).reverse(); },
     async guardarIntento(u, o){ await espera(); const a = S.alumnos[u]; (a.intentos = a.intentos || []).push({ ...o, fecha:new Date() }); guarda(); },
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
@@ -261,6 +265,13 @@ p.cu-av{display:block}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
 .cu-card.ca{grid-column:1/-1}
+.cu-card.av{grid-column:1/-1}
+.cu-card.av .cu-card-h{background:linear-gradient(135deg,#0E7A4E,#1FA866)}
+.cu-card.av .cu-tile b{background:color-mix(in srgb,#1FA866 15%,transparent);color:#0E7A4E}
+.cu-card.av .cu-tiles{grid-template-columns:minmax(0,1fr)}
+.cu-dif-item{border-left:4px solid #1FA866;background:color-mix(in srgb,#1FA866 7%,transparent);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.cu-dif-item small{display:block;color:var(--muted);font-size:12.5px}
+.cu-dif-item p{margin:4px 0 0;font-size:14px}
 .cu-pf-fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .cu-pf-fil button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--k);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
 .cu-pf-fil button b{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
@@ -815,6 +826,11 @@ async function panel(){
         <div id="cu-fcita"></div>
         <div id="cu-tut"></div>
       </section>
+      <section class="cu-card av">
+        <div class="cu-card-h"><span class="ic">📣</span><div><h2>Avisos al alumnado</h2><small>Notificación al móvil y WhatsApp a la lista de difusión</small></div></div>
+        <div class="cu-tiles"><button class="cu-tile" id="cu-dif-b"><b>📣</b>Enviar aviso</button></div>
+        <div id="cu-dif-f"></div><div id="cu-dif-h"></div>
+      </section>
       <section class="cu-card ca">
         <div class="cu-card-h"><span class="ic">🗓️</span><div><h2>Calendario</h2><small>Clases planificadas y tutorías</small></div></div>
         <div id="cu-cal"><p class="cu-vacio">Cargando…</p></div>
@@ -825,9 +841,58 @@ async function panel(){
   document.querySelectorAll('[data-grupo]').forEach(b => b.onclick = () => { $('#cu-fcita').innerHTML = ''; formGrupo(b.dataset.grupo); });
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
   $('#cu-nueva-cita').onclick = async () => { $('#cu-alta').innerHTML = ''; formCita($('#cu-fcita'), (await B.alumnos()).filter(a => a.activo)); };
+  $('#cu-dif-b').onclick = formDifusion;
   cargaCitasPanel();
   cargaLista();
+  cargaDifusion();
 }
+/* ---------- 📣 Enviar aviso: notificación al móvil (todos o un grupo) + WhatsApp a la lista de difusión ---------- */
+let grDif = '';
+function formDifusion(){
+  const c = $('#cu-dif-f');
+  const chips = () => [['', 'Todos', '#16357F'], ...Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.n, g.c])]
+    .map(([k,t,col]) => `<button type="button" data-dg="${k}" class="${grDif===k?'on':''}" style="--k:${col}">${t}</button>`).join('');
+  c.innerHTML = `<form class="cu-form" id="cu-dif">
+    <label><span>Título (lo primero que leen en la notificación)</span><input id="dif-t" maxlength="60" required placeholder="Por ejemplo: 📅 Mañana no hay clase"></label>
+    <label><span>Mensaje</span><textarea id="dif-x" rows="4" maxlength="400" required placeholder="Por ejemplo: El lunes 8 es festivo. Nos vemos el miércoles a las 10:00." style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
+    <label><span>¿A quién?</span></label><div class="cu-pf-fil" id="dif-g" style="margin:-6px 0 0">${chips()}</div>
+    <p class="cu-msg" id="dif-n"></p>
+    <div class="cu-btns" style="margin:0"><button class="cu-btn">📣 Enviar aviso al móvil</button><button type="button" class="cu-btn sec" id="dif-cx">Cancelar</button></div>
+    <p class="cu-msg" id="dif-m"></p></form>`;
+  const cuenta = () => {
+    const al = (listaAl || []).filter(a => a.activo && (!grDif || grupoDe(a) === grDif));
+    $('#dif-n').textContent = al.length ? `Le llegará a ${al.filter(a => a.avisos).length} de ${al.length} alumnos (los que tienen los avisos activados).` : '';
+  };
+  const enlazaChips = () => $('#dif-g').querySelectorAll('[data-dg]').forEach(b => b.onclick = () => { grDif = b.dataset.dg; $('#dif-g').innerHTML = chips(); enlazaChips(); cuenta(); });
+  enlazaChips(); cuenta();
+  $('#dif-cx').onclick = () => { c.innerHTML = ''; };
+  $('#dif-t').focus();
+  $('#cu-dif').onsubmit = async e => {
+    e.preventDefault();
+    const titulo = $('#dif-t').value.trim(), texto = $('#dif-x').value.trim(), m = $('#dif-m'), b = e.submitter || c.querySelector('.cu-btn');
+    if (!titulo || !texto) return;
+    const quien = grDif ? 'del alumnado de ' + GRUPOS[grDif].n : 'de todo el alumnado';
+    if (!confirm(`¿Enviar este aviso al móvil ${quien}?\n\n${titulo}\n${texto}`)) return;
+    b.disabled = true; m.className = 'cu-msg'; m.textContent = 'Enviando…';
+    try{
+      await B.crearDifusion({ titulo, texto, grupo: grDif });
+      const wa = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(`*${titulo}*\n\n${texto}`);
+      c.innerHTML = `<div class="cu-ok"><b>✅ Aviso enviado.</b> Llegará al móvil ${quien} en unos minutos (los que tienen los avisos activados).
+        <p style="margin:8px 0 0"><b>¿Lo mandas también por WhatsApp?</b> Pulsa el botón, elige vuestra <b>lista de difusión</b> y dale a enviar.</p>
+        <div class="cu-btns"><a class="cu-wa" href="${wa}" target="_blank" rel="noopener">${WA_ICO}<span>Enviar también por WhatsApp</span></a><button class="cu-btn sec" id="dif-copia">Copiar texto</button></div></div>`;
+      $('#dif-copia').onclick = async () => { const t = `${titulo}\n\n${texto}`; try{ await navigator.clipboard.writeText(t); $('#dif-copia').textContent = 'Copiado ✓'; }catch(x){ prompt('Copia:', t); } };
+      cargaDifusion();
+    }catch(x){ console.error(x); b.disabled = false; m.className = 'cu-msg err'; m.textContent = 'No se ha podido enviar. Comprueba la conexión.'; }
+  };
+}
+async function cargaDifusion(){
+  const el = $('#cu-dif-h'); if (!el) return;
+  try{
+    const ds = (await B.difusiones()).slice(0, 5);
+    el.innerHTML = ds.length ? '<h3>Últimos avisos</h3>' + ds.map(d => `<div class="cu-dif-item"><b>${h(d.titulo)}</b><small>${d.creado ? fFecha(d.creado) + ' ' + fHora(d.creado) : ''} · ${d.grupo ? GRUPOS[d.grupo].ico + ' ' + GRUPOS[d.grupo].n : 'Todos'} · ${d.estado === 'enviado' ? `✓ enviado a ${d.moviles || 0} móviles` : '⏳ enviándose (unos minutos)'}</small><p>${h(d.texto)}</p></div>`).join('') : '';
+  }catch(e){ console.error(e); el.innerHTML = ''; }
+}
+
 let listaAl = [], filtroGrupo = '';
 function pintaLista(){
   const l = $('#cu-lista'); if (!l) return;

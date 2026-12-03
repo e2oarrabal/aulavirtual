@@ -120,6 +120,7 @@ function backendFirebase(){
     marcarWa(usuario){ return col(usuario).update({ waEnviado: TS() }); },
     ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
     ponerFotos(usuario, fotos){ return col(usuario).update({ fotos }); },
+    ponerCara(usuario, cara){ return col(usuario).update({ cara }); },
     async borrar(usuario){
       for (const sub of ['intentos','visitas']){
         const q = await col(usuario).collection(sub).get();
@@ -166,6 +167,7 @@ function backendSimulado(){
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
     async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
     async ponerFotos(usuario, fotos){ S.alumnos[usuario].fotos = fotos; guarda(); },
+    async ponerCara(usuario, cara){ S.alumnos[usuario].cara = cara; guarda(); },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
   };
 }
@@ -299,7 +301,13 @@ p.cu-av{display:block}
 .cu-btn:disabled{opacity:.6}
 .cu-alu{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .cu-alu:first-of-type{border-top:0}
-.cu-alu .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#16357F;color:#fff;font-weight:700}
+.cu-alu .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#16357F;color:#fff;font-weight:700;object-fit:cover}
+.cu-cara-cab{position:relative;z-index:1;width:84px;height:84px;margin:0 0 10px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff;font-size:34px;font-weight:700}
+.cu-cara-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cu-cara-g{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#16357F;color:#fff;font-size:38px;font-weight:700}
+.cu-cara-box > div{flex:1;min-width:180px}
+.cu-cara-box .cu-btns{flex-direction:column;align-items:flex-start}
+.cu-btns label.cu-btn{cursor:pointer}
 .cu-alu.baja{opacity:.55}
 .cu-alu span{flex:1;min-width:0}
 .cu-alu small{display:block;color:var(--muted);font-size:12px}
@@ -712,7 +720,7 @@ async function cargaLista(){
     const l = $('#cu-lista'); if (location.hash !== '#panel' || !l) return;
     const na = $('#cu-n-al'); if (na) na.textContent = `${al.filter(a=>a.activo).length} activos · ${al.filter(a=>a.activo&&a.avisos).length} con avisos 🔔`;
     l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}). · Fotos: 📷 sí ${al.filter(a=>a.activo&&a.fotos===true).length} · 🚫 no ${al.filter(a=>a.activo&&a.fotos===false).length} · ❔ sin saber ${al.filter(a=>a.activo&&a.fotos!==true&&a.fotos!==false).length}</p>` + (al.length ? al.map(a => `
-      <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}"><b class="av">${h((a.nombre||'?')[0].toUpperCase())}</b>
+      <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}
         <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
       : '<p class="cu-vacio">Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.</p>');
   }catch(e){ console.error(e); const l = $('#cu-lista'); if (l) l.innerHTML = '<p class="cu-msg err">No se ha podido cargar el alumnado. Comprueba la conexión.</p>'; }
@@ -880,13 +888,46 @@ function credenciales(nombre, usuario, pass, t, tel){
 }
 const FOTOS = { si:{ t:'Sí autoriza fotos', ico:'📷', c:'#1E8E3E' }, no:{ t:'NO autoriza fotos', ico:'🚫', c:'#C62828' }, '':{ t:'Permiso de fotos sin saber', ico:'❔', c:'#8A8F98' } };
 const fotosDe = a => FOTOS[a.fotos === true ? 'si' : a.fotos === false ? 'no' : ''];
+/* Foto de cara del alumno: se hace con la cámara o se sube una imagen; se guarda pequeña (240×240, JPEG) en su ficha. */
+function caraDesdeArchivo(file){
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const L = 240, cv = document.createElement('canvas'); cv.width = cv.height = L;
+      const s = Math.min(img.naturalWidth, img.naturalHeight), x = (img.naturalWidth - s) / 2, y = (img.naturalHeight - s) / 2.6;
+      cv.getContext('2d').drawImage(img, x, Math.max(0, y), s, s, 0, 0, L, L);
+      URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('imagen')); };
+    img.src = url;
+  });
+}
+const avatar = (a, cls) => a.cara ? `<img class="${cls||'av'}" src="${h(a.cara)}" alt="">` : `<b class="${cls||'av'}">${h((a.nombre||'?')[0].toUpperCase())}</b>`;
+function pintaCara(a){
+  const sec = $('#cu-cara'); if (!sec) return;
+  const cab = $('#cu-cara-cab'); if (cab) cab.outerHTML = avatar(a, 'cu-cara-cab" id="cu-cara-cab');
+  sec.innerHTML = `<h2>Foto de perfil</h2><div class="cu-cara-box">${avatar(a, 'cu-cara-g')}<div>
+    <div class="cu-btns" style="margin:0"><label class="cu-btn">📸 Hacer foto<input type="file" accept="image/*" capture="environment" hidden data-cara></label><label class="cu-btn sec">🖼️ Subir imagen<input type="file" accept="image/*" hidden data-cara></label>${a.cara ? '<button class="cu-btn sec" id="cu-cara-x">Quitar</button>' : ''}</div>
+    <p class="cu-msg" id="cu-cara-m">${a.fotos === false ? '<b style="color:#C62828">Ojo: no autoriza fotos.</b> Esta foto es solo para reconocerle en el panel; no la ve nadie más que los docentes y el propio alumno.' : 'Solo la ven los docentes y el propio alumno.'}</p></div></div>`;
+  const m = $('#cu-cara-m');
+  sec.querySelectorAll('[data-cara]').forEach(inp => inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    m.className = 'cu-msg'; m.textContent = 'Guardando la foto…';
+    try{ const d = await caraDesdeArchivo(f); await B.ponerCara(a.usuario, d); a.cara = d; pintaCara(a); }
+    catch(x){ console.error(x); m.className = 'cu-msg err'; m.textContent = 'No se ha podido guardar la foto. Prueba otra vez o con otra imagen.'; }
+  });
+  const q = $('#cu-cara-x'); if (q) q.onclick = async () => {
+    if (!confirm('¿Quitar la foto de ' + a.nombre + '?')) return;
+    try{ await B.ponerCara(a.usuario, null); a.cara = null; pintaCara(a); }catch(x){ console.error(x); m.className = 'cu-msg err'; m.textContent = 'No se ha podido quitar.'; }
+  };
+}
 function pintaFotos(a){
   const sec = $('#cu-fotos'); if (!sec) return;
   const v = a.fotos === true ? 'si' : a.fotos === false ? 'no' : '';
   sec.innerHTML = `<h2>Permiso de fotos</h2><div class="cu-fotos">${[['si','📷 Sí'],['no','🚫 No'],['','❔ No lo sé']].map(([k,t]) => `<button data-f="${k}" class="${v===k?'on':''}" style="--k:${FOTOS[k].c}">${t}</button>`).join('')}</div><p class="cu-msg" id="cu-fotos-m">${v ? '' : 'Márcalo cuando lo sepáis.'}</p>`;
   sec.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
     const k = b.dataset.f, val = k === 'si' ? true : k === 'no' ? false : null;
-    try{ await B.ponerFotos(a.usuario, val); a.fotos = val; pintaFotos(a); }
+    try{ await B.ponerFotos(a.usuario, val); a.fotos = val; pintaFotos(a); pintaCara(a); }
     catch(x){ console.error(x); const m = $('#cu-fotos-m'); m.className = 'cu-msg err'; m.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
   });
 }
@@ -923,19 +964,21 @@ async function fichaAlumno(u){
     if (!a){ app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="cu-sec"><p>Este alumno ya no existe.</p></section>`; return; }
     const total = vis.reduce((s,v)=>s+(v.min||0),0);
     app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a>
-      <section class="head" style="--c:#16357F"><p class="kicker">${h(a.usuario)}${a.activo?'':' · de baja'}</p><h1>${h(a.nombre)}</h1>
+      <section class="head cu-head-cara" style="--c:#16357F">${avatar(a, 'cu-cara-cab" id="cu-cara-cab')}<p class="kicker">${h(a.usuario)}${a.activo?'':' · de baja'}</p><h1>${h(a.nombre)}</h1>
         <p>${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)} · ${total?`unos ${total} min en el aula`:'menos de 1 min en el aula'}</p></section>
       <section class="cu-sec"><div class="cu-btns" style="margin:0">
         <button class="cu-btn" id="fa-xls">Excel de este alumno</button>
         <button class="cu-btn sec" id="fa-pass">Nueva contraseña</button>
         <button class="cu-btn sec" id="fa-act">${a.activo?'Dar de baja':'Reactivar'}</button>
         <button class="cu-btn peligro" id="fa-del">Borrar</button></div><p class="cu-msg" id="fa-m"></p><div id="fa-out"></div></section>
+      <section class="cu-sec" id="cu-cara"></section>
       <section class="cu-sec" id="cu-fotos"></section>
       <section class="cu-sec" id="cu-acc"></section>
       <section class="cu-sec" id="cu-tut-a"><p class="cu-vacio">Cargando tutorías…</p></section>
       ${notasHTML(its, 'Todavía no ha hecho ninguna actividad.')}
       <section class="cu-sec"><h2>Accesos</h2>${vis.length ? `<table class="cu-tabla">${vis.slice(0,40).map(v=>`<tr><td>${fFecha(v.inicio)}</td><td>${fHora(v.inicio)}</td><td>${v.min?`${v.min} min`:'menos de 1 min'}</td></tr>`).join('')}</table>${vis.length>40?`<p class="cu-msg">Se muestran los 40 últimos. El Excel los incluye todos.</p>`:''}` : '<p class="cu-vacio">Todavía no ha entrado.</p>'}</section>`;
     const m = $('#fa-m');
+    pintaCara(a);
     pintaFotos(a);
     pintaAcceso(a);
     cargaCitasFicha(a);

@@ -241,11 +241,12 @@ p.cu-av{display:block}
 .cu-tile b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:19px}
 .cu-card.al .cu-tile b{background:color-mix(in srgb,#16357F 12%,transparent);color:#16357F}
 .cu-card.tu .cu-tile b{background:color-mix(in srgb,#EF7D00 15%,transparent);color:#B35A00}
-.cu-card.al .cu-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cu-card.al .cu-tile.espa b{background:color-mix(in srgb,#7B3FB8 14%,transparent);color:#7B3FB8}
-.cu-card.al .cu-tile.espa:hover{border-color:#7B3FB8}
-.cu-grcab{margin:0 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;background:color-mix(in srgb,#16357F 10%,transparent);color:#16357F}
-.cu-grcab.espa{background:color-mix(in srgb,#7B3FB8 12%,transparent);color:#5E2A96}
+.cu-card.al .cu-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cu-card.al .cu-tile[style*="--g"] b{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
+.cu-card.al .cu-tile[style*="--g"]:hover{border-color:var(--g)}
+.cu-card.al .cu-tile[style*="--g"]{flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 12px}
+.cu-card.al .cu-tile[style*="--g"] b{flex:none;width:32px;height:32px;font-size:16px}
+.cu-grcab{margin:0 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;background:color-mix(in srgb,var(--g) 11%,transparent);color:var(--g)}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
 .cu-card.ca{grid-column:1/-1}
@@ -731,10 +732,7 @@ async function panel(){
       <section class="cu-card al">
         <div class="cu-card-h"><span class="ic">👥</span><div><h2>Alumnado</h2><small id="cu-n-al">Cargando…</small></div></div>
         <div class="cu-tiles">
-          <button class="cu-tile" id="cu-nuevo" data-g="escuela"><b>＋</b>Alumno Escuela</button>
-          <button class="cu-tile espa" id="cu-nuevo-espa" data-g="espa"><b>＋</b>Alumno ESPA</button>
-          <button class="cu-tile" id="cu-grupo" data-g="escuela"><b>👥</b>Grupo Escuela</button>
-          <button class="cu-tile espa" id="cu-grupo-espa" data-g="espa"><b>👥</b>Grupo ESPA</button>
+          ${Object.entries(GRUPOS).map(([k,g]) => `<button class="cu-tile" data-alta="${k}" style="--g:${g.c}"><b>＋</b>Alumno ${g.n}</button><button class="cu-tile" data-grupo="${k}" style="--g:${g.c}"><b>👥</b>Grupo ${g.n}</button>`).join('')}
           <button class="cu-tile" id="cu-xls"><b>⬇</b>Descargar Excel</button>
           <a class="cu-tile" href="#permisos-fotos" style="text-decoration:none"><b>📷</b>Permiso de imágenes y fotos</a>
         </div>
@@ -752,8 +750,8 @@ async function panel(){
       </section>
     </div>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;
-  ['#cu-nuevo','#cu-nuevo-espa'].forEach(id => $(id).onclick = e => { $('#cu-fcita').innerHTML = ''; formAlta(e.currentTarget.dataset.g); });
-  ['#cu-grupo','#cu-grupo-espa'].forEach(id => $(id).onclick = e => { $('#cu-fcita').innerHTML = ''; formGrupo(e.currentTarget.dataset.g); });
+  document.querySelectorAll('[data-alta]').forEach(b => b.onclick = () => { $('#cu-fcita').innerHTML = ''; formAlta(b.dataset.alta); });
+  document.querySelectorAll('[data-grupo]').forEach(b => b.onclick = () => { $('#cu-fcita').innerHTML = ''; formGrupo(b.dataset.grupo); });
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
   $('#cu-nueva-cita').onclick = async () => { $('#cu-alta').innerHTML = ''; formCita($('#cu-fcita'), (await B.alumnos()).filter(a => a.activo)); };
   cargaCitasPanel();
@@ -763,13 +761,13 @@ let listaAl = [], filtroGrupo = '';
 function pintaLista(){
   const l = $('#cu-lista'); if (!l) return;
   const act = listaAl.filter(a => a.activo), al = listaAl.filter(a => !filtroGrupo || grupoDe(a) === filtroGrupo);
-  const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ${act.filter(a=>grupoDe(a)==='escuela').length} Escuela · ${act.filter(a=>grupoDe(a)==='espa').length} ESPA`;
-  const nf = { '':act.length, escuela: act.filter(a=>grupoDe(a)==='escuela').length, espa: act.filter(a=>grupoDe(a)==='espa').length };
+  const nf = { '':act.length }; Object.keys(GRUPOS).forEach(k => nf[k] = act.filter(a => grupoDe(a) === k).length);
+  const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ` + Object.entries(GRUPOS).map(([k,g]) => `${nf[k]} ${g.n}`).join(' · ');
   l.innerHTML = `<h2>Alumnado (${act.length} activos)</h2>
-    <div class="cu-pf-fil">${[['','Todos','#16357F'],['escuela','🏫 Escuela','#16357F'],['espa','🎓 ESPA','#7B3FB8']].map(([f,t,c]) => `<button data-gr="${f}" class="${filtroGrupo===f?'on':''}" style="--k:${c}">${t} <b>${nf[f]}</b></button>`).join('')}</div>
+    <div class="cu-pf-fil">${[['','Todos','#16357F'], ...Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.n, g.c])].map(([f,t,c]) => `<button data-gr="${f}" class="${filtroGrupo===f?'on':''}" style="--k:${c}">${t} <b>${nf[f]}</b></button>`).join('')}</div>
     <p class="cu-msg">🔔 = tiene los avisos al móvil activados (${act.filter(a=>a.avisos).length} de ${act.length}) · 📸 = se ha hecho su foto (${act.filter(a=>a.cara).length} de ${act.length}).</p>` + (al.length ? al.map(a => `
       <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}
-        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${grupoDe(a)==='espa'?' <i class="cu-fb" style="--k:#7B3FB8">🎓 ESPA</i>':''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
+        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${grupoDe(a)!=='escuela'?` <i class="cu-fb" style="--k:${GRUPOS[grupoDe(a)].c}">${GRUPOS[grupoDe(a)].ico} ${GRUPOS[grupoDe(a)].n}</i>`:''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
       : `<p class="cu-vacio">${listaAl.length ? 'No hay nadie en este grupo.' : 'Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.'}</p>`);
   l.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { filtroGrupo = b.dataset.gr; pintaLista(); });
 }
@@ -782,10 +780,10 @@ async function cargaLista(){
   }catch(e){ console.error(e); const l = $('#cu-lista'); if (l) l.innerHTML = '<p class="cu-msg err">No se ha podido cargar el alumnado. Comprueba la conexión.</p>'; }
 }
 function formAlta(gr){
-  gr = gr === 'espa' ? 'espa' : 'escuela';
+  gr = grupoOk(gr);
   const c = $('#cu-alta');
   c.innerHTML = `<form class="cu-form" id="cu-fa">
-    <p class="cu-grcab ${gr}">${gr==='espa'?'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)':'🏫 Alta de alumnado de la <b>Escuela</b>'}</p>
+    <p class="cu-grcab" style="--g:${GRUPOS[gr].c}">${GRUPOS[gr].cab}</p>
     <label><span>Nombre y apellidos</span><input id="fa-n" required autocomplete="off"></label>
     <label><span>Usuario (se rellena solo con el formato elegido)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
@@ -815,12 +813,11 @@ function formAlta(gr){
   };
 }
 /* ---------- alta de un grupo ---------- */
-const selGrupo = (id, v) => `<select id="${id}" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${Object.entries(GRUPOS).map(([k,t]) => `<option value="${k}" ${k===(v||'escuela')?'selected':''}>${t}</option>`).join('')}</select>`;
 function formGrupo(gr){
-  gr = gr === 'espa' ? 'espa' : 'escuela';
+  gr = grupoOk(gr);
   const c = $('#cu-alta');
   c.innerHTML = `<div class="cu-form">
-    <p class="cu-grcab ${gr}">${gr==='espa'?'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)':'🏫 Alta de alumnado de la <b>Escuela</b>'} · grupo</p>
+    <p class="cu-grcab" style="--g:${GRUPOS[gr].c}">${GRUPOS[gr].cab} · grupo</p>
     <label><span>Pega la lista de alumnos: una persona por línea</span>
       <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
     <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o columnas copiadas de un Excel. Si pones su <b>WhatsApp</b> en la misma línea (por ejemplo «María López García 600123456»), podrás enviarle sus datos con un clic.</p>
@@ -855,7 +852,7 @@ async function previsualiza(){
 }
 function pintaGrupo(hecho){
   const out = $('#fg-prev');
-  out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'} · ${grupo[0] && grupo[0].grupo === 'espa' ? 'ESPA' : 'Escuela'}${hecho?'':' · revisa y corrige si hace falta'}</h3>
+  out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'} · ${GRUPOS[grupoOk(grupo[0] && grupo[0].grupo)].n}${hecho?'':' · revisa y corrige si hace falta'}</h3>
     <table class="cu-tabla cu-tg"><tr><td><b>Nombre</b></td><td><b>Usuario y contraseña</b></td></tr>
     ${grupo.map((g,i)=>`<tr><td>${h(g.nombre)}${g.tel?`<small style="display:block;color:var(--muted)">📱 ${h(g.tel.replace(/^34/,''))}</small>`:''}</td>
       <td style="text-align:left;color:var(--ink)">${hecho?`<b>${h(g.usuario)}</b>`:`<input data-i="${i}" data-k="usuario" value="${h(g.usuario)}" style="width:100%;box-sizing:border-box;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px">`}
@@ -899,15 +896,22 @@ function normTel(t){
   if (/^[6789]\d{8}$/.test(d)) d = '34' + d;
   return d.length >= 10 ? d : '';
 }
-const GRUPOS = { escuela:'Escuela (clases presenciales o en línea)', espa:'ESPA (estudia en el instituto)' };
-const grupoDe = a => (a && a.grupo === 'espa') ? 'espa' : 'escuela';
+const GRUPOS = {
+  escuela:{ n:'Escuela',  ico:'🏫', c:'#16357F', largo:'Escuela', cab:'🏫 Alta de alumnado de la <b>Escuela</b>' },
+  espa:   { n:'ESPA',     ico:'🎓', c:'#7B3FB8', largo:'ESPA (instituto)', cab:'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)' },
+  posteso:{ n:'Post-ESO', ico:'🧭', c:'#0E8A7E', largo:'Post-ESO (orientación)', cab:'🧭 Alta de alumnado <b>Post-ESO</b> (orientación laboral y profesional)' }
+};
+const grupoDe = a => (a && GRUPOS[a.grupo]) ? a.grupo : 'escuela';
+const grupoOk = g => GRUPOS[g] ? g : 'escuela';
 function mensajeAcceso(nombre, usuario, pass, grupo){
   const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
   const n = nombre.split(' ')[0];
-  const intro = grupo === 'espa'
+  const intro = grupo === 'posteso'
+    ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Como ya tienes la *ESO*, te seguimos acompañando en tu *orientación laboral y profesional*: formación, empleo y los siguientes pasos. Para eso tienes tu cuenta en nuestra *Aula Virtual*, donde verás las actividades y talleres, los recursos y nuestros avisos.`
+    : grupo === 'espa'
     ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Como estás estudiando la *ESPA en el instituto*, te damos acceso también a nuestro *Aula Virtual*: temas explicados, juegos, fichas y ejercicios para repasar y prepararte. Es gratis y puedes usarla cuando quieras.`
     : `¡Hola, ${n}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal. Desde hoy el aula pide usuario y contraseña: así guardamos tus notas y te avisamos de las clases y tus tutorías.`;
-  const fin = grupo === 'espa' ? 'Cualquier duda, escríbenos por aquí. ¡Mucho ánimo con la ESPA! 💪' : 'Cualquier duda, pregúntanos. ¡Nos vemos en clase!';
+  const fin = grupo === 'espa' ? 'Cualquier duda, escríbenos por aquí. ¡Mucho ánimo con la ESPA! 💪' : grupo === 'posteso' ? 'Cualquier duda, escríbenos por aquí. ¡A por el siguiente paso! 🚀' : 'Cualquier duda, pregúntanos. ¡Nos vemos en clase!';
   return `${intro}
 
 🔗 ${url}
@@ -1034,7 +1038,7 @@ function pintaAcceso(a, aviso){
   const sec = $('#cu-acc'); if (!sec) return;
   const tel = normTel(a.tel), env = a.waEnviado ? new Date(a.waEnviado) : null;
   sec.innerHTML = `<h2>Datos de acceso</h2>${aviso ? `<div class="cu-ok" style="margin:0 0 10px"><b>${h(aviso)}</b></div>` : ''}
-    <div class="cu-fotos" style="margin:0 0 10px">${[['escuela','🏫 Escuela','#16357F'],['espa','🎓 ESPA (instituto)','#7B3FB8']].map(([k,t,c]) => `<button data-grp="${k}" class="${grupoDe(a)===k?'on':''}" style="--k:${c}">${t}</button>`).join('')}</div>
+    <div class="cu-fotos" style="margin:0 0 10px">${Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.largo, g.c]).map(([k,t,c]) => `<button data-grp="${k}" class="${grupoDe(a)===k?'on':''}" style="--k:${c}">${t}</button>`).join('')}</div>
     <p style="margin:0 0 6px">Usuario: <code>${h(a.usuario)}</code>${a.pass ? `<br>Contraseña: <code>${h(a.pass)}</code>` : ''}<br>WhatsApp: ${tel ? h(a.tel) : '<i>sin teléfono</i>'} <button class="cu-btn sec" id="acc-tel" style="padding:4px 10px;font-size:12.5px;margin-left:4px">${tel ? 'Cambiar' : 'Añadir'}</button></p>
     ${a.pass ? `<p class="cu-msg" style="margin:0 0 8px">${env ? `<b style="color:#1FA855">✓ Enviado por WhatsApp el ${fFecha(env)} a las ${fHora(env)}</b>` : '<b style="color:#C0392B">Todavía no se le han enviado los datos</b>'}</p>
       <div class="cu-btns" style="margin:0">${tel && env ? `<span class="cu-wa ok" style="cursor:default"><span>Enviado</span></span>` : ''}${tel ? `<a class="cu-wa" href="${waEnlace(a.tel, mensajeAcceso(a.nombre, a.usuario, a.pass, grupoDe(a)))}" target="_blank" rel="noopener">${WA_ICO}<span>${env ? 'Reenviar' : 'Enviar por WhatsApp'}</span></a>` : ''}<button class="cu-btn sec" id="cu-copia">Copiar mensaje</button></div>`
@@ -1120,7 +1124,7 @@ async function excel(solo, btn, msg){
     const num = n => n == null ? '' : Math.round(n*10)/10;
     const fd = d => d ? `${fFecha(d)} ${fHora(d)}` : '';
     const res = [['Alumno','Usuario','Grupo','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
-    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, grupoDe(a)==='espa'?'ESPA':'Escuela', a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
+    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, GRUPOS[grupoDe(a)].n, a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
     const hr = XLSX.utils.aoa_to_sheet(res); hr['!cols'] = res[0].map((t,i)=>({ wch: i===0 ? 28 : Math.max(12, t.length+2) }));
     XLSX.utils.book_append_sheet(wb, hr, 'Resumen');
     const usados = new Set(['Resumen']);

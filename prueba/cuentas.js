@@ -237,6 +237,20 @@ p.cu-av{display:block}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
 .cu-card.ca{grid-column:1/-1}
+.cu-pf-fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cu-pf-fil button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--k);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.cu-pf-fil button b{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
+.cu-pf-fil button.on{background:var(--k);color:#fff}.cu-pf-fil button.on b{background:rgba(255,255,255,.25);color:#fff}
+.cu-pf-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;margin:0 0 6px;border-left:6px solid #8A8F98;background:color-mix(in srgb,#8A8F98 7%,transparent)}
+.cu-pf-row.si{border-left-color:#1E8E3E;background:color-mix(in srgb,#1E8E3E 8%,transparent)}
+.cu-pf-row.no{border-left-color:#C62828;background:color-mix(in srgb,#C62828 10%,transparent)}
+.cu-pf-row > a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.cu-pf-row > a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cu-pf-row .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#16357F;color:#fff;font-weight:700;object-fit:cover}
+.cu-pf-seg{flex:none;display:flex;gap:4px}
+.cu-pf-seg button{font:inherit;font-size:15px;line-height:1;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;width:36px;height:34px;cursor:pointer;filter:grayscale(1);opacity:.6}
+.cu-pf-seg button.on{filter:none;opacity:1}
+.cu-pf-seg button.on{border-color:var(--k);background:var(--k);color:#fff}
 .cu-fotos{display:flex;flex-wrap:wrap;gap:8px}
 .cu-fotos button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
 .cu-fotos button.on{border-color:var(--k);background:var(--k);color:#fff}
@@ -694,6 +708,7 @@ async function panel(){
           <button class="cu-tile" id="cu-nuevo"><b>＋</b>Nuevo alumno</button>
           <button class="cu-tile" id="cu-grupo"><b>👥</b>Alta de un grupo</button>
           <button class="cu-tile" id="cu-xls"><b>⬇</b>Descargar Excel</button>
+          <a class="cu-tile" href="#permisos-fotos" style="text-decoration:none"><b>📷</b>Permiso de imágenes y fotos</a>
         </div>
         <p class="cu-msg" id="cu-xmsg"></p><div id="cu-alta"></div>
       </section>
@@ -924,6 +939,32 @@ function pintaCara(a){
     try{ await B.ponerCara(a.usuario, null); a.cara = null; pintaCara(a); }catch(x){ console.error(x); m.className = 'cu-msg err'; m.textContent = 'No se ha podido quitar.'; }
   };
 }
+/* Listado de permisos de imagen: todos de un vistazo, con filtro Sí / No / Sin saber */
+let filtroFotos = '';
+async function vistaFotos(){
+  const app = appEl();
+  app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="head" style="--c:#16357F"><p class="kicker">Alumnado activo</p><h1>Permiso de imágenes y fotos</h1></section><section class="cu-sec" id="cu-pf"><p class="cu-vacio">Cargando…</p></section>`;
+  try{
+    const [al0, caras] = await Promise.all([B.alumnos(), B.caras().catch(() => ({}))]);
+    if (location.hash !== '#permisos-fotos') return;
+    const al = al0.filter(a => a.activo).map(a => ({ ...a, cara: caras[a.usuario] || null })).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+    const k = a => a.fotos === true ? 'si' : a.fotos === false ? 'no' : 'nd';
+    const pinta = () => {
+      const n = { '':al.length, si:0, no:0, nd:0 }; al.forEach(a => n[k(a)]++);
+      const lista = al.filter(a => !filtroFotos || k(a) === filtroFotos);
+      $('#cu-pf').innerHTML = `<div class="cu-pf-fil">${[['','Todos','#16357F'],['si','📷 Sí',FOTOS.si.c],['no','🚫 No',FOTOS.no.c],['nd','❔ Sin saber',FOTOS[''].c]].map(([f,t,c]) => `<button data-pf="${f}" class="${filtroFotos===f?'on':''}" style="--k:${c}">${t} <b>${n[f]}</b></button>`).join('')}</div>
+        ${lista.length ? lista.map(a => `<div class="cu-pf-row ${k(a)}"><a href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}<span>${h(a.nombre)}</span></a>
+          <div class="cu-pf-seg">${[['si','📷','Sí'],['no','🚫','No'],['nd','❔','?']].map(([f,ic,t]) => `<button data-u="${h(a.usuario)}" data-v="${f}" class="${k(a)===f?'on':''}" style="--k:${FOTOS[f==='nd'?'':f].c}" title="${FOTOS[f==='nd'?'':f].t}" aria-label="${t}">${ic}</button>`).join('')}</div></div>`).join('')
+        : '<p class="cu-vacio">No hay nadie en este grupo.</p>'}`;
+      $('#cu-pf').querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { filtroFotos = b.dataset.pf; pinta(); });
+      $('#cu-pf').querySelectorAll('[data-u]').forEach(b => b.onclick = async () => {
+        const a = al.find(x => x.usuario === b.dataset.u), v = b.dataset.v === 'si' ? true : b.dataset.v === 'no' ? false : null;
+        try{ await B.ponerFotos(a.usuario, v); a.fotos = v; pinta(); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); }
+      });
+    };
+    pinta();
+  }catch(e){ console.error(e); $('#cu-pf').innerHTML = '<p class="cu-msg err">No se ha podido cargar el listado.</p>'; }
+}
 function pintaFotos(a){
   const sec = $('#cu-fotos'); if (!sec) return;
   const v = a.fotos === true ? 'si' : a.fotos === false ? 'no' : '';
@@ -1072,6 +1113,7 @@ window.AULA = {
     if (!yo) return false;
     if (hh === 'notas'){ misNotas(); return true; }
     if (hh === 'panel' && yo.admin){ panel(); return true; }
+    if (hh === 'permisos-fotos' && yo.admin){ vistaFotos(); return true; }
     if (hh.startsWith('panel-') && yo.admin){ fichaAlumno(decodeURIComponent(hh.slice(6))); return true; }
     return false;
   },

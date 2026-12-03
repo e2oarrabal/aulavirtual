@@ -6,7 +6,7 @@ const admin = require('firebase-admin');
 if (!process.env.FIREBASE_SA) { console.log('Falta el secreto FIREBASE_SA.'); process.exit(0); }
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)) });
 const db = admin.firestore();
-const RUTA = 'prueba/#notas';   // al activar los usuarios en el aula principal: '#notas'
+const RUTA = '#notas';
 const TZ = 'Europe/Madrid';
 const dia = d => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit' }).format(d);
 const hora = d => +new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour:'2-digit', hourCycle:'h23' }).format(d);

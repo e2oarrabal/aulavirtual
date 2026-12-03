@@ -15,9 +15,9 @@ Aula Virtual de la Escuela de Segunda Oportunidad (E2O) de la **Asociación Arra
 
 ## Cómo está hecho
 
-- `index.html` es la app (aula pública). `prueba/index.html` es la misma app con usuarios y notas (aún no activada). Las dos cargan `contenido/cientifico.js`, así que **un solo cambio en ese archivo vale para las dos**.
-- **Después de cambiar `index.html`** (agenda, temas, diseño…), ejecuta `python3 herramientas/generar-prueba.py` para regenerar `prueba/index.html`; si no, la versión de prueba se queda atrás. No edites `prueba/index.html` a mano.
-- Si cambias `prueba/cuentas.js` o `prueba/config.js`, actualiza también el `?v=` con el que los carga `prueba/index.html` (si no, los móviles siguen usando la copia antigua).
+- `index.html` es la app, **con usuarios y contraseñas** (activado el 3-12-2026): sin entrar no se ve nada. Carga Firebase, `prueba/config.js` y `prueba/cuentas.js` (inicio de sesión, notas, panel del profe, tutorías, fotos). `prueba/index.html` ya solo redirige al aula; `herramientas/generar-prueba.py` ya no hace falta.
+- Si cambias `prueba/cuentas.js` o `prueba/config.js`, actualiza también el `?v=` con el que los carga `index.html` (si no, los móviles siguen usando la copia antigua).
+- `sw.js` incluye los avisos al móvil (`importScripts('prueba/sw-avisos.js')`); sube su `CACHE` al cambiar `index.html`.
 - `contenido/cientifico.js` se carga después de la app y antes de arrancarla. Si tiene un error, el resto del aula sigue funcionando, pero Científico se quedará vacío: compruébalo siempre antes de subir.
 
 ## Qué hay en `contenido/cientifico.js`

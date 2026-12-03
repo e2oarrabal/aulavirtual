@@ -1,15 +1,17 @@
 /* Cuentas del Aula Virtual: inicio de sesión, registro de accesos, notas, «Mis notas» y panel del profe.
    Se carga solo en la versión con usuarios. Usa Firebase (Auth + Firestore) o, para pruebas locales, un simulador (window.AULA_MOCK). */
 (function(){
-/* Docentes con acceso al panel (deben coincidir con la lista de las reglas de Firestore). n = nombre que se ve; c = color en el calendario. */
+/* Docentes con acceso al panel (deben coincidir con la lista de las reglas de Firestore).
+   e2oarrabalmalaga@gmail.com es la cuenta principal, por si algún docente no está. Las tutorías las lleva TUTORA. */
 const DOCENTES = {
-  'jmgaleote@arrabalempleo.com':    { n:'Juan',        c:'#0E9AA7' },
-  'pablopedrosa@arrabalempleo.org': { n:'Pablo',       c:'#2E9E44' },
-  'a.martinez@arrabalempleo.org':   { n:'A. Martínez', c:'#EF7D00' },
-  'e2oarrabalmalaga@gmail.com':     { n:'Cuenta E2O',  c:'#8E44AD' }
+  'jmgaleote@arrabalempleo.com':    { n:'Juan' },
+  'pablopedrosa@arrabalempleo.org': { n:'Pablo' },
+  'a.martinez@arrabalempleo.org':   { n:'Anabel' },
+  'e2oarrabalmalaga@gmail.com':     { n:'Profe' }
 };
+const TUTORA = 'a.martinez@arrabalempleo.org', COL_TUT = '#EF7D00';
 const PROFES = Object.keys(DOCENTES);
-const docente = e => DOCENTES[String(e||'').toLowerCase()] || { n: e ? String(e).split('@')[0] : 'sin asignar', c:'#8A8F98' };
+const docente = e => DOCENTES[String(e||'').toLowerCase()] || { n:'Profe' };
 const ADMIN = 'e2oarrabalmalaga@gmail.com';
 const esProfe = email => PROFES.includes(String(email||'').toLowerCase());
 const DOM = 'alumnos.aula-e2o.es';
@@ -470,7 +472,7 @@ function outlookCita(c, alumno){
 function citaHTML(c, conBotones){
   const canc = c.estado === 'cancelada', pasada = c.fecha.getTime() + (c.dur||30)*60000 < Date.now();
   return `<div class="cu-cita ${canc?'canc':''} ${pasada?'pas':''}"><b>📅 ${fCita(c.fecha)}</b>${canc?' · <i>cancelada</i>':''}${pasada&&!canc?' · <i>ya pasó</i>':''}
-    <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}${(c.docente||c.creadaPor) && yo && yo.admin ? ' · con <b style="color:' + docente(c.docente||c.creadaPor).c + '">' + h(docente(c.docente||c.creadaPor).n) + '</b>' : ''}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
+    <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
 }
 /* Las tutorías del alumno se añaden a la agenda de la semana (como «Tu tutoría») */
 const enAgenda = new Set();
@@ -514,7 +516,6 @@ function formCita(destino, alumnos, fijo){
   const hoy = new Date(); const lugar = (() => { try{ return localStorage.getItem('aula-lugar') || LUGAR_DEF; }catch(e){ return LUGAR_DEF; } })();
   destino.innerHTML = `<form class="cu-form" id="fc">
     ${fijo ? '' : `<label><span>Alumno/a</span><select id="fc-a" required style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option value="">Elige…</option>${alumnos.filter(a=>a.activo).map(a=>`<option value="${h(a.usuario)}">${h(a.nombre)}</option>`).join('')}</select></label>`}
-    <label><span>Docente</span><select id="fc-doc" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${Object.entries(DOCENTES).map(([e,d]) => `<option value="${h(e)}" ${yo && yo.email === e ? 'selected' : ''}>${h(d.n)}</option>`).join('')}</select></label>
     <div style="display:flex;gap:10px"><label style="flex:1"><span>Día</span><input id="fc-d" type="date" required min="${hoy.toISOString().slice(0,10)}"></label><label style="flex:1"><span>Hora</span><input id="fc-h" type="time" required step="300"></label></div>
     <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
     <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
@@ -528,7 +529,7 @@ function formCita(destino, alumnos, fijo){
     const u = fijo ? fijo.usuario : $('#fc-a').value, a = fijo || alumnos.find(x => x.usuario === u), msg = $('#fc-msg');
     const [Y,M,D] = $('#fc-d').value.split('-').map(Number), [hh,mm] = $('#fc-h').value.split(':').map(Number);
     if (!u || !Y || isNaN(hh)) { msg.className = 'cu-msg err'; msg.textContent = 'Elige alumno, día y hora.'; return; }
-    const c = { fecha: new Date(Y, M-1, D, hh, mm), dur: +$('#fc-m').value, lugar: $('#fc-l').value.trim(), nota: $('#fc-n').value.trim(), docente: $('#fc-doc').value };
+    const c = { fecha: new Date(Y, M-1, D, hh, mm), dur: +$('#fc-m').value, lugar: $('#fc-l').value.trim(), nota: $('#fc-n').value.trim(), docente: TUTORA };
     if (c.fecha < new Date()) { msg.className = 'cu-msg err'; msg.textContent = 'Esa fecha ya ha pasado.'; return; }
     try{ localStorage.setItem('aula-lugar', c.lugar); }catch(x){}
     msg.className = 'cu-msg'; msg.textContent = 'Guardando…';
@@ -567,8 +568,7 @@ function eventosDia(d){
   }
   const dia = isoDia(d);
   CAL.citas.filter(c => c.estado !== 'cancelada' && isoDia(c.fecha) === dia).sort((a,b) => a.fecha - b.fecha).forEach(c => {
-    const em = String(c.docente || c.creadaPor || '').toLowerCase(), dc = docente(em);
-    ev.push({ g: em || 'sin', h: fHora(c.fecha), t: c.a.nombre, sub: `Tutoría con ${dc.n} · ${c.dur||30} min · ${c.lugar || LUGAR_DEF}${c.nota ? ' · ' + c.nota : ''}`, col: dc.c, tut:true, u: c.a.usuario });
+    ev.push({ g:'tut', h: fHora(c.fecha), t: c.a.nombre, sub: `${c.dur||30} min · ${c.lugar || LUGAR_DEF}${c.nota ? ' · ' + c.nota : ''}`, col: COL_TUT, tut:true, u: c.a.usuario });
   });
   return ev.filter(e => !CAL.ocultos.has(e.g));
 }
@@ -578,7 +578,7 @@ function pintaCal(){
   if (!CAL.mes) CAL.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
   const m = CAL.mes, ini = new Date(m); ini.setDate(1 - ((m.getDay() + 6) % 7));
   if (!CAL.dia || CAL.dia.getMonth() !== m.getMonth()) CAL.dia = (hoy.getMonth() === m.getMonth() && hoy.getFullYear() === m.getFullYear()) ? hoy : new Date(m);
-  const grupos = [{ g:'clases', n:'Clases y actividades', c:'#16357F' }, ...Object.entries(DOCENTES).map(([e,d]) => ({ g:e, n:'Tutorías ' + d.n, c:d.c }))];
+  const grupos = [{ g:'clases', n:'Clases y actividades', c:'#16357F' }, { g:'tut', n:'Tutorías (Anabel)', c:COL_TUT }];
   let celdas = '';
   for (let d = new Date(ini); d <= new Date(m.getFullYear(), m.getMonth()+1, 0) || d.getDay() !== 1; d.setDate(d.getDate()+1)){
     const ds = d.getDay(); if (ds === 0 || ds === 6) continue;
@@ -688,7 +688,7 @@ async function panel(){
         <div id="cu-tut"></div>
       </section>
       <section class="cu-card ca">
-        <div class="cu-card-h"><span class="ic">🗓️</span><div><h2>Calendario</h2><small>Clases planificadas y tutorías de cada docente</small></div></div>
+        <div class="cu-card-h"><span class="ic">🗓️</span><div><h2>Calendario</h2><small>Clases planificadas y tutorías</small></div></div>
         <div id="cu-cal"><p class="cu-vacio">Cargando…</p></div>
       </section>
     </div>

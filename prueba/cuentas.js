@@ -120,13 +120,14 @@ function backendFirebase(){
     marcarWa(usuario){ return col(usuario).update({ waEnviado: TS() }); },
     ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
     ponerFotos(usuario, fotos){ return col(usuario).update({ fotos }); },
-    ponerCara(usuario, cara){ return col(usuario).update({ cara }); },
+    ponerCara(usuario, cara){ const d = db.collection('caras').doc(usuario); return cara ? d.set({ cara }) : d.delete(); },
+    async caras(){ const q = await db.collection('caras').get(); const m = {}; q.docs.forEach(d => m[d.id] = d.data().cara); return m; },
     async borrar(usuario){
       for (const sub of ['intentos','visitas']){
         const q = await col(usuario).collection(sub).get();
         for (let i = 0; i < q.docs.length; i += 400){ const b = db.batch(); q.docs.slice(i, i+400).forEach(d => b.delete(d.ref)); await b.commit(); }
       }
-      const b = db.batch(); b.delete(col(usuario)); b.delete(db.collection('logins').doc(usuario)); await b.commit();
+      const b = db.batch(); b.delete(col(usuario)); b.delete(db.collection('logins').doc(usuario)); b.delete(db.collection('caras').doc(usuario)); await b.commit();
     }
   };
 }
@@ -167,7 +168,8 @@ function backendSimulado(){
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
     async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
     async ponerFotos(usuario, fotos){ S.alumnos[usuario].fotos = fotos; guarda(); },
-    async ponerCara(usuario, cara){ S.alumnos[usuario].cara = cara; guarda(); },
+    async ponerCara(usuario, cara){ S.caras = S.caras || {}; if (cara) S.caras[usuario] = cara; else delete S.caras[usuario]; guarda(); },
+    async caras(){ await espera(); S = lee(); return { ...(S.caras || {}) }; },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
   };
 }
@@ -716,7 +718,8 @@ async function panel(){
 }
 async function cargaLista(){
   try{
-    const al = (await B.alumnos()).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+    const [al0, caras] = await Promise.all([B.alumnos(), B.caras().catch(() => ({}))]);
+    const al = al0.map(a => ({ ...a, cara: caras[a.usuario] || null })).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
     const l = $('#cu-lista'); if (location.hash !== '#panel' || !l) return;
     const na = $('#cu-n-al'); if (na) na.textContent = `${al.filter(a=>a.activo).length} activos · ${al.filter(a=>a.activo&&a.avisos).length} con avisos 🔔`;
     l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}). · Fotos: 📷 sí ${al.filter(a=>a.activo&&a.fotos===true).length} · 🚫 no ${al.filter(a=>a.activo&&a.fotos===false).length} · ❔ sin saber ${al.filter(a=>a.activo&&a.fotos!==true&&a.fotos!==false).length}</p>` + (al.length ? al.map(a => `
@@ -908,7 +911,7 @@ function pintaCara(a){
   const cab = $('#cu-cara-cab'); if (cab) cab.outerHTML = avatar(a, 'cu-cara-cab" id="cu-cara-cab');
   sec.innerHTML = `<h2>Foto de perfil</h2><div class="cu-cara-box">${avatar(a, 'cu-cara-g')}<div>
     <div class="cu-btns" style="margin:0"><label class="cu-btn">📸 Hacer foto<input type="file" accept="image/*" capture="environment" hidden data-cara></label><label class="cu-btn sec">🖼️ Subir imagen<input type="file" accept="image/*" hidden data-cara></label>${a.cara ? '<button class="cu-btn sec" id="cu-cara-x">Quitar</button>' : ''}</div>
-    <p class="cu-msg" id="cu-cara-m">${a.fotos === false ? '<b style="color:#C62828">Ojo: no autoriza fotos.</b> Esta foto es solo para reconocerle en el panel; no la ve nadie más que los docentes y el propio alumno.' : 'Solo la ven los docentes y el propio alumno.'}</p></div></div>`;
+    <p class="cu-msg" id="cu-cara-m">${a.fotos === false ? '<b style="color:#C62828">Ojo: no autoriza fotos.</b> Esta foto es solo para reconocerle en el panel; solo la ven los docentes.' : 'Solo la ven los docentes (el alumno no la ve).'}</p></div></div>`;
   const m = $('#cu-cara-m');
   sec.querySelectorAll('[data-cara]').forEach(inp => inp.onchange = async () => {
     const f = inp.files && inp.files[0]; if (!f) return;
@@ -958,8 +961,9 @@ async function fichaAlumno(u){
   const app = appEl();
   app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="cu-sec"><p class="cu-vacio">Cargando…</p></section>`;
   try{
-    const [al, its, vis] = await Promise.all([B.alumnos(), B.intentos(u), B.visitas(u)]);
+    const [al, its, vis, caras] = await Promise.all([B.alumnos(), B.intentos(u), B.visitas(u), B.caras().catch(() => ({}))]);
     const a = al.find(x => x.usuario === u);
+    if (a) a.cara = caras[u] || null;
     if (location.hash !== '#panel-' + encodeURIComponent(u)) return;
     if (!a){ app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="cu-sec"><p>Este alumno ya no existe.</p></section>`; return; }
     const total = vis.reduce((s,v)=>s+(v.min||0),0);

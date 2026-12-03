@@ -60,7 +60,7 @@ function backendFirebase(){
         try{
           const q = await db.collection('alumnos').where('uid','==',u.uid).where('activo','==',true).limit(1).get();
           if (q.empty) throw new Error('sin-alta');
-          cb({ admin:false, usuario:q.docs[0].id, nombre:q.docs[0].data().nombre });
+          cb({ admin:false, usuario:q.docs[0].id, nombre:q.docs[0].data().nombre, caraHecha: !!q.docs[0].data().caraHecha });
         }catch(e){ console.warn(e); aviso = 'Tu usuario ya no está activo. Habla con tu profe.'; await auth.signOut(); }
       });
     },
@@ -100,13 +100,13 @@ function backendFirebase(){
     async intentos(u){ const q = await col(u).collection('intentos').orderBy('fecha').get(); return q.docs.map(d => ({ ...d.data(), fecha: fecha(d.data().fecha) || new Date() })); },
     async visitas(u){ const q = await col(u).collection('visitas').orderBy('inicio','desc').limit(300).get(); return q.docs.map(d => ({ ...d.data(), inicio: fecha(d.data().inicio), ultimo: fecha(d.data().ultimo) })); },
     async alumnos(){ const q = await db.collection('alumnos').get(); return q.docs.map(d => ({ usuario:d.id, ...d.data(), ultimoAcceso: fecha(d.data().ultimoAcceso), creado: fecha(d.data().creado), waEnviado: fecha(d.data().waEnviado) })); },
-    async crear(nombre, usuario, pass, tel){
+    async crear(nombre, usuario, pass, tel, grupo){
       const l = db.collection('logins').doc(usuario);
       if ((await l.get()).exists) { const e = new Error('existe'); e.code = 'existe'; throw e; }
       const c = await cuentaNueva(usuario, pass);
       const b = db.batch();
       b.set(l, { email: c.email });
-      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '', pass });
+      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '', pass, grupo: grupo || 'escuela' });
       await b.commit();
     },
     async cambiarPass(usuario, pass){
@@ -120,6 +120,8 @@ function backendFirebase(){
     marcarWa(usuario){ return col(usuario).update({ waEnviado: TS() }); },
     ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
     ponerFotos(usuario, fotos){ return col(usuario).update({ fotos }); },
+    ponerGrupo(usuario, grupo){ return col(usuario).update({ grupo }); },
+    async miFoto(usuario, cara){ await db.collection('caras').doc(usuario).set({ cara }); await col(usuario).update({ caraHecha: true }); },
     ponerCara(usuario, cara){ const d = db.collection('caras').doc(usuario); return cara ? d.set({ cara }) : d.delete(); },
     async caras(){ const q = await db.collection('caras').get(); const m = {}; q.docs.forEach(d => m[d.id] = d.data().cara); return m; },
     async borrar(usuario){
@@ -142,7 +144,7 @@ function backendSimulado(){
   let cbE = null, visita = null;
   const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (esProfe(u)) return cbE({ admin:true, nombre:docente(u).n, email:u });
     const a = Object.entries(S.alumnos).find(([k,v]) => v.email === u && v.activo); if (!a) { S.sesion = null; guarda(); return cbE(null, 'Tu usuario ya no está activo. Habla con tu profe.'); }
-    cbE({ admin:false, usuario:a[0], nombre:a[1].nombre }); };
+    cbE({ admin:false, usuario:a[0], nombre:a[1].nombre, caraHecha: !!a[1].caraHecha }); };
   const espera = () => new Promise(r => setTimeout(r, 120));
   return {
     estado(cb){ cbE = cb; setTimeout(avisa, 100); },
@@ -161,13 +163,15 @@ function backendSimulado(){
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
     async alumnos(){ await espera(); S = lee(); return Object.entries(S.alumnos).map(([k,v]) => fix({ usuario:k, ...v, intentos:undefined, visitas:undefined })); },
-    async crear(nombre, usuario, pass, tel){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
-      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'', pass }; guarda(); },
+    async crear(nombre, usuario, pass, tel, grupo){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
+      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'', pass, grupo:grupo||'escuela' }; guarda(); },
     async cambiarPass(usuario, pass){ await espera(); S.cuentas[S.alumnos[usuario].email] = pass; Object.assign(S.alumnos[usuario], { pass, waEnviado:null }); guarda(); },
     async activo(usuario, si){ S.alumnos[usuario].activo = si; guarda(); },
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
     async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
     async ponerFotos(usuario, fotos){ S.alumnos[usuario].fotos = fotos; guarda(); },
+    async ponerGrupo(usuario, grupo){ S.alumnos[usuario].grupo = grupo; guarda(); },
+    async miFoto(usuario, cara){ await espera(); S = lee(); S.caras = S.caras || {}; S.caras[usuario] = cara; S.alumnos[usuario].caraHecha = true; guarda(); },
     async ponerCara(usuario, cara){ S.caras = S.caras || {}; if (cara) S.caras[usuario] = cara; else delete S.caras[usuario]; guarda(); },
     async caras(){ await espera(); S = lee(); return { ...(S.caras || {}) }; },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
@@ -208,6 +212,9 @@ const CSS = `
 .cu-av span{flex:1;min-width:180px}
 .cu-av .cu-btn{background:#EF7D00}
 p.cu-av{display:block}
+.cu-av-foto{background:linear-gradient(135deg,#E86F00,#F59A2A)}
+.cu-av-foto .cu-btn{background:#fff;cursor:pointer}
+.cu-av-foto .cu-btn{color:#B35A00}
 .cu-aviso{position:relative;background:var(--surface);color:var(--ink);border-left:6px solid #EF7D00;border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .cu-aviso p{margin:0;font-size:14.5px}
 .cu-nuevo{float:right;margin-left:8px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:#EF7D00;color:#fff;border-radius:999px;padding:3px 9px}
@@ -463,6 +470,20 @@ async function activarAvisos(btn){
     console.error(e);
     btn.closest('.cu-av').innerHTML = e.message === 'permiso' ? '🔕 No has dado permiso. Si cambias de idea, actívalo en los ajustes del navegador.' : 'No se han podido activar los avisos. Inténtalo más tarde.';
   }
+}
+/* Alumno: aviso arriba para hacerse su foto (solo la ven los docentes); desaparece al hacerla */
+function bloqueFoto(){
+  if (!yo || yo.admin || yo.caraHecha) return '';
+  return `<div class="cu-av cu-av-foto"><span>📸 <b>Hazte una foto de perfil</b> para que tus profes sepan quién eres. Solo la ven ellos.</span><label class="cu-btn">Hacer mi foto<input type="file" accept="image/*" capture="user" hidden id="cu-mifoto"></label></div>`;
+}
+function enlazarFoto(){
+  const inp = $('#cu-mifoto'); if (!inp) return;
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const box = inp.closest('.cu-av'); box.innerHTML = 'Guardando tu foto…';
+    try{ await B.miFoto(yo.usuario, await caraDesdeArchivo(f)); yo.caraHecha = true; box.innerHTML = '✅ ¡Gracias! Foto guardada.'; setTimeout(() => box.remove(), 4000); }
+    catch(x){ console.error(x); box.innerHTML = 'No se ha podido guardar la foto. Vuelve a intentarlo más tarde.'; }
+  };
 }
 let avisoCache = null;
 async function avisoActual(){
@@ -731,16 +752,26 @@ async function panel(){
   cargaCitasPanel();
   cargaLista();
 }
+let listaAl = [], filtroGrupo = '';
+function pintaLista(){
+  const l = $('#cu-lista'); if (!l) return;
+  const act = listaAl.filter(a => a.activo), al = listaAl.filter(a => !filtroGrupo || grupoDe(a) === filtroGrupo);
+  const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ${act.filter(a=>grupoDe(a)==='escuela').length} Escuela · ${act.filter(a=>grupoDe(a)==='espa').length} ESPA`;
+  const nf = { '':act.length, escuela: act.filter(a=>grupoDe(a)==='escuela').length, espa: act.filter(a=>grupoDe(a)==='espa').length };
+  l.innerHTML = `<h2>Alumnado (${act.length} activos)</h2>
+    <div class="cu-pf-fil">${[['','Todos','#16357F'],['escuela','🏫 Escuela','#16357F'],['espa','🎓 ESPA','#7B3FB8']].map(([f,t,c]) => `<button data-gr="${f}" class="${filtroGrupo===f?'on':''}" style="--k:${c}">${t} <b>${nf[f]}</b></button>`).join('')}</div>
+    <p class="cu-msg">🔔 = tiene los avisos al móvil activados (${act.filter(a=>a.avisos).length} de ${act.length}) · 📸 = se ha hecho su foto (${act.filter(a=>a.cara).length} de ${act.length}).</p>` + (al.length ? al.map(a => `
+      <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}
+        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${grupoDe(a)==='espa'?' <i class="cu-fb" style="--k:#7B3FB8">🎓 ESPA</i>':''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
+      : `<p class="cu-vacio">${listaAl.length ? 'No hay nadie en este grupo.' : 'Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.'}</p>`);
+  l.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { filtroGrupo = b.dataset.gr; pintaLista(); });
+}
 async function cargaLista(){
   try{
     const [al0, caras] = await Promise.all([B.alumnos(), B.caras().catch(() => ({}))]);
     const al = al0.map(a => ({ ...a, cara: caras[a.usuario] || null })).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
     const l = $('#cu-lista'); if (location.hash !== '#panel' || !l) return;
-    const na = $('#cu-n-al'); if (na) na.textContent = `${al.filter(a=>a.activo).length} activos · ${al.filter(a=>a.activo&&a.avisos).length} con avisos 🔔`;
-    l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}). · Fotos: 📷 sí ${al.filter(a=>a.activo&&a.fotos===true).length} · 🚫 no ${al.filter(a=>a.activo&&a.fotos===false).length} · ❔ sin saber ${al.filter(a=>a.activo&&a.fotos!==true&&a.fotos!==false).length}</p>` + (al.length ? al.map(a => `
-      <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}
-        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
-      : '<p class="cu-vacio">Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.</p>');
+    listaAl = al; pintaLista();
   }catch(e){ console.error(e); const l = $('#cu-lista'); if (l) l.innerHTML = '<p class="cu-msg err">No se ha podido cargar el alumnado. Comprueba la conexión.</p>'; }
 }
 function formAlta(){
@@ -750,6 +781,7 @@ function formAlta(){
     <label><span>Usuario (se rellena solo con el formato elegido)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
     <label><span>WhatsApp (opcional, para enviarle sus datos)</span><input id="fa-w" type="tel" inputmode="tel" autocomplete="off" placeholder="600 123 456"></label>
+    <label><span>Grupo</span>${selGrupo('fa-g')}</label>
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Dar de alta</button><button type="button" class="cu-btn sec" id="fa-x">Cancelar</button></div>
     <p class="cu-msg" id="fa-m"></p></form>`;
   let tocado = false;
@@ -759,27 +791,29 @@ function formAlta(){
   $('#fa-n').focus();
   $('#cu-fa').onsubmit = async e => {
     e.preventDefault();
-    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value, tel = $('#fa-w').value.trim();
+    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value, tel = $('#fa-w').value.trim(), grupo = $('#fa-g').value;
     const m = $('#fa-m'), b = e.submitter || c.querySelector('.cu-btn');
     if (!usuario) { m.className = 'cu-msg err'; m.textContent = 'Escribe un usuario.'; return; }
     if (pass.length < 6) { m.className = 'cu-msg err'; m.textContent = 'La contraseña necesita al menos 6 caracteres.'; return; }
     b.disabled = true; m.className = 'cu-msg'; m.textContent = 'Creando…';
     try{
-      await B.crear(nombre, usuario, pass, normTel(tel));
-      c.innerHTML = credenciales(nombre, usuario, pass, 'Alta hecha.', tel); enlazarWa(c);
-      enlazarCopiar(nombre, usuario, pass);
+      await B.crear(nombre, usuario, pass, normTel(tel), grupo);
+      c.innerHTML = credenciales(nombre, usuario, pass, 'Alta hecha.', tel, grupo); enlazarWa(c);
+      enlazarCopiar(nombre, usuario, pass, grupo);
       cargaLista();
     }catch(x){ console.error(x); b.disabled = false; m.className = 'cu-msg err';
       m.textContent = x.code === 'existe' ? 'Ese usuario ya existe. Elige otro (por ejemplo, añade la segunda letra del apellido).' : /weak-password/.test(x.code||'') ? 'La contraseña es demasiado débil.' : 'No se ha podido crear. Comprueba la conexión.'; }
   };
 }
 /* ---------- alta de un grupo ---------- */
+const selGrupo = (id, v) => `<select id="${id}" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${Object.entries(GRUPOS).map(([k,t]) => `<option value="${k}" ${k===(v||'escuela')?'selected':''}>${t}</option>`).join('')}</select>`;
 function formGrupo(){
   const c = $('#cu-alta');
   c.innerHTML = `<div class="cu-form">
     <label><span>Pega la lista de alumnos: una persona por línea</span>
       <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
     <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o columnas copiadas de un Excel. Si pones su <b>WhatsApp</b> en la misma línea (por ejemplo «María López García 600123456»), podrás enviarle sus datos con un clic.</p>
+    <label><span>¿De qué grupo son? (se aplica a toda la lista)</span>${selGrupo('fg-g')}</label>
     <label><span>Formato del usuario (será siempre el mismo)</span>
       <select id="fg-f" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">
         ${Object.entries(FORMATOS).map(([k,v])=>`<option value="${k}" ${k===formato()?'selected':''}>${v}</option>`).join('')}</select></label>
@@ -804,18 +838,18 @@ async function previsualiza(){
     const base = sugerirUsuario(p, fmt) || 'alumno';
     let u = base, k = 2; while (usados.has(u)) u = base + (k++);
     usados.add(u);
-    return { nombre, usuario:u, pass:sugerirPass(), tel: normTel(st.tel), estado:'' };
+    return { nombre, usuario:u, pass:sugerirPass(), tel: normTel(st.tel), estado:'', grupo: $('#fg-g').value };
   });
   pintaGrupo();
 }
 function pintaGrupo(hecho){
   const out = $('#fg-prev');
-  out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'}${hecho?'':' · revisa y corrige si hace falta'}</h3>
+  out.innerHTML = `<h3>${grupo.length} ${grupo.length===1?'alumno':'alumnos'} · ${grupo[0] && grupo[0].grupo === 'espa' ? 'ESPA' : 'Escuela'}${hecho?'':' · revisa y corrige si hace falta'}</h3>
     <table class="cu-tabla cu-tg"><tr><td><b>Nombre</b></td><td><b>Usuario y contraseña</b></td></tr>
     ${grupo.map((g,i)=>`<tr><td>${h(g.nombre)}${g.tel?`<small style="display:block;color:var(--muted)">📱 ${h(g.tel.replace(/^34/,''))}</small>`:''}</td>
       <td style="text-align:left;color:var(--ink)">${hecho?`<b>${h(g.usuario)}</b>`:`<input data-i="${i}" data-k="usuario" value="${h(g.usuario)}" style="width:100%;box-sizing:border-box;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px">`}
         <small style="display:block;color:var(--muted)">Contraseña: ${h(g.pass)}${g.estado?` · ${g.estado}`:''}</small>
-        ${hecho && g.estado.startsWith('✓') ? `<div style="margin-top:6px">${g.tel ? botonWa(g.tel, mensajeAcceso(g.nombre, g.usuario, g.pass), g.usuario, true) : `<button class="cu-btn sec" style="padding:7px 11px;font-size:12.5px" data-copia="${i}">Copiar mensaje</button>`}</div>` : ''}</td></tr>`).join('')}</table>
+        ${hecho && g.estado.startsWith('✓') ? `<div style="margin-top:6px">${g.tel ? botonWa(g.tel, mensajeAcceso(g.nombre, g.usuario, g.pass, g.grupo), g.usuario, true) : `<button class="cu-btn sec" style="padding:7px 11px;font-size:12.5px" data-copia="${i}">Copiar mensaje</button>`}</div>` : ''}</td></tr>`).join('')}</table>
     <div class="cu-btns">${hecho
       ? '<button class="cu-btn" id="fg-xls">Descargar Excel con usuarios y contraseñas</button><button class="cu-btn sec" id="fg-copia">Copiar todo</button>'
       : '<button class="cu-btn" id="fg-ok">Crear las cuentas</button>'}</div><p class="cu-msg" id="fg-m"></p>`;
@@ -825,7 +859,7 @@ function pintaGrupo(hecho){
     $('#fg-xls').onclick = async () => { try{ await cargaXLSX(); const f = [['Nombre','Usuario','Contraseña','WhatsApp','Estado'], ...grupo.map(g=>[g.nombre,g.usuario,g.pass,g.tel?'+'+g.tel:'',g.estado.replace(/[✓✗] ?/,'')])];
       const ws = XLSX.utils.aoa_to_sheet(f); ws['!cols'] = [{wch:32},{wch:20},{wch:14},{wch:30}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Usuarios');
       XLSX.writeFile(wb, 'Aula Virtual - usuarios del grupo.xlsx'); }catch(e){ $('#fg-m').textContent = 'No se ha podido descargar el Excel.'; } };
-    out.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { const g = grupo[+b.dataset.copia]; const t = mensajeAcceso(g.nombre, g.usuario, g.pass).replace(/\*/g,''); try{ await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓'; }catch(e){ prompt('Copia:', t); } });
+    out.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { const g = grupo[+b.dataset.copia]; const t = mensajeAcceso(g.nombre, g.usuario, g.pass, g.grupo).replace(/\*/g,''); try{ await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓'; }catch(e){ prompt('Copia:', t); } });
     enlazarWa(out);
     $('#fg-copia').onclick = async () => { const url = location.href.split('#')[0].replace(/prueba\/?(index\.html)?$/, '');
       const txt = 'Aula Virtual: ' + url + '\n\n' + grupo.filter(g=>g.estado.startsWith('✓')).map(g=>`${g.nombre}\nUsuario: ${g.usuario}\nContraseña: ${g.pass}`).join('\n\n');
@@ -840,7 +874,7 @@ async function creaGrupo(){
   let ok = 0;
   for (let i = 0; i < grupo.length; i++){
     const g = grupo[i]; m.textContent = `Creando ${i+1} de ${grupo.length}: ${g.nombre}…`;
-    try{ await B.crear(g.nombre, g.usuario, g.pass, g.tel); g.estado = '✓ creado'; ok++; }
+    try{ await B.crear(g.nombre, g.usuario, g.pass, g.tel, g.grupo); g.estado = '✓ creado'; ok++; }
     catch(x){ console.error(x); g.estado = x.code === 'existe' ? '✗ ese usuario ya existe' : '✗ no se ha podido crear'; }
   }
   pintaGrupo(true);
@@ -854,9 +888,16 @@ function normTel(t){
   if (/^[6789]\d{8}$/.test(d)) d = '34' + d;
   return d.length >= 10 ? d : '';
 }
-function mensajeAcceso(nombre, usuario, pass){
+const GRUPOS = { escuela:'Escuela (clases presenciales o en línea)', espa:'ESPA (estudia en el instituto)' };
+const grupoDe = a => (a && a.grupo === 'espa') ? 'espa' : 'escuela';
+function mensajeAcceso(nombre, usuario, pass, grupo){
   const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
-  return `¡Hola, ${nombre.split(' ')[0]}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal.
+  const n = nombre.split(' ')[0];
+  const intro = grupo === 'espa'
+    ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Como estás estudiando la *ESPA en el instituto*, te damos acceso también a nuestro *Aula Virtual*: temas explicados, juegos, fichas y ejercicios para repasar y prepararte. Es gratis y puedes usarla cuando quieras.`
+    : `¡Hola, ${n}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal. Desde hoy el aula pide usuario y contraseña: así guardamos tus notas y te avisamos de las clases y tus tutorías.`;
+  const fin = grupo === 'espa' ? 'Cualquier duda, escríbenos por aquí. ¡Mucho ánimo con la ESPA! 💪' : 'Cualquier duda, pregúntanos. ¡Nos vemos en clase!';
+  return `${intro}
 
 🔗 ${url}
 👤 Usuario: *${usuario}*
@@ -864,16 +905,17 @@ function mensajeAcceso(nombre, usuario, pass){
 
 Solo tienes que escribirlos la primera vez; después el aula te recuerda.
 
-✅ *Si ya tienes el Aula Virtual instalada*, no hace falta hacer nada más: ábrela y te pedirá estos datos.
+✅ *Si ya tienes el Aula Virtual instalada*, ábrela y te pedirá estos datos.
 
 📲 *Si todavía no la tienes, instálala en tu móvil como una app:*
 • *Android:* abre el enlace en Chrome → menú ⋮ (arriba a la derecha) → «Instalar aplicación» o «Añadir a pantalla de inicio».
 • *iPhone:* abre el enlace en Safari → botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».
-• *Ordenador:* abre el enlace en Chrome y pulsa el icono de instalar en la barra de direcciones.
 
-🔔 Al entrar, pulsa «Activar avisos» para enterarte de las clases, los cambios de calendario y tus tutorías.
+*Cuando entres por primera vez:*
+🔔 Pulsa el botón *«Activar avisos»* que sale arriba y luego *«Permitir»*. Así te llegarán al móvil los avisos de clases, cambios y tutorías.
+📸 Pulsa *«Hacer mi foto»* y hazte un selfi. Es solo para que tus profes sepan quién eres: no la ve nadie más.
 
-Cualquier duda, pregúntanos. ¡Nos vemos en clase!`;
+${fin}`;
 }
 const WA_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
 function botonWa(tel, txt, usuario, peq){
@@ -898,10 +940,10 @@ function mensajeCita(nombre, c, cancelada){
 
 La tienes también en el *Aula Virtual*, en Mis notas → Mis tutorías, y te avisaremos el día antes. Si no puedes venir, avísanos por aquí, por favor.`;
 }
-function credenciales(nombre, usuario, pass, t, tel){
+function credenciales(nombre, usuario, pass, t, tel, grupo){
   const ok = normTel(tel);
   return `<div class="cu-ok"><b>${t}</b> Pásale estos datos a ${h(nombre)}:<br>Usuario: <code>${h(usuario)}</code><br>Contraseña: <code>${h(pass)}</code>
-    <div class="cu-btns">${ok ? botonWa(tel, mensajeAcceso(nombre, usuario, pass), usuario) : ''}<button class="cu-btn ${ok?'sec':''}" id="cu-copia">Copiar mensaje</button></div>
+    <div class="cu-btns">${ok ? botonWa(tel, mensajeAcceso(nombre, usuario, pass, grupo), usuario) : ''}<button class="cu-btn ${ok?'sec':''}" id="cu-copia">Copiar mensaje</button></div>
     ${ok ? '' : '<p class="cu-msg">Si añades su WhatsApp, podrás enviárselo con un clic.</p>'}</div>`;
 }
 const FOTOS = { si:{ t:'Sí autoriza fotos', ico:'📷', c:'#1E8E3E' }, no:{ t:'NO autoriza fotos', ico:'🚫', c:'#C62828' }, '':{ t:'Permiso de fotos sin saber', ico:'❔', c:'#8A8F98' } };
@@ -979,22 +1021,24 @@ function pintaAcceso(a, aviso){
   const sec = $('#cu-acc'); if (!sec) return;
   const tel = normTel(a.tel), env = a.waEnviado ? new Date(a.waEnviado) : null;
   sec.innerHTML = `<h2>Datos de acceso</h2>${aviso ? `<div class="cu-ok" style="margin:0 0 10px"><b>${h(aviso)}</b></div>` : ''}
+    <div class="cu-fotos" style="margin:0 0 10px">${[['escuela','🏫 Escuela','#16357F'],['espa','🎓 ESPA (instituto)','#7B3FB8']].map(([k,t,c]) => `<button data-grp="${k}" class="${grupoDe(a)===k?'on':''}" style="--k:${c}">${t}</button>`).join('')}</div>
     <p style="margin:0 0 6px">Usuario: <code>${h(a.usuario)}</code>${a.pass ? `<br>Contraseña: <code>${h(a.pass)}</code>` : ''}<br>WhatsApp: ${tel ? h(a.tel) : '<i>sin teléfono</i>'} <button class="cu-btn sec" id="acc-tel" style="padding:4px 10px;font-size:12.5px;margin-left:4px">${tel ? 'Cambiar' : 'Añadir'}</button></p>
     ${a.pass ? `<p class="cu-msg" style="margin:0 0 8px">${env ? `<b style="color:#1FA855">✓ Enviado por WhatsApp el ${fFecha(env)} a las ${fHora(env)}</b>` : '<b style="color:#C0392B">Todavía no se le han enviado los datos</b>'}</p>
-      <div class="cu-btns" style="margin:0">${tel && env ? `<span class="cu-wa ok" style="cursor:default"><span>Enviado</span></span>` : ''}${tel ? `<a class="cu-wa" href="${waEnlace(a.tel, mensajeAcceso(a.nombre, a.usuario, a.pass))}" target="_blank" rel="noopener">${WA_ICO}<span>${env ? 'Reenviar' : 'Enviar por WhatsApp'}</span></a>` : ''}<button class="cu-btn sec" id="cu-copia">Copiar mensaje</button></div>`
+      <div class="cu-btns" style="margin:0">${tel && env ? `<span class="cu-wa ok" style="cursor:default"><span>Enviado</span></span>` : ''}${tel ? `<a class="cu-wa" href="${waEnlace(a.tel, mensajeAcceso(a.nombre, a.usuario, a.pass, grupoDe(a)))}" target="_blank" rel="noopener">${WA_ICO}<span>${env ? 'Reenviar' : 'Enviar por WhatsApp'}</span></a>` : ''}<button class="cu-btn sec" id="cu-copia">Copiar mensaje</button></div>`
     : `<p class="cu-msg">La contraseña de este alumno no está guardada porque se creó antes de esta mejora. Pulsa <b>Nueva contraseña</b> (arriba) y podrás enviársela desde aquí.</p>`}`;
   const w = sec.querySelector('a.cu-wa');
   if (w) w.addEventListener('click', () => { Promise.resolve(B.marcarWa(a.usuario)).catch(()=>{}); a.waEnviado = new Date(); setTimeout(() => pintaAcceso(a), 400); });
-  if (a.pass) enlazarCopiar(a.nombre, a.usuario, a.pass);
+  if (a.pass) enlazarCopiar(a.nombre, a.usuario, a.pass, grupoDe(a));
+  sec.querySelectorAll('[data-grp]').forEach(b => b.onclick = async () => { try{ await B.ponerGrupo(a.usuario, b.dataset.grp); a.grupo = b.dataset.grp; pintaAcceso(a); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); } });
   $('#acc-tel').onclick = async () => {
     const t = prompt('Teléfono de WhatsApp de ' + a.nombre + ':', a.tel || ''); if (t == null) return;
     if (t.trim() && !normTel(t)) { alert('Ese número no parece válido. Escríbelo con 9 cifras.'); return; }
     try{ await B.ponerTel(a.usuario, t.trim()); a.tel = t.trim(); pintaAcceso(a); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); }
   };
 }
-function enlazarCopiar(nombre, usuario, pass){
+function enlazarCopiar(nombre, usuario, pass, grupo){
   const b = $('#cu-copia'); if (!b) return;
-  const txt = mensajeAcceso(nombre, usuario, pass).replace(/\*/g,'');
+  const txt = mensajeAcceso(nombre, usuario, pass, grupo).replace(/\*/g,'');
   b.onclick = async () => { try{ await navigator.clipboard.writeText(txt); b.textContent = 'Copiado ✓'; }catch(e){ prompt('Copia este mensaje:', txt); } };
 }
 
@@ -1062,8 +1106,8 @@ async function excel(solo, btn, msg){
     const amb = AMBITOS.slice(0,3);
     const num = n => n == null ? '' : Math.round(n*10)/10;
     const fd = d => d ? `${fFecha(d)} ${fHora(d)}` : '';
-    const res = [['Alumno','Usuario','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
-    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
+    const res = [['Alumno','Usuario','Grupo','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
+    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, grupoDe(a)==='espa'?'ESPA':'Escuela', a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
     const hr = XLSX.utils.aoa_to_sheet(res); hr['!cols'] = res[0].map((t,i)=>({ wch: i===0 ? 28 : Math.max(12, t.length+2) }));
     XLSX.utils.book_append_sheet(wb, hr, 'Resumen');
     const usados = new Set(['Resumen']);
@@ -1122,8 +1166,9 @@ window.AULA = {
     const app = appEl(); if (app.querySelector('.cu-bar')) return;
     app.insertAdjacentHTML('afterbegin', `<div class="cu-bar"><b>Hola, ${h(yo.nombre.split(' ')[0])}</b>${yo.admin ? '<a href="#panel">Panel del profe</a>' : '<a href="#notas">Mis notas</a>'}<button id="cu-salir">Salir</button></div>`);
     $('#cu-salir').onclick = () => { if (confirm('¿Cerrar la sesión? Tendrás que volver a escribir tu usuario y contraseña.')) { location.hash = ''; B.salir(); } };
-    const av = bloqueAvisos(); if (av) app.querySelector('.cu-bar').insertAdjacentHTML('afterend', av);
+    const av = bloqueAvisos() + bloqueFoto(); if (av) app.querySelector('.cu-bar').insertAdjacentHTML('afterend', av);
     const bo = $('#cu-av-on'); if (bo) bo.onclick = () => activarAvisos(bo);
+    enlazarFoto();
     bannerCitas();
   },
   async notaFicha(r){

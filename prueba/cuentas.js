@@ -908,7 +908,7 @@ function mensajeAcceso(nombre, usuario, pass, grupo){
   const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
   const n = nombre.split(' ')[0];
   const intro = grupo === 'posteso'
-    ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Como ya tienes la *ESO*, te seguimos acompañando en tu *orientación laboral y profesional*: formación, empleo y los siguientes pasos. Para eso tienes tu cuenta en nuestra *Aula Virtual*, donde verás las actividades y talleres, los recursos y nuestros avisos.`
+    ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Te damos acceso a nuestra *Aula Virtual*. En ella trabajamos sobre todo los contenidos de la ESO, que tú ya tienes, pero queremos que también la uses para seguir en contacto con nosotros: desde ahí podrás *pedir tutorías y orientación*, consultar *recursos* y te iremos haciendo llegar *herramientas, cursos y formaciones* que te puedan interesar.`
     : grupo === 'espa'
     ? `¡Hola, ${n}! 👋 Te escribimos de la Escuela de Segunda Oportunidad de Arrabal. Como estás estudiando la *ESPA en el instituto*, te damos acceso también a nuestro *Aula Virtual*: temas explicados, juegos, fichas y ejercicios para repasar y prepararte. Es gratis y puedes usarla cuando quieras.`
     : `¡Hola, ${n}! 👋 Ya tienes tu cuenta en el *Aula Virtual* de la Escuela de Segunda Oportunidad de Arrabal. Desde hoy el aula pide usuario y contraseña: así guardamos tus notas y te avisamos de las clases y tus tutorías.`;

@@ -250,6 +250,11 @@ p.cu-av{display:block}
 .cu-card.al .cu-tile[style*="--g"]:hover{border-color:var(--g)}
 .cu-card.al .cu-tile[style*="--g"]{flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 12px}
 .cu-card.al .cu-tile[style*="--g"] b{flex:none;width:32px;height:32px;font-size:16px}
+.cu-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cu-mini > *{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;text-decoration:none}
+.cu-mini > *:hover{border-color:#EF7D00}
+.cu-mini .cu-wa-mini{border-color:#25D366;color:#128C4A}
+.cu-mini .rojo{color:#C0392B}
 .cu-fg2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
 .cu-fg2 label{margin:0}
 .cu-grcab{margin:0 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;background:color-mix(in srgb,var(--g) 11%,transparent);color:var(--g)}
@@ -694,7 +699,7 @@ async function cargaCitasPanel(){
     CAL.citas = todas; pintaCal();
     const pr = proximas(todas).sort((x,y)=>x.fecha-y.fecha);
     const n = $('#cu-n-tu'); if (n) n.textContent = pr.length ? `${pr.length} ${pr.length===1?'próxima':'próximas'}` : 'Ninguna programada';
-    el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c, botonesCita(c.a, c)).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
+    el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c, botonesCitaMini(c.a, c)).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
       : '<p class="cu-vacio">No hay tutorías programadas desde el aula. Las que pide el alumnado por Bookings están en tu Outlook.</p>';
     enlazarCitas(el, pr.map(c => ({ a: c.a, c })), cargaCitasPanel, '#cu-fcita');
   }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
@@ -706,6 +711,15 @@ function botonesCita(a, c){
   if (!activa) return `<div class="cu-btns"><button class="cu-btn sec" data-borra ${k}>🗑 Borrar</button></div>`;
   return `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre, true)}
     <button class="cu-btn sec" data-edita ${k}>✏️ Cambiar día u hora</button><button class="cu-btn peligro" data-cancela ${k}>Cancelar (avisa al alumno)</button><button class="cu-btn sec" data-borra ${k}>🗑 Borrar</button></div>`;
+}
+function botonesCitaMini(a, c){
+  const k = `data-u="${h(a.usuario)}" data-id="${h(c.id)}"`, tel = normTel(a.tel);
+  return `<div class="cu-mini">
+    <button data-edita ${k} title="Cambiar día u hora">✏️<span>Editar</span></button>
+    ${tel ? `<a class="cu-wa-mini" href="${waEnlace(a.tel, mensajeCita(a.nombre, c))}" target="_blank" rel="noopener" title="Recordárselo por WhatsApp">💬<span>WhatsApp</span></a>` : ''}
+    <a href="${esTutora() ? outlookCita(c, a.nombre) : mailtoTutora(c, a.nombre)}" ${esTutora() ? 'target="_blank" rel="noopener"' : ''} title="${esTutora() ? 'Añadir a mi Outlook' : 'Enviar a Anabel para su Outlook'}">📅<span>${esTutora() ? 'Outlook' : 'A Anabel'}</span></a>
+    <button data-cancela ${k} title="Cancelar y avisar al alumno" class="rojo">✖<span>Cancelar</span></button>
+    <button data-borra ${k} title="Borrar sin avisar">🗑<span>Borrar</span></button></div>`;
 }
 function enlazarCitas(root, pares, recarga, formSel){
   enlazarWa(root);

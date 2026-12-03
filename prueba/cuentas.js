@@ -246,6 +246,8 @@ p.cu-av{display:block}
 .cu-card.al .cu-tile[style*="--g"]:hover{border-color:var(--g)}
 .cu-card.al .cu-tile[style*="--g"]{flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 12px}
 .cu-card.al .cu-tile[style*="--g"] b{flex:none;width:32px;height:32px;font-size:16px}
+.cu-fg2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.cu-fg2 label{margin:0}
 .cu-grcab{margin:0 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;background:color-mix(in srgb,var(--g) 11%,transparent);color:var(--g)}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
@@ -702,7 +704,7 @@ async function misNotas(){
 
 /* Usuarios: siempre con el mismo formato (se elige en «Alta de un grupo» y se recuerda) */
 const FORMATOS = { inicial:'Inicial del nombre + apellidos (m.lopezgarcia)', iniciales:'Nombre + iniciales de los apellidos (maria.lg)' };
-const formato = () => { try{ return localStorage.getItem('aula-formato') || 'inicial'; }catch(e){ return 'inicial'; } };
+const formato = () => 'inicial';   // siempre el mismo formato: inicial del nombre + apellidos (m.lopezgarcia)
 const PARTICULAS = ['de','del','la','las','los','y','e','van','von','da','do','dos','das','di','el'];
 function separaTel(linea){
   const m = String(linea).match(/(\+|00)?\d[\d\s.-]{7,}\d/);
@@ -818,31 +820,30 @@ function formGrupo(gr){
   const c = $('#cu-alta');
   c.innerHTML = `<div class="cu-form">
     <p class="cu-grcab" style="--g:${GRUPOS[gr].c}">${GRUPOS[gr].cab} · grupo</p>
-    <label><span>Pega la lista de alumnos: una persona por línea</span>
-      <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
-    <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o columnas copiadas de un Excel. Si pones su <b>WhatsApp</b> en la misma línea (por ejemplo «María López García 600123456»), podrás enviarle sus datos con un clic.</p>
+    <p class="cu-msg" style="margin:0">Copia las dos columnas de vuestro Excel y pégalas cada una en su recuadro, <b>en el mismo orden</b>: la línea 1 de nombres va con la línea 1 de teléfonos, y así. El teléfono es opcional (si alguien no tiene, deja su línea vacía).</p>
+    <div class="cu-fg2">
+      <label><span>Nombre y apellidos</span><textarea id="fg-t" rows="10" placeholder="María López García&#10;Ahmed Benali&#10;Laura Pérez Ruiz" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);white-space:pre;line-height:1.5"></textarea></label>
+      <label><span>WhatsApp</span><textarea id="fg-tel" rows="10" inputmode="tel" placeholder="600123456&#10;&#10;611222333" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);white-space:pre;line-height:1.5"></textarea></label>
+    </div>
     <input type="hidden" id="fg-g" value="${gr}">
-    <label><span>Formato del usuario (será siempre el mismo)</span>
-      <select id="fg-f" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">
-        ${Object.entries(FORMATOS).map(([k,v])=>`<option value="${k}" ${k===formato()?'selected':''}>${v}</option>`).join('')}</select></label>
     <div class="cu-btns" style="margin:0"><button class="cu-btn" id="fg-ver">Ver cómo quedan</button><button class="cu-btn sec" id="fg-x">Cancelar</button></div>
     <div id="fg-prev"></div></div>`;
   $('#fg-x').onclick = () => { c.innerHTML = ''; };
-  $('#fg-f').onchange = () => { try{ localStorage.setItem('aula-formato', $('#fg-f').value); }catch(e){} if ($('#fg-prev').innerHTML) previsualiza(); };
   $('#fg-ver').onclick = previsualiza;
   $('#fg-t').focus();
 }
 let grupo = [];
 async function previsualiza(){
-  const fmt = $('#fg-f').value; try{ localStorage.setItem('aula-formato', fmt); }catch(e){}
-  const lineas = $('#fg-t').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const fmt = formato();
+  const tels = $('#fg-tel').value.replace(/\s+$/,'').split('\n').map(x=>x.trim());
+  const lineas = $('#fg-t').value.replace(/\s+$/,'').split('\n').map((x,i) => ({ l:x.replace(/\t/g,' ').trim(), tel:tels[i]||'' })).filter(x => x.l);
   const out = $('#fg-prev');
   if (!lineas.length){ out.innerHTML = '<p class="cu-msg err">Pega al menos un nombre.</p>'; return; }
   out.innerHTML = '<p class="cu-msg">Comprobando usuarios…</p>';
   let usados;
   try{ usados = new Set((await B.alumnos()).map(a=>a.usuario)); }catch(e){ out.innerHTML = '<p class="cu-msg err">No se ha podido comprobar el alumnado. Revisa la conexión.</p>'; return; }
-  grupo = lineas.map(l => {
-    const st = separaTel(l); const p = partesNombre(st.resto); const nombre = (p.nombre + ' ' + p.apellidos).trim();
+  grupo = lineas.map(({l, tel}) => {
+    const st = separaTel(l); if (tel) st.tel = tel; const p = partesNombre(st.resto); const nombre = (p.nombre + ' ' + p.apellidos).trim();
     const base = sugerirUsuario(p, fmt) || 'alumno';
     let u = base, k = 2; while (usados.has(u)) u = base + (k++);
     usados.add(u);

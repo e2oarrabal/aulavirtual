@@ -456,7 +456,7 @@ const RAIZ = () => location.href.split('#')[0].split('?')[0].replace(/prueba\/(i
 function estadoAvisos(){
   if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) return 'no';
   if (Notification.permission === 'denied') return 'bloqueado';
-  if (Notification.permission === 'granted' && localStorage.getItem('aula-avisos')) return 'si';
+  if (Notification.permission === 'granted' && localStorage.getItem('aula-avisos') && yo && localStorage.getItem('aula-avisos-u') === yo.usuario) return 'si';
   return 'pendiente';
 }
 function bloqueAvisos(){
@@ -472,7 +472,7 @@ async function activarAvisos(btn){
     const p = await Notification.requestPermission();
     if (p !== 'granted') throw new Error('permiso');
     const t = await B.activarAvisos(yo.usuario);
-    localStorage.setItem('aula-avisos', t);
+    localStorage.setItem('aula-avisos', t); localStorage.setItem('aula-avisos-u', yo.usuario);
     btn.closest('.cu-av').innerHTML = '✅ ¡Listo! Te llegarán los avisos del aula a este móvil.';
   }catch(e){
     console.error(e);

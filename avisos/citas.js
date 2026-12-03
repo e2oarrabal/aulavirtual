@@ -1,6 +1,7 @@
 // Avisos al móvil de las tutorías (lo ejecuta GitHub Actions cada 15 minutos).
 // - Tutoría nueva: aviso en cuanto se detecta.
 // - Recordatorio: el día anterior desde las 10:00 (hora de Madrid), o el mismo día si se creó con menos antelación.
+// - Tutoría cambiada (editada desde el panel): aviso «Tutoría cambiada» y nuevo recordatorio.
 // - Tutoría cancelada: aviso de cancelación.
 const admin = require('firebase-admin');
 if (!process.env.FIREBASE_SA) { console.log('Falta el secreto FIREBASE_SA.'); process.exit(0); }
@@ -47,8 +48,8 @@ async function enviar(ref, titulo, cuerpo, id) {
       if (f < ahora) continue;
       const tocaRecordatorio = dia(f) === dia(ahora) || (dia(f) === dia(manana) && hora(ahora) >= 10);
       if (!d.avisoCreada) {
-        const cuerpo = `Tienes tutoría el ${texto(f)}${lugar}.${d.nota ? ' ' + d.nota : ''}`;
-        n += await enviar(a.ref, '📅 Nueva tutoría', cuerpo, c.id + '-n');
+        const cuerpo = `${d.cambiada ? 'Tu tutoría ahora es el' : 'Tienes tutoría el'} ${texto(f)}${lugar}.${d.nota ? ' ' + d.nota : ''}`;
+        n += await enviar(a.ref, d.cambiada ? '🔄 Tutoría cambiada' : '📅 Nueva tutoría', cuerpo, c.id + (d.cambiada ? '-m' + (d.cambiada.toMillis ? d.cambiada.toMillis() : '') : '-n'));
         await c.ref.update({ avisoCreada: true, avisoDiaAntes: tocaRecordatorio ? true : !!d.avisoDiaAntes });
       } else if (!d.avisoDiaAntes && tocaRecordatorio) {
         const cuando = dia(f) === dia(ahora) ? 'Hoy' : 'Mañana';

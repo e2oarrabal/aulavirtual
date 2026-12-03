@@ -86,6 +86,8 @@ function backendFirebase(){
     async citas(u){ const q = await col(u).collection('citas').orderBy('fecha').get(); return q.docs.map(d => ({ id:d.id, ...d.data(), fecha: fecha(d.data().fecha) })); },
     crearCita(u, c){ return col(u).collection('citas').add({ ...c, estado:'activa', creada: TS(), creadaPor: (auth.currentUser||{}).email || '' }); },
     cancelarCita(u, id){ return col(u).collection('citas').doc(id).update({ estado:'cancelada', cancelada: TS() }); },
+    editarCita(u, id, c){ return col(u).collection('citas').doc(id).update({ ...c, cambiada: TS(), avisoCreada: false, avisoDiaAntes: false }); },
+    borrarCita(u, id){ return col(u).collection('citas').doc(id).delete(); },
     async activarAvisos(u){
       const reg = await navigator.serviceWorker.register(window.AULA_SW_AVISOS || 'sw-avisos.js', { scope: './' });
       await navigator.serviceWorker.ready;
@@ -156,9 +158,11 @@ function backendSimulado(){
     async visitaInicio(u){ const a = S.alumnos[u]; a.accesos = (a.accesos||0)+1; a.ultimoAcceso = new Date(); a.visitas = a.visitas || []; visita = { inicio:new Date(), ultimo:new Date(), min:0 }; a.visitas.push(visita); guarda(); },
     async latido(min){ if (visita){ visita.ultimo = new Date(); visita.min = min; guarda(); } },
     async activarAvisos(u){ await espera(); S.alumnos[u].avisos = true; guarda(); return 'token-simulado'; },
-    async citas(u){ await espera(); S = lee(); return (S.alumnos[u].citas || []).map((c,i) => fix({ id:String(i), ...c })).sort((a,b)=>a.fecha-b.fecha); },
+    async citas(u){ await espera(); S = lee(); return (S.alumnos[u].citas || []).map((c,i) => fix({ id:String(i), ...c })).filter(c => !c.borrada).sort((a,b)=>a.fecha-b.fecha); },
     async crearCita(u, c){ await espera(); const a = S.alumnos[u]; (a.citas = a.citas || []).push({ ...c, estado:'activa', creadaPor:S.sesion }); guarda(); },
     async cancelarCita(u, id){ await espera(); S.alumnos[u].citas[+id].estado = 'cancelada'; guarda(); },
+    async editarCita(u, id, c){ await espera(); Object.assign(S.alumnos[u].citas[+id], c, { cambiada:new Date() }); guarda(); },
+    async borrarCita(u, id){ await espera(); S.alumnos[u].citas[+id].borrada = true; guarda(); },
     async guardarIntento(u, o){ await espera(); const a = S.alumnos[u]; (a.intentos = a.intentos || []).push({ ...o, fecha:new Date() }); guarda(); },
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
@@ -596,16 +600,18 @@ async function seccionCitasAlumno(){
       : '<p class="cu-vacio">No tienes ninguna tutoría próxima. Si quieres una, pídela en Recursos → Tutorías.</p>');
   }catch(e){ console.warn(e); const el = $('#cu-mis-citas'); if (el) el.remove(); }
 }
-function formCita(destino, alumnos, fijo){
-  const hoy = new Date(); const lugar = (() => { try{ return localStorage.getItem('aula-lugar') || LUGAR_DEF; }catch(e){ return LUGAR_DEF; } })();
+function formCita(destino, alumnos, fijo, ed){
+  const hoy = new Date(); const lugar = ed ? (ed.lugar || LUGAR_DEF) : (() => { try{ return localStorage.getItem('aula-lugar') || LUGAR_DEF; }catch(e){ return LUGAR_DEF; } })();
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   destino.innerHTML = `<form class="cu-form" id="fc">
+    ${ed ? `<p class="cu-grcab" style="--g:#B35A00">✏️ Cambiar la tutoría de <b>${h(fijo.nombre)}</b></p>` : ''}
     ${fijo ? '' : `<label><span>Alumno/a</span><select id="fc-a" required style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option value="">Elige…</option>${alumnos.filter(a=>a.activo).map(a=>`<option value="${h(a.usuario)}">${h(a.nombre)}</option>`).join('')}</select></label>`}
-    <div style="display:flex;gap:10px"><label style="flex:1"><span>Día</span><input id="fc-d" type="date" required min="${hoy.toISOString().slice(0,10)}"></label><label style="flex:1"><span>Hora</span><input id="fc-h" type="time" required step="300"></label></div>
-    <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
+    <div style="display:flex;gap:10px"><label style="flex:1"><span>Día</span><input id="fc-d" type="date" required min="${iso(hoy)}" value="${ed ? iso(ed.fecha) : ''}"></label><label style="flex:1"><span>Hora</span><input id="fc-h" type="time" required step="300" value="${ed ? fHora(ed.fecha) : ''}"></label></div>
+    <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${[30,45,60].map(m => `<option ${ed && +ed.dur === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
     <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
-    <label><span>Nota para el alumno (opcional)</span><input id="fc-n" placeholder="Por ejemplo: trae tu DNI"></label>
-    <p class="cu-msg">Al guardar, el alumno lo verá en el aula y recibirá el aviso en el móvil. ${esTutora() ? 'Después te saldrá el botón <b>«Añadir a mi Outlook»</b> para ponerla en tu calendario.' : 'Después te saldrá el botón <b>«Enviar a Anabel»</b>: le llega un correo con el enlace para añadirla a su Outlook.'}</p>
-    <div class="cu-btns" style="margin:0"><button class="cu-btn">Guardar y avisar</button><button type="button" class="cu-btn sec" id="fc-x">Cancelar</button></div>
+    <label><span>Nota para el alumno (opcional)</span><input id="fc-n" placeholder="Por ejemplo: trae tu DNI" value="${ed ? h(ed.nota||'') : ''}"></label>
+    <p class="cu-msg">${ed ? 'Al guardar, el alumno verá el cambio en el aula y le llegará un aviso de «Tutoría cambiada» al móvil.' : 'Al guardar, el alumno lo verá en el aula y recibirá el aviso en el móvil.'} ${esTutora() ? 'Después te saldrá el botón <b>«Añadir a mi Outlook»</b> para ponerla en tu calendario.' : 'Después te saldrá el botón <b>«Enviar a Anabel»</b>: le llega un correo con el enlace para añadirla a su Outlook.'}</p>
+    <div class="cu-btns" style="margin:0"><button class="cu-btn">${ed ? 'Guardar cambio y avisar' : 'Guardar y avisar'}</button><button type="button" class="cu-btn sec" id="fc-x">Cancelar</button></div>
     <p class="cu-msg" id="fc-msg"></p></form>`;
   $('#fc-x').onclick = () => { destino.innerHTML = ''; };
   $('#fc').onsubmit = async e => {
@@ -618,11 +624,11 @@ function formCita(destino, alumnos, fijo){
     try{ localStorage.setItem('aula-lugar', c.lugar); }catch(x){}
     msg.className = 'cu-msg'; msg.textContent = 'Guardando…';
     try{
-      await B.crearCita(u, c);
+      if (ed) await B.editarCita(u, ed.id, c); else await B.crearCita(u, c);
       if (location.hash === '#panel') await cargaCitasPanel(); else if (fijo) await cargaCitasFicha(fijo);
       destino = $(fijo ? '#cu-fcita-a' : '#cu-fcita') || destino;
-      destino.innerHTML = `<div class="cu-ok"><b>Tutoría guardada.</b> ${h(a.nombre)} la verá en el aula y recibirá un aviso en el móvil en unos minutos, y otro el día antes.
-        <div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre)}<a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div>
+      destino.innerHTML = `<div class="cu-ok"><b>${ed ? 'Tutoría cambiada.' : 'Tutoría guardada.'}</b> ${h(a.nombre)} ${ed ? 'verá el cambio' : 'la verá'} en el aula y recibirá un aviso en el móvil en unos minutos, y otro el día antes.${ed ? (esTutora() ? ' Acuérdate de borrar la cita antigua de tu Outlook.' : ' Envíasela a Anabel y dile que borre la antigua de su Outlook.') : ''}
+        <div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c, ed ? 'cambiada' : ''))}${botonCalendario(c, a.nombre)}<a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div>
         ${normTel(a.tel) ? '' : '<p class="cu-msg">Este alumno no tiene WhatsApp guardado: le llegará solo el aviso del aula.</p>'}</div>`;
       enlazarWa(destino);
     }catch(x){ console.error(x); msg.className = 'cu-msg err'; msg.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
@@ -688,26 +694,50 @@ async function cargaCitasPanel(){
     CAL.citas = todas; pintaCal();
     const pr = proximas(todas).sort((x,y)=>x.fecha-y.fecha);
     const n = $('#cu-n-tu'); if (n) n.textContent = pr.length ? `${pr.length} ${pr.length===1?'próxima':'próximas'}` : 'Ninguna programada';
-    el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
+    el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c, botonesCita(c.a, c)).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
       : '<p class="cu-vacio">No hay tutorías programadas desde el aula. Las que pide el alumnado por Bookings están en tu Outlook.</p>';
+    enlazarCitas(el, pr.map(c => ({ a: c.a, c })), cargaCitasPanel, '#cu-fcita');
   }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
+}
+/* Botones de gestión de cada tutoría (ficha del alumno y lista del panel) */
+function botonesCita(a, c){
+  const activa = c.estado !== 'cancelada' && c.fecha.getTime() + (c.dur||30)*60000 > Date.now();
+  const k = `data-u="${h(a.usuario)}" data-id="${h(c.id)}"`;
+  if (!activa) return `<div class="cu-btns"><button class="cu-btn sec" data-borra ${k}>🗑 Borrar</button></div>`;
+  return `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre, true)}
+    <button class="cu-btn sec" data-edita ${k}>✏️ Cambiar día u hora</button><button class="cu-btn peligro" data-cancela ${k}>Cancelar (avisa al alumno)</button><button class="cu-btn sec" data-borra ${k}>🗑 Borrar</button></div>`;
+}
+function enlazarCitas(root, pares, recarga, formSel){
+  enlazarWa(root);
+  const buscar = b => pares.find(p => p.a.usuario === b.dataset.u && String(p.c.id) === b.dataset.id) || {};
+  root.querySelectorAll('[data-edita]').forEach(b => b.onclick = () => {
+    const { a, c } = buscar(b); if (!c) return;
+    const f = $(formSel); formCita(f, null, a, c); f.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+  root.querySelectorAll('[data-cancela]').forEach(b => b.onclick = async () => {
+    const { a, c } = buscar(b); if (!c) return;
+    if (!confirm('¿Cancelar la tutoría de ' + a.nombre + '? Le llegará un aviso de cancelación al móvil. ' + (esTutora() ? 'Recuerda borrarla también de tu Outlook.' : 'Avisa a Anabel para que la borre de su Outlook.'))) return;
+    b.disabled = true;
+    try{ await B.cancelarCita(a.usuario, c.id); await recarga();
+      const f = $(formSel); if (f && normTel(a.tel)) { f.innerHTML = `<div class="cu-ok"><b>Tutoría cancelada.</b> Le llegará el aviso en el aula. ¿Se lo dices también por WhatsApp?<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c, 'cancelada'))}</div></div>`; enlazarWa(f); }
+    }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido cancelar.'); }
+  });
+  root.querySelectorAll('[data-borra]').forEach(b => b.onclick = async () => {
+    const { a, c } = buscar(b); if (!c) return;
+    const activa = c.estado !== 'cancelada' && c.fecha > new Date();
+    if (!confirm(activa ? '¿Borrar esta tutoría sin avisar a ' + a.nombre + '?\n\nÚsalo solo si te has equivocado al crearla. Si el alumno ya la conoce, mejor pulsa «Cancelar», que le avisa.' : '¿Borrar esta tutoría del historial?')) return;
+    b.disabled = true;
+    try{ await B.borrarCita(a.usuario, c.id); await recarga(); }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido borrar.'); }
+  });
 }
 async function cargaCitasFicha(a){
   const el = $('#cu-tut-a'); if (!el) return;
   try{
     const cs = (await B.citas(a.usuario)).sort((x,y)=>y.fecha-x.fecha).slice(0,10);
     el.innerHTML = `<h2>Tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita-a">+ Nueva tutoría</button></div><div id="cu-fcita-a"></div>` +
-      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre, true)}<button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
-    enlazarWa(el);
+      (cs.length ? cs.map(c => citaHTML(c, botonesCita(a, c))).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
     $('#cu-nueva-cita-a').onclick = () => formCita($('#cu-fcita-a'), null, a);
-    el.querySelectorAll('[data-cancela]').forEach(b => b.onclick = async () => {
-      if (!confirm('¿Cancelar esta tutoría? ' + a.nombre + ' recibirá un aviso en el móvil. ' + (esTutora() ? 'Recuerda borrarla también de tu Outlook.' : 'Avisa a Anabel para que la borre de su Outlook.'))) return;
-      b.disabled = true;
-      const c = cs.find(x => x.id === b.dataset.cancela);
-      try{ await B.cancelarCita(a.usuario, b.dataset.cancela); await cargaCitasFicha(a);
-        if (normTel(a.tel)) { const f = $('#cu-fcita-a'); f.innerHTML = `<div class="cu-ok"><b>Tutoría cancelada.</b> Le llegará el aviso en el aula. ¿Se lo dices también por WhatsApp?<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c, true))}</div></div>`; enlazarWa(f); }
-      }catch(x){ console.error(x); b.disabled = false; alert('No se ha podido cancelar.'); }
-    });
+    enlazarCitas(el, cs.map(c => ({ a, c })), () => cargaCitasFicha(a), '#cu-fcita-a');
   }catch(e){ console.error(e); el.innerHTML = '<p class="cu-msg err">No se han podido cargar las tutorías.</p>'; }
 }
 
@@ -974,6 +1004,13 @@ function enlazarWa(root){
 const waEnlace = (tel, txt) => 'https://api.whatsapp.com/send?phone=' + normTel(tel) + '&text=' + encodeURIComponent(txt);
 function mensajeCita(nombre, c, cancelada){
   const n = nombre.split(' ')[0];
+  if (cancelada === 'cambiada') return `¡Hola, ${n}! 🔄 Hemos *cambiado tu tutoría individual* en la Escuela de Segunda Oportunidad de Arrabal. Ahora es:
+
+📆 *${fCita(c.fecha)}* (${c.dur||30} min)
+📍 ${c.lugar || LUGAR_DEF}${c.nota ? `
+📝 ${c.nota}` : ''}
+
+La tienes actualizada en el *Aula Virtual* y te avisaremos el día antes. Si no puedes venir, avísanos por aquí, por favor.`;
   if (cancelada) return `¡Hola, ${n}! Te escribimos de la Escuela de Segunda Oportunidad de Arrabal: hemos tenido que *cancelar tu tutoría* del ${fCita(c.fecha)}. Te propondremos otra fecha muy pronto. Disculpa las molestias.`;
   return `¡Hola, ${n}! 📅 Te hemos reservado una *tutoría individual* en la Escuela de Segunda Oportunidad de Arrabal:
 

@@ -119,6 +119,7 @@ function backendFirebase(){
     activo(usuario, si){ return col(usuario).update({ activo: si }); },
     marcarWa(usuario){ return col(usuario).update({ waEnviado: TS() }); },
     ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
+    ponerFotos(usuario, fotos){ return col(usuario).update({ fotos }); },
     async borrar(usuario){
       for (const sub of ['intentos','visitas']){
         const q = await col(usuario).collection(sub).get();
@@ -164,6 +165,7 @@ function backendSimulado(){
     async activo(usuario, si){ S.alumnos[usuario].activo = si; guarda(); },
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
     async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
+    async ponerFotos(usuario, fotos){ S.alumnos[usuario].fotos = fotos; guarda(); },
     async borrar(usuario){ delete S.alumnos[usuario]; guarda(); }
   };
 }
@@ -231,6 +233,10 @@ p.cu-av{display:block}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
 .cu-card.ca{grid-column:1/-1}
+.cu-fotos{display:flex;flex-wrap:wrap;gap:8px}
+.cu-fotos button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.cu-fotos button.on{border-color:var(--k);background:var(--k);color:#fff}
+.cu-fb{font-style:normal;font-size:11.5px;font-weight:700;color:var(--k);border:1.5px solid var(--k);border-radius:999px;padding:1px 7px;white-space:nowrap;vertical-align:1px}
 .cu-card.ca .cu-card-h{background:linear-gradient(135deg,#2E2A6B,#4B3FA8)}
 .cal-nav{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
 .cal-nav b{flex:1;text-align:center;font-size:17px}
@@ -705,9 +711,9 @@ async function cargaLista(){
     const al = (await B.alumnos()).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
     const l = $('#cu-lista'); if (location.hash !== '#panel' || !l) return;
     const na = $('#cu-n-al'); if (na) na.textContent = `${al.filter(a=>a.activo).length} activos · ${al.filter(a=>a.activo&&a.avisos).length} con avisos 🔔`;
-    l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}).</p>` + (al.length ? al.map(a => `
+    l.innerHTML = `<h2>Alumnado (${al.filter(a=>a.activo).length} activos)</h2><p class="cu-msg">🔔 = tiene los avisos al móvil activados (${al.filter(a=>a.activo&&a.avisos).length} de ${al.filter(a=>a.activo).length}). · Fotos: 📷 sí ${al.filter(a=>a.activo&&a.fotos===true).length} · 🚫 no ${al.filter(a=>a.activo&&a.fotos===false).length} · ❔ sin saber ${al.filter(a=>a.activo&&a.fotos!==true&&a.fotos!==false).length}</p>` + (al.length ? al.map(a => `
       <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}"><b class="av">${h((a.nombre||'?')[0].toUpperCase())}</b>
-        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
+        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
       : '<p class="cu-vacio">Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.</p>');
   }catch(e){ console.error(e); const l = $('#cu-lista'); if (l) l.innerHTML = '<p class="cu-msg err">No se ha podido cargar el alumnado. Comprueba la conexión.</p>'; }
 }
@@ -872,6 +878,18 @@ function credenciales(nombre, usuario, pass, t, tel){
     <div class="cu-btns">${ok ? botonWa(tel, mensajeAcceso(nombre, usuario, pass), usuario) : ''}<button class="cu-btn ${ok?'sec':''}" id="cu-copia">Copiar mensaje</button></div>
     ${ok ? '' : '<p class="cu-msg">Si añades su WhatsApp, podrás enviárselo con un clic.</p>'}</div>`;
 }
+const FOTOS = { si:{ t:'Sí autoriza fotos', ico:'📷', c:'#1E8E3E' }, no:{ t:'NO autoriza fotos', ico:'🚫', c:'#C62828' }, '':{ t:'Permiso de fotos sin saber', ico:'❔', c:'#8A8F98' } };
+const fotosDe = a => FOTOS[a.fotos === true ? 'si' : a.fotos === false ? 'no' : ''];
+function pintaFotos(a){
+  const sec = $('#cu-fotos'); if (!sec) return;
+  const v = a.fotos === true ? 'si' : a.fotos === false ? 'no' : '';
+  sec.innerHTML = `<h2>Permiso de fotos</h2><div class="cu-fotos">${[['si','📷 Sí'],['no','🚫 No'],['','❔ No lo sé']].map(([k,t]) => `<button data-f="${k}" class="${v===k?'on':''}" style="--k:${FOTOS[k].c}">${t}</button>`).join('')}</div><p class="cu-msg" id="cu-fotos-m">${v ? '' : 'Márcalo cuando lo sepáis.'}</p>`;
+  sec.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.f, val = k === 'si' ? true : k === 'no' ? false : null;
+    try{ await B.ponerFotos(a.usuario, val); a.fotos = val; pintaFotos(a); }
+    catch(x){ console.error(x); const m = $('#cu-fotos-m'); m.className = 'cu-msg err'; m.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
+  });
+}
 function pintaAcceso(a, aviso){
   const sec = $('#cu-acc'); if (!sec) return;
   const tel = normTel(a.tel), env = a.waEnviado ? new Date(a.waEnviado) : null;
@@ -912,11 +930,13 @@ async function fichaAlumno(u){
         <button class="cu-btn sec" id="fa-pass">Nueva contraseña</button>
         <button class="cu-btn sec" id="fa-act">${a.activo?'Dar de baja':'Reactivar'}</button>
         <button class="cu-btn peligro" id="fa-del">Borrar</button></div><p class="cu-msg" id="fa-m"></p><div id="fa-out"></div></section>
+      <section class="cu-sec" id="cu-fotos"></section>
       <section class="cu-sec" id="cu-acc"></section>
       <section class="cu-sec" id="cu-tut-a"><p class="cu-vacio">Cargando tutorías…</p></section>
       ${notasHTML(its, 'Todavía no ha hecho ninguna actividad.')}
       <section class="cu-sec"><h2>Accesos</h2>${vis.length ? `<table class="cu-tabla">${vis.slice(0,40).map(v=>`<tr><td>${fFecha(v.inicio)}</td><td>${fHora(v.inicio)}</td><td>${v.min?`${v.min} min`:'menos de 1 min'}</td></tr>`).join('')}</table>${vis.length>40?`<p class="cu-msg">Se muestran los 40 últimos. El Excel los incluye todos.</p>`:''}` : '<p class="cu-vacio">Todavía no ha entrado.</p>'}</section>`;
     const m = $('#fa-m');
+    pintaFotos(a);
     pintaAcceso(a);
     cargaCitasFicha(a);
     $('#fa-xls').onclick = e => excel(u, e.currentTarget, m);
@@ -954,8 +974,8 @@ async function excel(solo, btn, msg){
     const amb = AMBITOS.slice(0,3);
     const num = n => n == null ? '' : Math.round(n*10)/10;
     const fd = d => d ? `${fFecha(d)} ${fHora(d)}` : '';
-    const res = [['Alumno','Usuario','Estado','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
-    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, a.activo?'Activo':'De baja', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
+    const res = [['Alumno','Usuario','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
+    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
     const hr = XLSX.utils.aoa_to_sheet(res); hr['!cols'] = res[0].map((t,i)=>({ wch: i===0 ? 28 : Math.max(12, t.length+2) }));
     XLSX.utils.book_append_sheet(wb, hr, 'Resumen');
     const usados = new Set(['Resumen']);

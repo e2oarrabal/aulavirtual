@@ -4,7 +4,7 @@
 /* Docentes con acceso al panel (deben coincidir con la lista de las reglas de Firestore).
    e2oarrabalmalaga@gmail.com es la cuenta principal, por si algún docente no está. Las tutorías las lleva TUTORA. */
 const DOCENTES = {
-  'jmgaleote@arrabalempleo.com':    { n:'Juan' },
+  'jmgaleote@arrabalempleo.org':    { n:'Juan' },
   'pablopedrosa@arrabalempleo.org': { n:'Pablo' },
   'a.martinez@arrabalempleo.org':   { n:'Anabel' },
   'e2oarrabalmalaga@gmail.com':     { n:'Profe' }

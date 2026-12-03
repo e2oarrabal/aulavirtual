@@ -241,6 +241,11 @@ p.cu-av{display:block}
 .cu-tile b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:19px}
 .cu-card.al .cu-tile b{background:color-mix(in srgb,#16357F 12%,transparent);color:#16357F}
 .cu-card.tu .cu-tile b{background:color-mix(in srgb,#EF7D00 15%,transparent);color:#B35A00}
+.cu-card.al .cu-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cu-card.al .cu-tile.espa b{background:color-mix(in srgb,#7B3FB8 14%,transparent);color:#7B3FB8}
+.cu-card.al .cu-tile.espa:hover{border-color:#7B3FB8}
+.cu-grcab{margin:0 0 4px;padding:10px 12px;border-radius:12px;font-size:14.5px;background:color-mix(in srgb,#16357F 10%,transparent);color:#16357F}
+.cu-grcab.espa{background:color-mix(in srgb,#7B3FB8 12%,transparent);color:#5E2A96}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
 .cu-card.ca{grid-column:1/-1}
@@ -726,8 +731,10 @@ async function panel(){
       <section class="cu-card al">
         <div class="cu-card-h"><span class="ic">👥</span><div><h2>Alumnado</h2><small id="cu-n-al">Cargando…</small></div></div>
         <div class="cu-tiles">
-          <button class="cu-tile" id="cu-nuevo"><b>＋</b>Nuevo alumno</button>
-          <button class="cu-tile" id="cu-grupo"><b>👥</b>Alta de un grupo</button>
+          <button class="cu-tile" id="cu-nuevo" data-g="escuela"><b>＋</b>Alumno Escuela</button>
+          <button class="cu-tile espa" id="cu-nuevo-espa" data-g="espa"><b>＋</b>Alumno ESPA</button>
+          <button class="cu-tile" id="cu-grupo" data-g="escuela"><b>👥</b>Grupo Escuela</button>
+          <button class="cu-tile espa" id="cu-grupo-espa" data-g="espa"><b>👥</b>Grupo ESPA</button>
           <button class="cu-tile" id="cu-xls"><b>⬇</b>Descargar Excel</button>
           <a class="cu-tile" href="#permisos-fotos" style="text-decoration:none"><b>📷</b>Permiso de imágenes y fotos</a>
         </div>
@@ -745,8 +752,8 @@ async function panel(){
       </section>
     </div>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;
-  $('#cu-nuevo').onclick = () => { $('#cu-fcita').innerHTML = ''; formAlta(); };
-  $('#cu-grupo').onclick = () => { $('#cu-fcita').innerHTML = ''; formGrupo(); };
+  ['#cu-nuevo','#cu-nuevo-espa'].forEach(id => $(id).onclick = e => { $('#cu-fcita').innerHTML = ''; formAlta(e.currentTarget.dataset.g); });
+  ['#cu-grupo','#cu-grupo-espa'].forEach(id => $(id).onclick = e => { $('#cu-fcita').innerHTML = ''; formGrupo(e.currentTarget.dataset.g); });
   $('#cu-xls').onclick = e => excel(null, e.currentTarget, $('#cu-xmsg'));
   $('#cu-nueva-cita').onclick = async () => { $('#cu-alta').innerHTML = ''; formCita($('#cu-fcita'), (await B.alumnos()).filter(a => a.activo)); };
   cargaCitasPanel();
@@ -774,14 +781,16 @@ async function cargaLista(){
     listaAl = al; pintaLista();
   }catch(e){ console.error(e); const l = $('#cu-lista'); if (l) l.innerHTML = '<p class="cu-msg err">No se ha podido cargar el alumnado. Comprueba la conexión.</p>'; }
 }
-function formAlta(){
+function formAlta(gr){
+  gr = gr === 'espa' ? 'espa' : 'escuela';
   const c = $('#cu-alta');
   c.innerHTML = `<form class="cu-form" id="cu-fa">
+    <p class="cu-grcab ${gr}">${gr==='espa'?'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)':'🏫 Alta de alumnado de la <b>Escuela</b>'}</p>
     <label><span>Nombre y apellidos</span><input id="fa-n" required autocomplete="off"></label>
     <label><span>Usuario (se rellena solo con el formato elegido)</span><input id="fa-u" required autocapitalize="none" autocomplete="off"></label>
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
     <label><span>WhatsApp (opcional, para enviarle sus datos)</span><input id="fa-w" type="tel" inputmode="tel" autocomplete="off" placeholder="600 123 456"></label>
-    <label><span>Grupo</span>${selGrupo('fa-g')}</label>
+    <input type="hidden" id="fa-g" value="${gr}">
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Dar de alta</button><button type="button" class="cu-btn sec" id="fa-x">Cancelar</button></div>
     <p class="cu-msg" id="fa-m"></p></form>`;
   let tocado = false;
@@ -807,13 +816,15 @@ function formAlta(){
 }
 /* ---------- alta de un grupo ---------- */
 const selGrupo = (id, v) => `<select id="${id}" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${Object.entries(GRUPOS).map(([k,t]) => `<option value="${k}" ${k===(v||'escuela')?'selected':''}>${t}</option>`).join('')}</select>`;
-function formGrupo(){
+function formGrupo(gr){
+  gr = gr === 'espa' ? 'espa' : 'escuela';
   const c = $('#cu-alta');
   c.innerHTML = `<div class="cu-form">
+    <p class="cu-grcab ${gr}">${gr==='espa'?'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)':'🏫 Alta de alumnado de la <b>Escuela</b>'} · grupo</p>
     <label><span>Pega la lista de alumnos: una persona por línea</span>
       <textarea id="fg-t" rows="8" placeholder="María López García&#10;Ahmed Benali&#10;Pérez Ruiz, Laura" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></textarea></label>
     <p class="cu-msg">Vale «Nombre Apellidos», «Apellidos, Nombre» o columnas copiadas de un Excel. Si pones su <b>WhatsApp</b> en la misma línea (por ejemplo «María López García 600123456»), podrás enviarle sus datos con un clic.</p>
-    <label><span>¿De qué grupo son? (se aplica a toda la lista)</span>${selGrupo('fg-g')}</label>
+    <input type="hidden" id="fg-g" value="${gr}">
     <label><span>Formato del usuario (será siempre el mismo)</span>
       <select id="fg-f" style="width:100%;font:inherit;font-size:15px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">
         ${Object.entries(FORMATOS).map(([k,v])=>`<option value="${k}" ${k===formato()?'selected':''}>${v}</option>`).join('')}</select></label>

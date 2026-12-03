@@ -1,8 +1,16 @@
 /* Cuentas del Aula Virtual: inicio de sesión, registro de accesos, notas, «Mis notas» y panel del profe.
    Se carga solo en la versión con usuarios. Usa Firebase (Auth + Firestore) o, para pruebas locales, un simulador (window.AULA_MOCK). */
 (function(){
-const PROFES = ['e2oarrabalmalaga@gmail.com', 'a.martinez@arrabalempleo.org'];
-const ADMIN = PROFES[0];
+/* Docentes con acceso al panel (deben coincidir con la lista de las reglas de Firestore). n = nombre que se ve; c = color en el calendario. */
+const DOCENTES = {
+  'jmgaleote@arrabalempleo.com':    { n:'Juan',        c:'#0E9AA7' },
+  'pablopedrosa@arrabalempleo.org': { n:'Pablo',       c:'#2E9E44' },
+  'a.martinez@arrabalempleo.org':   { n:'A. Martínez', c:'#EF7D00' },
+  'e2oarrabalmalaga@gmail.com':     { n:'Cuenta E2O',  c:'#8E44AD' }
+};
+const PROFES = Object.keys(DOCENTES);
+const docente = e => DOCENTES[String(e||'').toLowerCase()] || { n: e ? String(e).split('@')[0] : 'sin asignar', c:'#8A8F98' };
+const ADMIN = 'e2oarrabalmalaga@gmail.com';
 const esProfe = email => PROFES.includes(String(email||'').toLowerCase());
 const DOM = 'alumnos.aula-e2o.es';
 const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
@@ -46,7 +54,7 @@ function backendFirebase(){
     estado(cb){
       auth.onAuthStateChanged(async u => {
         if (!u){ const m = aviso; aviso = null; return cb(null, m); }
-        if (esProfe(u.email)) return cb({ admin:true, nombre:'Profe', email:u.email });
+        if (esProfe(u.email)) return cb({ admin:true, nombre:docente(u.email).n, email:u.email });
         try{
           const q = await db.collection('alumnos').where('uid','==',u.uid).where('activo','==',true).limit(1).get();
           if (q.empty) throw new Error('sin-alta');
@@ -127,7 +135,7 @@ function backendSimulado(){
   const guarda = () => localStorage.setItem(K, JSON.stringify(S));
   const fix = o => { for (const k of ['fecha','inicio','ultimo','ultimoAcceso','creado','waEnviado']) if (o[k]) o[k] = new Date(o[k]); return o; };
   let cbE = null, visita = null;
-  const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (esProfe(u)) return cbE({ admin:true, nombre:'Profe', email:u });
+  const avisa = () => { const u = S.sesion; if (!u) return cbE(null); if (esProfe(u)) return cbE({ admin:true, nombre:docente(u).n, email:u });
     const a = Object.entries(S.alumnos).find(([k,v]) => v.email === u && v.activo); if (!a) { S.sesion = null; guarda(); return cbE(null, 'Tu usuario ya no está activo. Habla con tu profe.'); }
     cbE({ admin:false, usuario:a[0], nombre:a[1].nombre }); };
   const espera = () => new Promise(r => setTimeout(r, 120));
@@ -142,7 +150,7 @@ function backendSimulado(){
     async latido(min){ if (visita){ visita.ultimo = new Date(); visita.min = min; guarda(); } },
     async activarAvisos(u){ await espera(); S.alumnos[u].avisos = true; guarda(); return 'token-simulado'; },
     async citas(u){ await espera(); S = lee(); return (S.alumnos[u].citas || []).map((c,i) => fix({ id:String(i), ...c })).sort((a,b)=>a.fecha-b.fecha); },
-    async crearCita(u, c){ await espera(); const a = S.alumnos[u]; (a.citas = a.citas || []).push({ ...c, estado:'activa' }); guarda(); },
+    async crearCita(u, c){ await espera(); const a = S.alumnos[u]; (a.citas = a.citas || []).push({ ...c, estado:'activa', creadaPor:S.sesion }); guarda(); },
     async cancelarCita(u, id){ await espera(); S.alumnos[u].citas[+id].estado = 'cancelada'; guarda(); },
     async guardarIntento(u, o){ await espera(); const a = S.alumnos[u]; (a.intentos = a.intentos || []).push({ ...o, fecha:new Date() }); guarda(); },
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
@@ -220,6 +228,33 @@ p.cu-av{display:block}
 .cu-card.tu .cu-tile b{background:color-mix(in srgb,#EF7D00 15%,transparent);color:#B35A00}
 .cu-card.al .cu-tile:hover{border-color:#16357F}.cu-card.tu .cu-tile:hover{border-color:#EF7D00}
 .cu-card h3{font-size:14px;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.cu-card.ca{grid-column:1/-1}
+.cu-card.ca .cu-card-h{background:linear-gradient(135deg,#2E2A6B,#4B3FA8)}
+.cal-nav{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+.cal-nav b{flex:1;text-align:center;font-size:17px}
+.cal-nav button{border:0;background:color-mix(in srgb,#4B3FA8 12%,transparent);color:#2E2A6B;font:inherit;font-weight:700;font-size:18px;border-radius:12px;min-width:40px;height:38px;cursor:pointer}
+.cal-nav .hoyb{font-size:13px;padding:0 12px}
+.cal-fil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cal-fil button{border:2px solid var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--ink);font:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;cursor:pointer}
+.cal-fil button.off{background:none;border-color:var(--line);color:var(--muted);text-decoration:line-through}
+.cal-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cal-dh{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:2px 0}
+.cal-d{display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;min-height:74px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.cal-d .n{font-size:12.5px;font-weight:700;line-height:1.3}
+.cal-d.fuera{opacity:.35;cursor:default}
+.cal-d.hoy .n{background:#4B3FA8;color:#fff;border-radius:999px;width:22px;text-align:center}
+.cal-d.sel{border:2px solid #4B3FA8;padding:3px}
+.cal-d i{display:block;font-style:normal;font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);border-radius:4px;padding:1px 3px}
+.cal-d i.hab{opacity:.55}
+.cal-d em{font-size:10px;color:var(--muted);font-style:normal}
+@media (min-width:760px){.cal-d{min-height:96px;padding:6px}.cal-d i{font-size:12px}}
+.cal-det{margin:14px 0 0}
+.cal-det h3{margin:0 0 8px!important;color:var(--ink)!important;font-size:15px!important}
+.cal-ev{display:flex;gap:10px;align-items:baseline;border-left:5px solid var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border-radius:10px;padding:8px 10px;margin:0 0 8px;color:var(--ink);text-decoration:none}
+.cal-ev > b{flex:none;font-size:13px;min-width:58px}
+.cal-ev span > b{font-size:15px;display:block}
+.cal-ev small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cal-ev.hab{opacity:.7}
 .cu-card.tu .cu-cita{border-left-color:#EF7D00;background:color-mix(in srgb,#EF7D00 7%,transparent)}
 .cu-cita{border-left:5px solid #16357F;background:color-mix(in srgb,#16357F 6%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .cu-cita small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -435,7 +470,7 @@ function outlookCita(c, alumno){
 function citaHTML(c, conBotones){
   const canc = c.estado === 'cancelada', pasada = c.fecha.getTime() + (c.dur||30)*60000 < Date.now();
   return `<div class="cu-cita ${canc?'canc':''} ${pasada?'pas':''}"><b>📅 ${fCita(c.fecha)}</b>${canc?' · <i>cancelada</i>':''}${pasada&&!canc?' · <i>ya pasó</i>':''}
-    <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
+    <small>${c.dur||30} min · ${h(c.lugar||LUGAR_DEF)}${(c.docente||c.creadaPor) && yo && yo.admin ? ' · con <b style="color:' + docente(c.docente||c.creadaPor).c + '">' + h(docente(c.docente||c.creadaPor).n) + '</b>' : ''}</small>${c.nota?`<p>${h(c.nota)}</p>`:''}${conBotones||''}</div>`;
 }
 /* Las tutorías del alumno se añaden a la agenda de la semana (como «Tu tutoría») */
 const enAgenda = new Set();
@@ -479,6 +514,7 @@ function formCita(destino, alumnos, fijo){
   const hoy = new Date(); const lugar = (() => { try{ return localStorage.getItem('aula-lugar') || LUGAR_DEF; }catch(e){ return LUGAR_DEF; } })();
   destino.innerHTML = `<form class="cu-form" id="fc">
     ${fijo ? '' : `<label><span>Alumno/a</span><select id="fc-a" required style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option value="">Elige…</option>${alumnos.filter(a=>a.activo).map(a=>`<option value="${h(a.usuario)}">${h(a.nombre)}</option>`).join('')}</select></label>`}
+    <label><span>Docente</span><select id="fc-doc" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)">${Object.entries(DOCENTES).map(([e,d]) => `<option value="${h(e)}" ${yo && yo.email === e ? 'selected' : ''}>${h(d.n)}</option>`).join('')}</select></label>
     <div style="display:flex;gap:10px"><label style="flex:1"><span>Día</span><input id="fc-d" type="date" required min="${hoy.toISOString().slice(0,10)}"></label><label style="flex:1"><span>Hora</span><input id="fc-h" type="time" required step="300"></label></div>
     <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
     <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
@@ -492,7 +528,7 @@ function formCita(destino, alumnos, fijo){
     const u = fijo ? fijo.usuario : $('#fc-a').value, a = fijo || alumnos.find(x => x.usuario === u), msg = $('#fc-msg');
     const [Y,M,D] = $('#fc-d').value.split('-').map(Number), [hh,mm] = $('#fc-h').value.split(':').map(Number);
     if (!u || !Y || isNaN(hh)) { msg.className = 'cu-msg err'; msg.textContent = 'Elige alumno, día y hora.'; return; }
-    const c = { fecha: new Date(Y, M-1, D, hh, mm), dur: +$('#fc-m').value, lugar: $('#fc-l').value.trim(), nota: $('#fc-n').value.trim() };
+    const c = { fecha: new Date(Y, M-1, D, hh, mm), dur: +$('#fc-m').value, lugar: $('#fc-l').value.trim(), nota: $('#fc-n').value.trim(), docente: $('#fc-doc').value };
     if (c.fecha < new Date()) { msg.className = 'cu-msg err'; msg.textContent = 'Esa fecha ya ha pasado.'; return; }
     try{ localStorage.setItem('aula-lugar', c.lugar); }catch(x){}
     msg.className = 'cu-msg'; msg.textContent = 'Guardando…';
@@ -507,12 +543,65 @@ function formCita(destino, alumnos, fijo){
     }catch(x){ console.error(x); msg.className = 'cu-msg err'; msg.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
   };
 }
+/* ---------- calendario mensual del panel: clases de la agenda + tutorías de cada docente ---------- */
+const CAL = { mes: null, citas: [], ocultos: new Set(), dia: null };
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const COL_AG = { clase:'#16357F', taller:'#7B3FB8', extra:'#C2185B', festivo:'#8A8F98', tutoria:'#8A8F98' };
+const isoDia = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function claseDe(t, k){
+  if (typeof AMBITOS === 'undefined') return '';
+  const id = /cient/i.test(t) ? 'cientifico' : /comunic/i.test(t) ? 'comunicacion' : /social/i.test(t) ? 'social' : '';
+  const am = AMBITOS.find(a => a && a.id === id); if (!am) return '';
+  for (const s of am.secciones || []) { const f = s.temario && s.temario.filas.find(x => x.s === k); if (f) return ' · Clase ' + f.n; }
+  return '';
+}
+function eventosDia(d){
+  const ev = [], dsem = d.getDay();
+  if (dsem >= 1 && dsem <= 5 && typeof AGENDA !== 'undefined'){
+    const lun = new Date(d); lun.setDate(d.getDate() - (dsem - 1)); const k = isoLunes(lun);
+    const sem = AGENDA.semanas[k], hab = !sem || sem.copia;
+    ((hab ? AGENDA.habitual : sem.dias)[dsem] || []).forEach(x => {
+      if (hab && x.tipo === 'tutoria') return;
+      ev.push({ g:'clases', h:x.h, t:x.t + (x.tipo === 'clase' ? claseDe(x.t, k) : ''), sub:x.lugar || (hab ? 'Horario habitual (aún sin planificar)' : ''), col: COL_AG[x.tipo] || '#16357F', hab });
+    });
+  }
+  const dia = isoDia(d);
+  CAL.citas.filter(c => c.estado !== 'cancelada' && isoDia(c.fecha) === dia).sort((a,b) => a.fecha - b.fecha).forEach(c => {
+    const em = String(c.docente || c.creadaPor || '').toLowerCase(), dc = docente(em);
+    ev.push({ g: em || 'sin', h: fHora(c.fecha), t: c.a.nombre, sub: `Tutoría con ${dc.n} · ${c.dur||30} min · ${c.lugar || LUGAR_DEF}${c.nota ? ' · ' + c.nota : ''}`, col: dc.c, tut:true, u: c.a.usuario });
+  });
+  return ev.filter(e => !CAL.ocultos.has(e.g));
+}
+function pintaCal(){
+  const el = $('#cu-cal'); if (!el) return;
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  if (!CAL.mes) CAL.mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  const m = CAL.mes, ini = new Date(m); ini.setDate(1 - ((m.getDay() + 6) % 7));
+  if (!CAL.dia || CAL.dia.getMonth() !== m.getMonth()) CAL.dia = (hoy.getMonth() === m.getMonth() && hoy.getFullYear() === m.getFullYear()) ? hoy : new Date(m);
+  const grupos = [{ g:'clases', n:'Clases y actividades', c:'#16357F' }, ...Object.entries(DOCENTES).map(([e,d]) => ({ g:e, n:'Tutorías ' + d.n, c:d.c }))];
+  let celdas = '';
+  for (let d = new Date(ini); d <= new Date(m.getFullYear(), m.getMonth()+1, 0) || d.getDay() !== 1; d.setDate(d.getDate()+1)){
+    const ds = d.getDay(); if (ds === 0 || ds === 6) continue;
+    const fuera = d.getMonth() !== m.getMonth(), ev = fuera ? [] : eventosDia(d);
+    celdas += `<button class="cal-d${fuera?' fuera':''}${+d===+hoy?' hoy':''}${!fuera && isoDia(d)===isoDia(CAL.dia)?' sel':''}" data-d="${isoDia(d)}" ${fuera?'disabled':''}><span class="n">${d.getDate()}</span>${ev.slice(0,3).map(e => `<i class="${e.hab?'hab':''}" style="--k:${e.col}">${e.tut ? h(e.h) + ' ' : ''}${h(e.tut ? e.t.split(' ')[0] : e.t.replace(/^Ámbito (de )?/,''))}</i>`).join('')}${ev.length>3?`<em>+${ev.length-3} más</em>`:''}</button>`;
+  }
+  const det = eventosDia(CAL.dia), dd = CAL.dia;
+  el.innerHTML = `<div class="cal-nav"><button data-m="-1" aria-label="Mes anterior">‹</button><b>${MESES[m.getMonth()]} ${m.getFullYear()}</b><button data-m="1" aria-label="Mes siguiente">›</button><button data-m="0" class="hoyb">Hoy</button></div>
+    <div class="cal-fil">${grupos.map(x => `<button data-g="${h(x.g)}" class="${CAL.ocultos.has(x.g)?'off':''}" style="--k:${x.c}">${h(x.n)}</button>`).join('')}</div>
+    <div class="cal-g">${['L','M','X','J','V'].map(x=>`<span class="cal-dh">${x}</span>`).join('')}${celdas}</div>
+    <div class="cal-det"><h3>${['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][dd.getDay()]} ${dd.getDate()} de ${MESES[dd.getMonth()].toLowerCase()}</h3>
+      ${det.length ? det.map(e => `<${e.tut?`a href="#panel-${encodeURIComponent(e.u)}"`:'div'} class="cal-ev${e.hab?' hab':''}" style="--k:${e.col}"><b>${h(e.h)}</b><span><b>${e.tut?'Tutoría · ':''}${h(e.t)}</b>${e.sub?`<small>${h(e.sub)}</small>`:''}</span></${e.tut?'a':'div'}>`).join('') : '<p class="cu-vacio">Nada programado este día.</p>'}</div>`;
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = +b.dataset.m; CAL.mes = k ? new Date(m.getFullYear(), m.getMonth()+k, 1) : null; CAL.dia = null; pintaCal(); });
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = b.dataset.g; CAL.ocultos.has(g) ? CAL.ocultos.delete(g) : CAL.ocultos.add(g); pintaCal(); });
+  el.querySelectorAll('.cal-d[data-d]').forEach(b => b.onclick = () => { const [Y,M,D] = b.dataset.d.split('-').map(Number); CAL.dia = new Date(Y, M-1, D); pintaCal(); el.querySelector('.cal-det').scrollIntoView({ behavior:'smooth', block:'nearest' }); });
+}
 async function cargaCitasPanel(){
   const el = $('#cu-tut'); if (!el) return;
   try{
     const al = (await B.alumnos()).filter(a => a.activo);
     const todas = [];
     for (const a of al){ (await B.citas(a.usuario)).forEach(c => todas.push({ ...c, a })); }
+    CAL.citas = todas; pintaCal();
     const pr = proximas(todas).sort((x,y)=>x.fecha-y.fecha);
     const n = $('#cu-n-tu'); if (n) n.textContent = pr.length ? `${pr.length} ${pr.length===1?'próxima':'próximas'}` : 'Ninguna programada';
     el.innerHTML = pr.length ? '<h3>Próximas</h3>' + pr.map(c => citaHTML(c).replace('<b>📅', `<b>${h(c.a.nombre)}</b><br><b>📅`)).join('')
@@ -597,6 +686,10 @@ async function panel(){
         <div class="cu-tiles"><button class="cu-tile" id="cu-nueva-cita"><b>＋</b>Nueva tutoría</button></div>
         <div id="cu-fcita"></div>
         <div id="cu-tut"></div>
+      </section>
+      <section class="cu-card ca">
+        <div class="cu-card-h"><span class="ic">🗓️</span><div><h2>Calendario</h2><small>Clases planificadas y tutorías de cada docente</small></div></div>
+        <div id="cu-cal"><p class="cu-vacio">Cargando…</p></div>
       </section>
     </div>
     <section class="cu-sec" id="cu-lista"><p class="cu-vacio">Cargando…</p></section>`;

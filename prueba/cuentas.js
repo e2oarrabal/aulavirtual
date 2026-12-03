@@ -528,6 +528,31 @@ function outlookCita(c, alumno){
   const q = new URLSearchParams({ path:'/calendar/action/compose', rru:'addevent', subject:'Tutoría: ' + alumno, startdt:c.fecha.toISOString(), enddt:fin.toISOString(), location:c.lugar||'', body:c.nota||'' });
   return 'https://outlook.office.com/calendar/0/deeplink/compose?' + q.toString();
 }
+/* Botón de calendario: Anabel lo añade a su Outlook; si la tutoría la crea otro docente, se le envía a ella por correo con el enlace para añadirla */
+const esTutora = () => yo && String(yo.email||'').toLowerCase() === TUTORA;
+function mailtoTutora(c, alumno){
+  const asunto = `Tutoría: ${alumno} · ${fCita(c.fecha)}`;
+  const cuerpo = `Hola, Anabel:
+
+Te he programado una tutoría desde el Aula Virtual:
+
+👤 ${alumno}
+📅 ${fCita(c.fecha)} (${c.dur||30} min)
+📍 ${c.lugar || LUGAR_DEF}${c.nota ? '\n📝 ' + c.nota : ''}
+
+El alumno ya la tiene en el aula y le llegará el recordatorio.
+
+Para añadirla a tu calendario de Outlook, abre este enlace y pulsa Guardar:
+${outlookCita(c, alumno)}
+
+${yo && yo.nombre ? yo.nombre : ''}`;
+  return `mailto:${TUTORA}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+}
+function botonCalendario(c, alumno, sec){
+  return esTutora()
+    ? `<a class="cu-btn${sec?' sec':''}" href="${outlookCita(c, alumno)}" target="_blank" rel="noopener">Añadir a mi Outlook</a>`
+    : `<a class="cu-btn${sec?' sec':''}" href="${mailtoTutora(c, alumno)}">📧 Enviar a Anabel para su Outlook</a>`;
+}
 function citaHTML(c, conBotones){
   const canc = c.estado === 'cancelada', pasada = c.fecha.getTime() + (c.dur||30)*60000 < Date.now();
   return `<div class="cu-cita ${canc?'canc':''} ${pasada?'pas':''}"><b>📅 ${fCita(c.fecha)}</b>${canc?' · <i>cancelada</i>':''}${pasada&&!canc?' · <i>ya pasó</i>':''}
@@ -579,7 +604,7 @@ function formCita(destino, alumnos, fijo){
     <label><span>Duración</span><select id="fc-m" style="width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"><option>30</option><option>45</option><option>60</option></select></label>
     <label><span>Lugar</span><input id="fc-l" value="${h(lugar)}"></label>
     <label><span>Nota para el alumno (opcional)</span><input id="fc-n" placeholder="Por ejemplo: trae tu DNI"></label>
-    <p class="cu-msg">Al guardar, el alumno lo verá en el aula y recibirá el aviso en el móvil. Después te saldrá el botón <b>«Añadir a mi Outlook»</b> para ponerla en tu calendario.</p>
+    <p class="cu-msg">Al guardar, el alumno lo verá en el aula y recibirá el aviso en el móvil. ${esTutora() ? 'Después te saldrá el botón <b>«Añadir a mi Outlook»</b> para ponerla en tu calendario.' : 'Después te saldrá el botón <b>«Enviar a Anabel»</b>: le llega un correo con el enlace para añadirla a su Outlook.'}</p>
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Guardar y avisar</button><button type="button" class="cu-btn sec" id="fc-x">Cancelar</button></div>
     <p class="cu-msg" id="fc-msg"></p></form>`;
   $('#fc-x').onclick = () => { destino.innerHTML = ''; };
@@ -597,7 +622,7 @@ function formCita(destino, alumnos, fijo){
       if (location.hash === '#panel') await cargaCitasPanel(); else if (fijo) await cargaCitasFicha(fijo);
       destino = $(fijo ? '#cu-fcita-a' : '#cu-fcita') || destino;
       destino.innerHTML = `<div class="cu-ok"><b>Tutoría guardada.</b> ${h(a.nombre)} la verá en el aula y recibirá un aviso en el móvil en unos minutos, y otro el día antes.
-        <div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}<a class="cu-btn" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div>
+        <div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre)}<a class="cu-btn sec" href="${icsCita(c, 'Tutoría: ' + a.nombre, c.nota)}" download="tutoria.ics">Descargar para calendario (.ics)</a></div>
         ${normTel(a.tel) ? '' : '<p class="cu-msg">Este alumno no tiene WhatsApp guardado: le llegará solo el aviso del aula.</p>'}</div>`;
       enlazarWa(destino);
     }catch(x){ console.error(x); msg.className = 'cu-msg err'; msg.textContent = 'No se ha podido guardar. Comprueba la conexión.'; }
@@ -672,11 +697,11 @@ async function cargaCitasFicha(a){
   try{
     const cs = (await B.citas(a.usuario)).sort((x,y)=>y.fecha-x.fecha).slice(0,10);
     el.innerHTML = `<h2>Tutorías</h2><div class="cu-btns" style="margin:0 0 10px"><button class="cu-btn" id="cu-nueva-cita-a">+ Nueva tutoría</button></div><div id="cu-fcita-a"></div>` +
-      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}<a class="cu-btn sec" href="${outlookCita(c, a.nombre)}" target="_blank" rel="noopener">Añadir a mi Outlook</a><button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
+      (cs.length ? cs.map(c => citaHTML(c, c.estado !== 'cancelada' && c.fecha > new Date() ? `<div class="cu-btns">${botonWaCita(a.tel, mensajeCita(a.nombre, c))}${botonCalendario(c, a.nombre, true)}<button class="cu-btn peligro" data-cancela="${h(c.id)}">Cancelar tutoría</button></div>` : '')).join('') : '<p class="cu-vacio">Sin tutorías desde el aula.</p>');
     enlazarWa(el);
     $('#cu-nueva-cita-a').onclick = () => formCita($('#cu-fcita-a'), null, a);
     el.querySelectorAll('[data-cancela]').forEach(b => b.onclick = async () => {
-      if (!confirm('¿Cancelar esta tutoría? ' + a.nombre + ' recibirá un aviso en el móvil. Recuerda borrarla también de tu Outlook.')) return;
+      if (!confirm('¿Cancelar esta tutoría? ' + a.nombre + ' recibirá un aviso en el móvil. ' + (esTutora() ? 'Recuerda borrarla también de tu Outlook.' : 'Avisa a Anabel para que la borre de su Outlook.'))) return;
       b.disabled = true;
       const c = cs.find(x => x.id === b.dataset.cancela);
       try{ await B.cancelarCita(a.usuario, b.dataset.cancela); await cargaCitasFicha(a);

@@ -564,14 +564,14 @@ const AGENDA = {
   aviso:'La asistencia a todas las actividades es obligatoria. Si tienes un ámbito aprobado, no tienes que venir a la clase de ese ámbito.',
   semanas: {
     '2026-10-05': { dias:{
-      1:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
       4:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-10-12': { dias:{
       1:[{h:'Todo el día', t:'Festivo: no hay clase', tipo:'festivo'}],
       3:[{h:'10:00 – 12:00', t:'Ámbito de Comunicación', tipo:'clase'}],
-      4:[{h:'10:00 – 11:15', t:'Ámbito Científico', tipo:'clase'},
+      4:[{h:'10:00 – 11:15', t:'Ámbito Científico-Tecnológico', tipo:'clase'},
          {h:'11:30 – 12:45', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-10-19': { dias:{
@@ -583,35 +583,35 @@ const AGENDA = {
          {h:'17:00', t:'Taller intergeneracional (voluntario)', tipo:'extra'}]
     }},
     '2026-10-26': { dias:{
-      1:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       3:[{h:'Mañana', t:'Evento Somos Futuro (Cámara de Comercio)', tipo:'extra', lugar:'Polo Digital · Hay que inscribirse y estar dado de alta en Garantía Juvenil'}],
       4:[{h:'10:00', t:'Ámbito de Comunicación (Inglés)', tipo:'clase'}]
     }},
     '2026-11-02': { dias:{
       2:[{h:'10:00 – 12:00', t:'Formación de Competencias Digitales', tipo:'taller'}],
-      3:[{h:'10:00 – 11:15', t:'Ámbito Científico', tipo:'clase'},
+      3:[{h:'10:00 – 11:15', t:'Ámbito Científico-Tecnológico', tipo:'clase'},
          {h:'11:30 – 12:45', t:'Ámbito Social', tipo:'clase'},
          {h:'16:00 – 19:00', t:'Teatro por la Igualdad', tipo:'extra', ...LUGAR_TEATRO}],
       4:[{h:'10:00 – 12:00', t:'Formación de Competencias Digitales', tipo:'taller'}]
     }},
     '2026-11-09': { dias:{
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
-      4:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      4:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       5:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-11-16': { dias:{
-      1:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
       4:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-11-23': { dias:{
-      1:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'},
          {h:'16:00', t:'Taller por la Igualdad: último ensayo (¡no faltes!)', tipo:'extra', ...LUGAR_TEATRO}],
       4:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-11-30': { nota:'Miércoles: Teatro por la Igualdad a las 17:00 en un sitio distinto (local de Arrabal en calle La Defensa). Es actividad de la escuela y la asistencia es obligatoria. ¡Podéis traer a amigos y familiares!', dias:{
-      1:[{h:'10:00', t:'Ámbito Científico', tipo:'clase'}],
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'},
          {h:'17:00', t:'Teatro por la Igualdad', tipo:'extra', lugar:'¡Cambia el sitio! Local de la Asociación Arrabal · Calle La Defensa · Podéis traer a amigos y familiares', mapa:'https://maps.app.goo.gl/tp9fXYDz3kGgZdEL7'}],
       4:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
@@ -713,7 +713,7 @@ const AMBITOS = [
       { nombre:'El examen', info:'<b>2 horas · 100 puntos · se aprueba con 50.</b> Tiene cuatro partes: <b>conceptos básicos</b> (25 puntos: definir y relacionar conceptos); <b>análisis de textos</b> (30: dos textos con tres preguntas cada uno); <b>análisis de gráficos, mapas o imágenes</b> (30: dos fuentes con tres preguntas cada una, como climogramas, pirámides de población, mapas o una obra de arte); y un <b>texto propio de al menos 150 palabras</b> sobre un tema de actualidad (15). Se pide interpretar más que memorizar. Cada falta de ortografía o de gramática resta 0,1 puntos (hasta 2): conviene practicar la redacción cada dos o tres semanas.',
         items:[{tipo:'enlace', url:JUNTA.soc, titulo:'La prueba de Social (Junta)', desc:'Estructura oficial y materiales de este ámbito'}, ...LINKS_EXAMEN] }
     ]},
-  { id:'cientifico', c:'--cie', ico:'cie', nombre:'Científico', sub:'Matemáticas y Ciencias', secciones:[] }, /* el contenido está en contenido/cientifico.js */
+  { id:'cientifico', c:'--cie', ico:'cie', nombre:'Científico-Tecnológico', sub:'Matemáticas y Ciencias', secciones:[] }, /* el contenido está en contenido/cientifico.js */
   { id:'orientacion', c:'--ori', ico:'ori', nombre:'Recursos', sub:'Prueba libre, empleo, digitalización y herramientas',
     intro:'La prueba libre, trámites, empleo, qué hacer después de la ESO, digitalización y herramientas útiles.',
     secciones:[
@@ -4288,7 +4288,7 @@ function home(){
   AG_OFF = 0; pintarAgenda();
 }
 function tabbar(actual){
-  const items = [['inicio','Inicio','casa','--brand'],['comunicacion','Comunicación','com','--com'],['social','Social','soc','--soc'],['cientifico','Científico','cie','--cie'],['orientacion','Recursos','ori','--ori']];
+  const items = [['inicio','Inicio','casa','--brand'],['comunicacion','Comunicación','com','--com'],['social','Social','soc','--soc'],['cientifico','Científico-Tecnológico','cie','--cie'],['orientacion','Recursos','ori','--ori']];
   document.getElementById('tabbar').innerHTML = items.map(([id,n,ic,c])=>`<a href="#${id}" style="--c:var(${c})" ${actual===id?'aria-current="page"':''}><span class="tb-ico">${I[ic]}</span>${n}</a>`).join('');
 }
 
@@ -4450,10 +4450,35 @@ async function pdfAssets(){
   PDFA = {vfs, fonts, img}; return PDFA;
 }
 const sinFlecha = (o, k) => typeof o === 'string' ? (k!=='image' && !o.startsWith('data:') ? o.replace(/→/g,'»') : o) : Array.isArray(o) ? o.map(x=>sinFlecha(x)) : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).map(([kk,v])=>[kk, sinFlecha(v, kk)])) : o;
+/* Las fuentes del PDF no tienen los caracteres de exponente y subíndice (⁻⁵, CO₂…):
+   se cambian por números normales con sup/sub de pdfmake, que los coloca arriba o abajo en pequeño. */
+const SUPC = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')','ⁿ':'n','ˣ':'x'};
+const SUBC = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₊':'+','₋':'−'};
+const RE_SS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣ₀-₉₊₋]/;
+function trocearSS(str){
+  if (!RE_SS.test(str)) return null;
+  const out = []; let cur = '', tipo = '';
+  const vaciar = () => { if (cur) out.push(tipo ? {text:cur, [tipo]:true} : cur); cur = ''; };
+  for (const ch of str){ const t = SUPC[ch] ? 'sup' : SUBC[ch] ? 'sub' : ''; if (t !== tipo){ vaciar(); tipo = t; } cur += SUPC[ch] || SUBC[ch] || ch; }
+  vaciar(); return out;
+}
+function conSupSub(n){
+  if (typeof n === 'string'){ const r = trocearSS(n); return r ? {text:r} : n; }
+  if (Array.isArray(n)) return n.map(conSupSub);
+  if (n && typeof n === 'object'){
+    for (const k of Object.keys(n)){
+      const v = n[k];
+      if (k === 'text' && typeof v === 'string'){ const r = trocearSS(v); if (r) n[k] = r; }
+      else if (v && typeof v === 'object' && k !== 'canvas' && k !== 'images') n[k] = conSupSub(v);
+    }
+  }
+  return n;
+}
 async function crearPDF(doc){
   const pm = await pdfLib(); const A = await pdfAssets();
   const bg = doc.background, pbb = doc.pageBreakBefore, ft = doc.footer;
   doc = sinFlecha(doc); doc.background = bg; doc.pageBreakBefore = pbb; doc.footer = ft;
+  doc.content = conSupSub(doc.content);
   doc.images = Object.assign({}, A.img, doc.images||{});
   const figs = [...new Set((JSON.stringify(doc.content).match(/fig\/[a-z0-9-]+\.jpg/g)||[]))];
   await Promise.all(figs.map(async f=>{ doc.images[f] = 'data:image/jpeg;base64,' + await b64(f); }));

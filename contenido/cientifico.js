@@ -8,7 +8,7 @@
 /* ---------- 1. El ámbito: secciones y TEMARIO (fechas y enlaces a los temas) ----------
    En cada fila del temario: ta = id del tema de Matemáticas, tb = id del tema de Ciencias. */
 AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
-{ id:'cientifico', c:'--cie', ico:'cie', nombre:'Científico', sub:'Matemáticas y Ciencias',
+{ id:'cientifico', c:'--cie', ico:'cie', nombre:'Científico-Tecnológico', sub:'Matemáticas y Ciencias',
     intro:'Matemáticas, Biología y Geología, Física y Química, Tecnología y salud, para preparar la prueba libre de ESO.',
     secciones:[
       { nombre:'Libro', libro:true },
@@ -41,7 +41,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
       { nombre:'Ciencias', items:[] },
       { nombre:'Presentaciones', presentaciones:true },
       { nombre:'El examen', info:'<b>2 horas · 100 puntos · se aprueba con 50 · con calculadora básica.</b> Tiene cinco partes: conceptos básicos (15 puntos), comprensión de un texto científico (20), gráficas, imágenes o esquemas (30), una redacción de 150 palabras (15) y un problema con cálculos (20). En los últimos exámenes han salido la dieta y los aparatos del cuerpo humano, la energía, el átomo y problemas de volúmenes y cambio de unidades.',
-        items:[{tipo:'enlace', url:JUNTA.cie, titulo:'La prueba de Científico (Junta)', desc:'Estructura oficial y materiales de este ámbito'}, ...LINKS_EXAMEN] }
+        items:[{tipo:'enlace', url:JUNTA.cie, titulo:'La prueba de Científico-Tecnológico (Junta)', desc:'Estructura oficial y materiales de este ámbito'}, ...LINKS_EXAMEN] }
     ]};
 
 /* ---------- 2. Temas de las clases 1 a 6, juegos, fichas, vídeos y dibujos ---------- */

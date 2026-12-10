@@ -364,6 +364,7 @@ body.con-visor{overflow:hidden}
 .ag-tag{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:var(--muted)}
 .ag.extra .ag-tag{color:var(--brand-ink)}
 .ag-map{align-self:flex-start;white-space:nowrap;margin-top:4px;font-size:13px;font-weight:700;color:var(--brand-ink);text-decoration:none;background:rgba(255,149,0,.14);padding:3px 10px;border-radius:999px}
+.ag-cartel{display:block;width:100%;max-width:260px;margin-top:8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .ag-vacio{margin:4px;color:var(--muted);font-size:14.5px}
 
 /* Fondo claro del color de cada ámbito */
@@ -622,6 +623,17 @@ const AGENDA = {
       3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
       4:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
       5:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
+    }},
+    '2026-12-14': { nota:'Esta semana cambian los días: lunes Social, miércoles Comunicación y jueves Científico-Tecnológico. El jueves, al acabar la clase, ¡piscolabis navideño a las 12:00! 🎄', dias:{
+      1:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}],
+      3:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
+      4:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'},
+         {h:'12:00', t:'Piscolabis navideño 🎄', tipo:'extra', lugar:'En la escuela · Avenida de Fátima, 23 · Despedimos el trimestre con algo de picar y buen rollo', mapa:'https://www.google.com/maps/search/?api=1&query=Avenida+de+F%C3%A1tima+23+M%C3%A1laga', cartel:'fig/cartel-piscolabis-navidad.jpg'}]
+    }},
+    '2026-12-21': { nota:'Última semana antes de las vacaciones de Navidad: lunes Científico-Tecnológico, martes Comunicación y miércoles Social.', dias:{
+      1:[{h:'10:00', t:'Ámbito Científico-Tecnológico', tipo:'clase'}],
+      2:[{h:'10:00', t:'Ámbito de Comunicación', tipo:'clase'}],
+      3:[{h:'10:00', t:'Ámbito Social', tipo:'clase'}]
     }},
     '2026-12-28': { nota:'¡Felices fiestas! 🎄 Vacaciones de Navidad: no hay clases. Volvemos la semana del 11 de enero.', dias:{
       1:[{h:'Todo el día', t:'Vacaciones de Navidad: no hay clase', tipo:'festivo'}], 2:[{h:'Todo el día', t:'Vacaciones de Navidad: no hay clase', tipo:'festivo'}], 3:[{h:'Todo el día', t:'Vacaciones de Navidad: no hay clase', tipo:'festivo'}], 4:[{h:'Todo el día', t:'Vacaciones de Navidad: no hay clase', tipo:'festivo'}], 5:[{h:'Todo el día', t:'Vacaciones de Navidad: no hay clase', tipo:'festivo'}]
@@ -4260,7 +4272,7 @@ function pintarDia(n){
   const sem = agSemana();
   const its = (sem ? sem.dias : AGENDA.habitual)[n] || [];
   document.querySelectorAll('.dia').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d==n));
-  document.getElementById('aglist').innerHTML = its.length ? its.map(x=>`<div class="ag ${x.tipo||'clase'}"><span class="ag-h">${esc(x.h)}</span><span class="ag-t"><b>${esc(x.t)}</b>${x.lugar?`<small>${esc(x.lugar)}</small>`:''}${x.mapa?`<a class="ag-map" href="${esc(x.mapa)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`:''}</span><span class="ag-tag">${TIPOS[x.tipo]||''}</span></div>`).join('')
+  document.getElementById('aglist').innerHTML = its.length ? its.map(x=>`<div class="ag ${x.tipo||'clase'}"><span class="ag-h">${esc(x.h)}</span><span class="ag-t"><b>${esc(x.t)}</b>${x.lugar?`<small>${esc(x.lugar)}</small>`:''}${x.mapa?`<a class="ag-map" href="${esc(x.mapa)}" target="_blank" rel="noopener">Cómo llegar ↗</a>`:''}${x.cartel?`<a href="${esc(x.cartel)}" target="_blank" rel="noopener"><img class="ag-cartel" src="${esc(x.cartel)}" alt="Cartel: ${esc(x.t)}" loading="lazy"></a>`:''}</span><span class="ag-tag">${TIPOS[x.tipo]||''}</span></div>`).join('')
     : `<p class="ag-vacio">Este día no hay nada programado.</p>`;
 }
 

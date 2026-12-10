@@ -22,7 +22,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:7, s:'2026-11-16', ta:'mat-racionales', tb:'cie-biodiversidad-tic', a:'Bloque 2 · Tema 2 Números racionales y resolución de problemas', b:'Bloque 1 · Tema 4 Biodiversidad y Bloque 2 · Tema 3 Hardware y software'},
         {n:8, s:'2026-11-23', ta:'mat-si-unidades', tb:'cie-aula-relieve', a:'Bloque 4 · Tema 1 Sistema Internacional de Unidades', b:'Bloque 2 · Tema 4 Un aula en mi casa y Bloque 3 · Tema 1 El relieve terrestre'},
         {n:9, s:'2026-11-30', ta:'mat-unidades-derivadas', tb:'cie-energia-celula', a:'Bloque 4 · Tema 2 Unidades derivadas', b:'Bloque 3 · Tema 2 La energía interna de la Tierra y Tema 3 La célula y la genética'},
-        {n:10, s:'2026-12-07', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
+        {n:10, s:'2026-12-07', ta:'mat-algebra-1', tb:'cie-evolucion-materia', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
         {n:11, s:'2026-12-14', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
         {n:12, s:'2027-01-11', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
         {n:13, s:'2027-01-18', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
@@ -1108,3 +1108,191 @@ JUEGOS['cie-energia-celula'] = { ambito:'cientifico', titulo:'Energía interna �
    Sube el PDF a la carpeta pres/ (por ejemplo pres/cie-07.pdf) y añádelo aquí: número de clase → archivo. */
 PRES.cientifico = {
 };
+
+/* ===================== CLASE 10 ===================== */
+TEMAS['mat-algebra-1'] = { ambito:'cientifico', area:'Matemáticas', clase:10, titulo:'Álgebra I: expresiones algebraicas y ecuaciones de primer grado',
+  intro:'El álgebra usa letras para representar números que no conocemos. Con ella traducimos problemas de la vida diaria a ecuaciones y las resolvemos paso a paso.',
+  apartados:[
+    {h:'1. El lenguaje algebraico', html:`
+      <p>En álgebra usamos <b>letras</b> (x, y, a…) para representar números desconocidos o que pueden cambiar. Así podemos escribir con símbolos lo que decimos con palabras.</p>
+      <div class="tabla"><table>
+        <tr><th>Con palabras</th><th>En lenguaje algebraico</th></tr>
+        <tr><td>Un número</td><td>x</td></tr>
+        <tr><td>El doble de un número</td><td>2x</td></tr>
+        <tr><td>La mitad de un número</td><td>x/2</td></tr>
+        <tr><td>Un número más 5</td><td>x + 5</td></tr>
+        <tr><td>El triple de un número menos 4</td><td>3x − 4</td></tr>
+        <tr><td>El cuadrado de un número</td><td>x²</td></tr>
+        <tr><td>Dos números consecutivos</td><td>x y x + 1</td></tr>
+      </table></div>
+      <p class="ej">Si una entrada del Cádiz cuesta <b>x</b> euros, el precio de 4 entradas es <b>4x</b>. Si además pagas 3 € de gastos de envío: <b>4x + 3</b>.</p>
+      <details><summary>Practica: escribe «la edad de Lucía dentro de 6 años» si ahora tiene x años</summary><p><b>x + 6</b></p></details>`},
+    {h:'2. Expresiones algebraicas y monomios', html:`
+      <p>Una <b>expresión algebraica</b> mezcla números, letras y operaciones: 3x + 2, 5a − b…</p>
+      <ul>
+        <li>Un <b>monomio</b> es un solo término: 5x, −2a², 7. Tiene <b>coeficiente</b> (el número: 5) y <b>parte literal</b> (las letras: x).</li>
+        <li>Dos monomios son <b>semejantes</b> si tienen la misma parte literal: 3x y −7x sí; 3x y 3x² no.</li>
+        <li>Solo se pueden <b>sumar y restar monomios semejantes</b>: se suman los coeficientes y se deja la parte literal.</li>
+      </ul>
+      <p class="ej">4x + 6x = 10x · 9a − 2a = 7a · 3x + 5 − x + 2 = <b>2x + 7</b> (juntamos las x por un lado y los números por otro).</p>
+      <p><b>Valor numérico:</b> es el resultado de sustituir la letra por un número. Si x = 2, entonces 3x + 1 = 3·2 + 1 = <b>7</b>.</p>
+      <p class="ojo">Al multiplicar, el número multiplica a todo lo de dentro del paréntesis: 3(x + 2) = 3x + 6.</p>
+      <details><summary>Practica: simplifica 5x + 3 − 2x − 8</summary><p>5x − 2x = 3x; 3 − 8 = −5 → <b>3x − 5</b></p></details>`},
+    {h:'3. ¿Qué es una ecuación?', html:`
+      <p>Una <b>ecuación</b> es una igualdad con una letra desconocida, la <b>incógnita</b>. Por ejemplo: <b>x + 4 = 10</b>.</p>
+      <ul>
+        <li>Lo que está a la izquierda del = es el <b>primer miembro</b>; lo de la derecha, el <b>segundo miembro</b>.</li>
+        <li>Es de <b>primer grado</b> si la x no está elevada a nada (no hay x²).</li>
+        <li><b>Resolver</b> la ecuación es encontrar el valor de x que hace cierta la igualdad: aquí, <b>x = 6</b>, porque 6 + 4 = 10.</li>
+      </ul>
+      <p class="ojo">Siempre puedes <b>comprobar</b> tu solución: sustituye la x en la ecuación y mira si sale lo mismo en los dos lados.</p>`},
+    {h:'4. Cómo resolver ecuaciones de primer grado', html:`
+      <p>La idea es dejar la x sola en un lado. Lo que <b>suma</b> pasa al otro lado <b>restando</b> (y al revés); lo que <b>multiplica</b> pasa <b>dividiendo</b> (y al revés).</p>
+      <ol>
+        <li>Quita los <b>paréntesis</b> (multiplicando).</li>
+        <li>Si hay <b>denominadores</b>, multiplica todo por el m.c.m.</li>
+        <li>Pasa las <b>x a un lado</b> y los <b>números al otro</b>.</li>
+        <li><b>Agrupa</b> (suma lo que se pueda).</li>
+        <li><b>Despeja</b> la x dividiendo por el número que la acompaña.</li>
+        <li><b>Comprueba</b>.</li>
+      </ol>
+      <p class="ej">3x + 5 = 20 → 3x = 20 − 5 → 3x = 15 → x = 15 : 3 → <b>x = 5</b>. Comprobación: 3·5 + 5 = 20 ✓</p>
+      <p class="ej">5x − 4 = 2x + 8 → 5x − 2x = 8 + 4 → 3x = 12 → <b>x = 4</b></p>
+      <p class="ej">2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → <b>x = 4</b></p>
+      <p class="ej">x/3 + 2 = 6 → (multiplicamos todo por 3) x + 6 = 18 → <b>x = 12</b></p>
+      <details><summary>Practica: resuelve 4x − 7 = x + 5</summary><p>4x − x = 5 + 7 → 3x = 12 → <b>x = 4</b>. Comprobación: 16 − 7 = 9 y 4 + 5 = 9 ✓</p></details>
+      <details><summary>Practica: resuelve 3(x − 2) = 2x + 1</summary><p>3x − 6 = 2x + 1 → 3x − 2x = 1 + 6 → <b>x = 7</b></p></details>`},
+    {h:'5. Problemas con ecuaciones', html:`
+      <p>Para resolver un problema con una ecuación:</p>
+      <ol>
+        <li><b>Lee</b> bien y decide qué es la x (lo que te preguntan).</li>
+        <li><b>Plantea</b> la ecuación traduciendo el enunciado.</li>
+        <li><b>Resuelve</b> la ecuación.</li>
+        <li><b>Responde</b> con una frase y comprueba que tiene sentido.</li>
+      </ol>
+      <p class="ej"><b>Problema:</b> en una tienda de Málaga, 3 camisetas y una gorra de 8 € cuestan 47 €. ¿Cuánto cuesta cada camiseta?<br>x = precio de una camiseta → 3x + 8 = 47 → 3x = 39 → x = 13. <b>Cada camiseta cuesta 13 €.</b></p>
+      <p class="ej"><b>Problema:</b> la suma de dos números consecutivos es 51. ¿Cuáles son?<br>x + (x + 1) = 51 → 2x + 1 = 51 → 2x = 50 → x = 25. <b>Son 25 y 26.</b></p>
+      <details><summary>Practica: Ana tiene el triple de dinero que Pedro y entre los dos tienen 60 €. ¿Cuánto tiene cada uno?</summary><p>Pedro: x; Ana: 3x → x + 3x = 60 → 4x = 60 → x = 15. <b>Pedro tiene 15 € y Ana 45 €.</b></p></details>`}
+  ],
+  juego:'mat-algebra-1'
+};
+TEMAS['mat-algebra-1'].ficha = { ejercicios:[
+  {e:'Escribe en lenguaje algebraico:', items:['a) El doble de un número más 7','b) La mitad de un número','c) Un número menos su tercera parte','d) La edad de Juan hace 5 años (ahora tiene x)'], lineas:2, sol:'a) 2x + 7 · b) x/2 · c) x − x/3 · d) x − 5'},
+  {e:'Simplifica estas expresiones:', items:['a) 3x + 5x − 2x','b) 4a + 3 − a + 6','c) 2(x + 4) − x'], lineas:2, sol:'a) 6x · b) 3a + 9 · c) x + 8'},
+  {e:'Resuelve las ecuaciones y comprueba el resultado:', items:['a) x + 9 = 15','b) 4x = 28','c) 2x − 3 = 11','d) 6x − 5 = 2x + 7','e) 3(x − 1) = 2x + 4','f) x/2 + 3 = 8'], lineas:4, sol:'a) x = 6 · b) x = 7 · c) x = 7 · d) x = 3 · e) x = 7 · f) x = 10'},
+  {e:'Plantea una ecuación y resuelve: Por 2 bocadillos y un refresco de 2 € pagamos 11 €. ¿Cuánto cuesta cada bocadillo?', items:[], lineas:4, sol:'2x + 2 = 11 → 2x = 9 → x = 4,50. Cada bocadillo cuesta 4,50 €.'},
+  {e:'Plantea una ecuación y resuelve: La suma de tres números consecutivos es 72. ¿Cuáles son?', items:[], lineas:4, sol:'x + (x + 1) + (x + 2) = 72 → 3x + 3 = 72 → x = 23. Son 23, 24 y 25.'}
+]};
+
+TEMAS['cie-evolucion-materia'] = { ambito:'cientifico', area:'Ciencias', clase:10, titulo:'La evolución de los seres vivos y los estados de la materia',
+  intro:'En la primera parte vemos cómo cambian las especies con el tiempo y cómo lo explicaron Lamarck y Darwin. En la segunda, cómo es la materia: sus estados, los cambios de estado, las mezclas y las disoluciones.',
+  apartados:[
+    {h:'1. ¿Cambian las especies? Fijismo y evolucionismo', html:`
+      <p>Durante siglos se pensó que las especies <b>no cambiaban</b>: habían sido creadas tal y como son (<b>fijismo</b>). Hoy sabemos que las especies <b>evolucionan</b>: cambian poco a poco a lo largo de muchísimas generaciones (<b>evolucionismo</b>).</p>
+      <div class="tabla"><table>
+        <tr><th></th><th>Lamarck (s. XIX)</th><th>Darwin (s. XIX)</th></tr>
+        <tr><td>Idea principal</td><td>Los seres vivos cambian para adaptarse al medio y transmiten esos cambios a sus hijos (<b>herencia de los caracteres adquiridos</b>).</td><td><b>Selección natural:</b> hay variedad entre los individuos y sobreviven y se reproducen más los que están mejor adaptados.</td></tr>
+        <tr><td>Jirafa</td><td>Estiraban el cuello para llegar a las hojas y sus crías nacían con el cuello más largo.</td><td>Unas jirafas nacían con el cuello más largo, comían mejor, sobrevivían más y tenían más crías.</td></tr>
+        <tr><td>¿Es correcta?</td><td>No: lo que aprendes o entrenas no pasa a tus hijos.</td><td>Sí, es la base de la teoría actual (junto con la genética).</td></tr>
+      </table></div>
+      <p class="ojo">Si te entrenas en el gimnasio, tus músculos crecen, pero tus hijos no nacerán más fuertes por eso. Por eso la idea de Lamarck no funciona.</p>`},
+    {h:'2. La selección natural y las pruebas de la evolución', html:`
+      <p>Según Darwin y Wallace, la evolución ocurre así:</p>
+      <ol>
+        <li>Dentro de una especie los individuos son <b>distintos</b> entre sí (variabilidad). Hoy sabemos que esas diferencias vienen de las <b>mutaciones</b> en el ADN.</li>
+        <li>Nacen más individuos de los que pueden sobrevivir: hay <b>competencia</b> por la comida, el espacio…</li>
+        <li>Los mejor adaptados <b>sobreviven y se reproducen más</b>, y pasan sus características a sus crías.</li>
+        <li>Con el paso de muchas generaciones, la especie <b>cambia</b> e incluso pueden aparecer especies nuevas.</li>
+      </ol>
+      <p class="ej">Las bacterias que resisten un antibiótico sobreviven y se multiplican: por eso hay que tomar los antibióticos solo cuando los manda el médico y acabar el tratamiento.</p>
+      <p><b>Pruebas de la evolución:</b> los <b>fósiles</b> (restos de seres vivos antiguos), las semejanzas en la <b>anatomía</b> (el brazo humano, el ala del murciélago y la aleta de la ballena tienen los mismos huesos), el <b>desarrollo de los embriones</b> y las semejanzas en el <b>ADN</b>.</p>
+      <p><b>La evolución humana:</b> nuestra especie, <i>Homo sapiens</i>, apareció en África hace unos 300.000 años. Antes existieron otros homínidos como <i>Homo habilis</i>, <i>Homo erectus</i> o los neandertales. En Andalucía hay yacimientos muy importantes, como los de <b>Orce</b> (Granada).</p>`},
+    {h:'3. Los estados de agregación de la materia', html:`
+      <p>La materia está formada por partículas muy pequeñas que se mueven. Según lo unidas que estén, la materia puede estar en tres estados:</p>
+      <div class="tabla"><table>
+        <tr><th></th><th>Sólido</th><th>Líquido</th><th>Gas</th></tr>
+        <tr><td>Forma</td><td>Fija</td><td>La del recipiente</td><td>La del recipiente</td></tr>
+        <tr><td>Volumen</td><td>Fijo</td><td>Fijo</td><td>Variable (ocupa todo el espacio)</td></tr>
+        <tr><td>Partículas</td><td>Muy juntas, solo vibran</td><td>Juntas, se deslizan</td><td>Muy separadas, se mueven libres y rápido</td></tr>
+        <tr><td>Ejemplo</td><td>Hielo, piedra</td><td>Agua, aceite de oliva</td><td>Vapor, aire, butano</td></tr>
+      </table></div>
+      <p>Esta explicación se llama <b>teoría cinético-molecular</b>: cuanto más calor, más se mueven las partículas.</p>`},
+    {h:'4. Los cambios de estado', html:`
+      <p>Al calentar o enfriar una sustancia, puede cambiar de estado:</p>
+      <ul>
+        <li><b>Fusión:</b> de sólido a líquido (el hielo se derrite). Al revés: <b>solidificación</b> (el agua se congela en el congelador).</li>
+        <li><b>Vaporización:</b> de líquido a gas. Puede ser <b>evaporación</b> (lenta, en la superficie, a cualquier temperatura: la ropa tendida que se seca) o <b>ebullición</b> (en todo el líquido, a una temperatura fija: el agua hierve a 100 °C).</li>
+        <li><b>Condensación:</b> de gas a líquido (el vaho en el espejo del baño).</li>
+        <li><b>Sublimación:</b> de sólido a gas directamente (el hielo seco, la naftalina). Al revés: <b>sublimación inversa</b> o deposición (la escarcha).</li>
+      </ul>
+      <p class="ojo">Calentando: fusión, vaporización y sublimación. Enfriando: solidificación, condensación y sublimación inversa.</p>`},
+    {h:'5. Sustancias puras, mezclas y disoluciones', html:`
+      <ul>
+        <li><b>Sustancia pura:</b> tiene siempre la misma composición. Puede ser un <b>elemento</b> (oxígeno, hierro) o un <b>compuesto</b> (agua, sal común).</li>
+        <li><b>Mezcla heterogénea:</b> se distinguen sus componentes a simple vista (gazpacho sin batir, arena con piedras, agua y aceite).</li>
+        <li><b>Mezcla homogénea o disolución:</b> no se distinguen sus componentes (agua con sal, café con azúcar, el aire).</li>
+      </ul>
+      <p>En una <b>disolución</b>, el <b>soluto</b> es lo que se disuelve (en menor cantidad: la sal) y el <b>disolvente</b> es lo que disuelve (en mayor cantidad: el agua).</p>
+      <p><b>Concentración en g/L</b> = gramos de soluto : litros de disolución.</p>
+      <p class="ej">Si disolvemos 20 g de azúcar en agua hasta tener 0,5 L de disolución: 20 : 0,5 = <b>40 g/L</b>.</p>
+      <p><b>Cómo separar mezclas:</b> <b>filtración</b> (agua y arena), <b>decantación</b> (agua y aceite), <b>imantación</b> (limaduras de hierro), <b>evaporación o cristalización</b> (sacar la sal del agua del mar, como en las salinas de Cádiz) y <b>destilación</b> (separar líquidos que hierven a distinta temperatura).</p>
+      <details><summary>Practica: calcula la concentración de 15 g de sal en 250 mL de disolución</summary><p>250 mL = 0,25 L → 15 : 0,25 = <b>60 g/L</b></p></details>`}
+  ],
+  juego:'cie-evolucion-materia'
+};
+
+JUEGOS['mat-algebra-1'] = { ambito:'cientifico', titulo:'Álgebra I: expresiones y ecuaciones', preguntas:[
+  {q:'«El doble de un número» se escribe…', op:['2x','x + 2','x²','x/2'], ok:0, ex:'Doble = multiplicar por 2.'},
+  {q:'«Un número menos 3» se escribe…', op:['x − 3','3 − x','3x','x/3'], ok:0, ex:'Al número le quitamos 3.'},
+  {q:'«La mitad de un número» se escribe…', op:['x/2','2x','x − 2','x²'], ok:0, ex:'Mitad = dividir entre 2.'},
+  {q:'«El cuadrado de un número» se escribe…', op:['x²','2x','x + x','x/2'], ok:0, ex:'Cuadrado = elevar a 2.'},
+  {q:'Si Lucía tiene x años, ¿cuántos tendrá dentro de 4 años?', op:['x + 4','x − 4','4x','x/4'], ok:0, ex:'Sumamos los años que pasan.'},
+  {q:'En el monomio −5x², el coeficiente es…', op:['−5','x²','2','5x'], ok:0, ex:'El coeficiente es el número.'},
+  {q:'¿Cuáles son monomios semejantes?', op:['3x y −7x','3x y 3x²','2a y 2b','x y 5'], ok:0, ex:'Misma parte literal.'},
+  {q:'4x + 6x =', op:['10x','10x²','24x','10'], ok:0, ex:'Sumamos coeficientes: 4 + 6.'},
+  {q:'9a − 2a =', op:['7a','7','11a','7a²'], ok:0, ex:'9 − 2 = 7.'},
+  {q:'Simplifica 3x + 5 − x + 2', op:['2x + 7','4x + 7','2x + 3','9x'], ok:0, ex:'3x − x = 2x; 5 + 2 = 7.'},
+  {q:'3(x + 2) =', op:['3x + 6','3x + 2','x + 6','3x + 5'], ok:0, ex:'El 3 multiplica a los dos términos.'},
+  {q:'Si x = 2, ¿cuánto vale 3x + 1?', op:['7','6','9','5'], ok:0, ex:'3·2 + 1 = 7.'},
+  {q:'En una ecuación, la letra que no conocemos se llama…', op:['Incógnita','Coeficiente','Miembro','Monomio'], ok:0, ex:'Es lo que buscamos.'},
+  {q:'Resuelve: x + 4 = 10', op:['x = 6','x = 14','x = 40','x = 4'], ok:0, ex:'x = 10 − 4.'},
+  {q:'Resuelve: 5x = 35', op:['x = 7','x = 30','x = 40','x = 175'], ok:0, ex:'x = 35 : 5.'},
+  {q:'Resuelve: 3x + 5 = 20', op:['x = 5','x = 15','x = 25/3','x = 8'], ok:0, ex:'3x = 15 → x = 5.'},
+  {q:'Resuelve: 2x − 3 = 11', op:['x = 7','x = 4','x = 8','x = 16'], ok:0, ex:'2x = 14 → x = 7.'},
+  {q:'Resuelve: 5x − 4 = 2x + 8', op:['x = 4','x = 12','x = 2','x = 6'], ok:0, ex:'3x = 12 → x = 4.'},
+  {q:'Resuelve: 2(x + 3) = 14', op:['x = 4','x = 5,5','x = 7','x = 8'], ok:0, ex:'2x + 6 = 14 → 2x = 8.'},
+  {q:'Resuelve: x/3 = 5', op:['x = 15','x = 5/3','x = 8','x = 2'], ok:0, ex:'Lo que divide pasa multiplicando: 5·3.'},
+  {q:'Al pasar al otro lado, lo que está sumando pasa…', op:['Restando','Sumando','Multiplicando','Dividiendo'], ok:0, ex:'Se hace la operación contraria.'},
+  {q:'Al pasar al otro lado, lo que está multiplicando pasa…', op:['Dividiendo','Restando','Sumando','Multiplicando'], ok:0, ex:'Operación contraria a multiplicar.'},
+  {q:'3 camisetas y una gorra de 8 € cuestan 47 €. ¿Qué ecuación lo representa?', op:['3x + 8 = 47','3 + 8x = 47','3x = 47 + 8','x + 8 = 47'], ok:0, ex:'3 camisetas = 3x, más 8 €.'},
+  {q:'Dos números consecutivos suman 51. ¿Cuál es el menor?', op:['25','26','24','17'], ok:0, ex:'x + x + 1 = 51 → x = 25.'},
+  {q:'¿Cuál es una ecuación de primer grado?', op:['4x − 1 = 7','x² = 9','3x + 2','x² + x = 0'], ok:0, ex:'La x no está elevada y hay un igual.'}
+]};
+
+JUEGOS['cie-evolucion-materia'] = { ambito:'cientifico', titulo:'Evolución y estados de la materia', preguntas:[
+  {q:'La idea de que las especies no cambian se llama…', op:['Fijismo','Evolucionismo','Selección natural','Mutación'], ok:0, ex:'Las especies serían fijas.'},
+  {q:'¿Quién propuso la teoría de la selección natural?', op:['Darwin','Lamarck','Newton','Mendel'], ok:0, ex:'Charles Darwin (junto con Wallace).'},
+  {q:'Lamarck pensaba que…', op:['Los caracteres adquiridos se heredan','Sobreviven los mejor adaptados','Las especies no cambian','Todo depende del ADN'], ok:0, ex:'Herencia de los caracteres adquiridos.'},
+  {q:'Según Darwin, ¿por qué las jirafas tienen el cuello largo?', op:['Las de cuello largo sobrevivían y tenían más crías','Lo estiraban para comer','Siempre lo tuvieron así','Por el clima'], ok:0, ex:'Selección natural.'},
+  {q:'¿Por qué la idea de Lamarck no es correcta?', op:['Lo que entrenas no pasa a tus hijos','Porque es muy antigua','Porque no habla de animales','Sí es correcta'], ok:0, ex:'Los caracteres adquiridos no se heredan.'},
+  {q:'Las diferencias entre individuos de una especie vienen de…', op:['Las mutaciones del ADN','El ejercicio','La comida','El clima'], ok:0, ex:'Las mutaciones generan variabilidad.'},
+  {q:'¿Cuál es una prueba de la evolución?', op:['Los fósiles','Los volcanes','Las mareas','Las estaciones'], ok:0, ex:'Restos de seres vivos antiguos.'},
+  {q:'Nuestra especie se llama…', op:['Homo sapiens','Homo erectus','Homo habilis','Neandertal'], ok:0, ex:'Homo sapiens, aparecida en África.'},
+  {q:'¿Dónde apareció Homo sapiens?', op:['En África','En Europa','En Asia','En América'], ok:0, ex:'Hace unos 300.000 años, en África.'},
+  {q:'Las bacterias resistentes a un antibiótico son un ejemplo de…', op:['Selección natural','Fijismo','Sublimación','Disolución'], ok:0, ex:'Sobreviven las resistentes y se multiplican.'},
+  {q:'¿Qué estado tiene forma y volumen fijos?', op:['Sólido','Líquido','Gas','Ninguno'], ok:0, ex:'Partículas muy juntas que solo vibran.'},
+  {q:'Un líquido tiene…', op:['Volumen fijo y forma del recipiente','Forma y volumen fijos','Forma fija y volumen variable','Volumen variable'], ok:0, ex:'Se adapta al recipiente pero ocupa lo mismo.'},
+  {q:'¿En qué estado las partículas están más separadas?', op:['Gas','Sólido','Líquido','Igual en todos'], ok:0, ex:'Se mueven libres y rápido.'},
+  {q:'El paso de sólido a líquido se llama…', op:['Fusión','Solidificación','Condensación','Sublimación'], ok:0, ex:'Como el hielo que se derrite.'},
+  {q:'El vaho en el espejo del baño es…', op:['Condensación','Fusión','Ebullición','Sublimación'], ok:0, ex:'El vapor pasa a líquido al enfriarse.'},
+  {q:'La ropa tendida se seca por…', op:['Evaporación','Ebullición','Fusión','Condensación'], ok:0, ex:'Vaporización lenta en la superficie.'},
+  {q:'El paso directo de sólido a gas se llama…', op:['Sublimación','Vaporización','Fusión','Condensación'], ok:0, ex:'Como la naftalina o el hielo seco.'},
+  {q:'¿A qué temperatura hierve el agua (a nivel del mar)?', op:['100 °C','0 °C','50 °C','200 °C'], ok:0, ex:'Su punto de ebullición.'},
+  {q:'El agua con sal es…', op:['Una mezcla homogénea (disolución)','Una sustancia pura','Una mezcla heterogénea','Un elemento'], ok:0, ex:'No se distinguen sus componentes.'},
+  {q:'Agua y aceite forman…', op:['Una mezcla heterogénea','Una disolución','Una sustancia pura','Un compuesto'], ok:0, ex:'Se distinguen a simple vista.'},
+  {q:'En el agua con azúcar, el soluto es…', op:['El azúcar','El agua','El vaso','Los dos'], ok:0, ex:'Lo que se disuelve, en menor cantidad.'},
+  {q:'20 g de sal en 0,5 L de disolución. ¿Concentración?', op:['40 g/L','10 g/L','20 g/L','100 g/L'], ok:0, ex:'20 : 0,5 = 40.'},
+  {q:'Para separar agua y arena usamos…', op:['Filtración','Imantación','Destilación','Sublimación'], ok:0, ex:'El filtro retiene la arena.'},
+  {q:'En las salinas de Cádiz se obtiene la sal por…', op:['Evaporación','Filtración','Decantación','Imantación'], ok:0, ex:'El agua se evapora y queda la sal.'},
+  {q:'El agua es…', op:['Un compuesto (sustancia pura)','Una mezcla','Un elemento','Una disolución'], ok:0, ex:'Formada por hidrógeno y oxígeno, composición fija.'}
+]};

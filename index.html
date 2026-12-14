@@ -718,6 +718,12 @@ const AMBITOS = [
         {n:22, s:'2027-04-05', t:'Cierre', a:'Corrección del simulacro, dudas y estrategia para el día del examen'}
       ]}},
       { nombre:'Geografía', items:[
+        {tipo:'doc', url:'docs/soc-ficha-02.pdf', titulo:'Ficha de clase 2: Relieve y ríos', desc:'Ejercicios con mapas del relieve y los ríos · PDF para imprimir'},
+        {tipo:'doc', url:'docs/soc-ficha-03.pdf', titulo:'Ficha de clase 3: Climas, paisajes y medio ambiente', desc:'Climogramas, climas de España y desarrollo sostenible · PDF para imprimir'},
+        {tipo:'doc', url:'docs/soc-repaso-01-03.pdf', titulo:'Repaso de las clases 1 a 3', desc:'Test, verdadero o falso, cálculos y mapa de ríos · PDF para imprimir'},
+        {tipo:'doc', url:'docs/soc-simulacro-geografia.pdf', titulo:'Simulacro de Geografía (clases 1 a 4)', desc:'Con las 4 partes del examen oficial · PDF para imprimir'},
+        {tipo:'doc', url:'docs/soc-ficha-04-05.pdf', titulo:'Ficha de clases 4 y 5: La población y las migraciones', desc:'Densidad, crecimiento, pirámides, causas y mapas · PDF para imprimir'},
+        {tipo:'doc', url:'docs/soc-ficha-06.pdf', titulo:'Ficha de clase 6: Cómo se organiza España', desc:'Comunidades, provincias, poderes y competencias · PDF para imprimir'}
       ]},
       { nombre:'Historia', items:[
         {tipo:'juego', titulo:'Reto: línea del tiempo', desc:'Ordena las grandes etapas de la Historia'}
@@ -1249,7 +1255,7 @@ const TEMAS = {
       <details><summary>Practica: un pueblo tiene 5.000 habitantes y 25 km². ¿Cuál es su densidad?</summary><p>5.000 ÷ 25 = <b>200 hab/km²</b>.</p></details>`},
     {h:'2. La distribución de la población', html:`
       <p>La población no se reparte por igual. Hay más gente donde el clima es suave, hay agua, llanuras y trabajo: <b>costas, valles y grandes ciudades</b>. Hay poca en desiertos, zonas muy frías y montañas.</p>
-      <p>En <b>España</b> viven más de 48 millones de personas. Se concentran en Madrid y en la costa, mientras gran parte del interior está muy despoblado (lo que se llama la «España vaciada»). <b>Andalucía es la comunidad autónoma con más habitantes</b>.</p>`},
+      <p>En <b>España</b> viven unos 49 millones de personas (49,1 millones a 1 de enero de 2025, según el INE); en Andalucía, unos 8,7 millones, y en la provincia de Málaga, casi 1,8 millones. Se concentran en Madrid y en la costa, mientras gran parte del interior está muy despoblado (lo que se llama la «España vaciada»). <b>Andalucía es la comunidad autónoma con más habitantes</b>.</p>`},
     {h:'3. La pirámide de población', html:`
       <p>Una <b>pirámide de población</b> es un gráfico de barras horizontales que muestra cuántos hombres (a la izquierda) y mujeres (a la derecha) hay en cada grupo de edad (abajo los jóvenes, arriba los mayores).</p>
       <div class="tabla"><table>
@@ -1262,6 +1268,7 @@ const TEMAS = {
       <ul><li><b>Baja natalidad:</b> nacen pocos niños, porque se tienen hijos más tarde y en menor número (por el precio de la vivienda, los trabajos inestables, etc.).</li>
       <li><b>Envejecimiento:</b> la esperanza de vida es de las más altas del mundo y hay cada vez más personas mayores.</li>
       <li><b>Inmigración:</b> la llegada de personas de otros países es lo que más hace crecer la población española en los últimos años.</li></ul>
+      <p class="ej"><b>Los datos de 2024 (INE):</b> nacieron 318.005 bebés y murieron 436.118 personas, así que el crecimiento natural fue de <b>−118.113</b>. Cada mujer tiene de media 1,10 hijos. Aun así, la población crece porque casi 1 de cada 5 habitantes ha nacido en otro país.</p>
       <p class="ojo"><b>Consecuencias del envejecimiento:</b> hace falta más gasto en pensiones y sanidad, y hay menos población en edad de trabajar.</p>`}
   ],
   juego:'social-poblacion',
@@ -2403,7 +2410,7 @@ TEMAS['social-migraciones'] = { ambito:'social', area:'Geografía', clase:5, tit
     {h:'4. España: de país de emigrantes a país de inmigrantes', html:`
       <ul><li><b>Hasta los años 70:</b> muchos españoles emigraron a América (a principios del siglo XX) y a Europa (Alemania, Francia, Suiza, en los años 50-70). Dentro de España, millones de andaluces se fueron a Cataluña, Madrid y el País Vasco.</li>
       <li><b>Desde finales de los 90:</b> España se convierte en país de <b>inmigración</b>. Llegan personas de Marruecos, Rumanía, América Latina, Ucrania, África subsahariana…</li>
-      <li><b>Hoy</b>, alrededor de una de cada cinco personas que viven en España ha nacido en otro país, y la inmigración es lo que hace crecer la población.</li></ul>
+      <li><b>Hoy</b>, alrededor de una de cada cinco personas que viven en España ha nacido en otro país (el 19,3 % a 1 de enero de 2025, según el INE), y la inmigración es lo que hace crecer la población. De las personas nacidas fuera, las que más vienen de <b>Marruecos</b> (12,3 %), <b>Colombia</b> (10,3 %) y <b>Venezuela</b> (7,3 %).</li></ul>
       <p class="ojo"><b>Andalucía</b> es frontera sur de Europa: por el Estrecho y por las costas llegan migrantes, a veces en pateras y arriesgando su vida. También es tierra de acogida de muchos trabajadores del campo y del turismo.</p>`},
     {h:'5. Un mundo desigual', html:`
       <p>No todos los países tienen el mismo nivel de vida. Para medirlo se usan:</p>
@@ -3617,6 +3624,10 @@ JUEGOS['social-prehistoria'] = { ambito:'social', titulo:'La Prehistoria', pregu
 const FIGS = {
   'social-mapas':{1:[['soc-lineas','Paralelos y meridianos']],2:[['soc-coordenadas','Latitud y longitud']],3:[['soc-tipos-mapa','Los tres tipos de mapa'],['soc-escala','La escala numérica y la gráfica']],4:[['soc-husos','Los husos horarios']]},
   'social-relieve':{0:[['soc-formas','Las formas del relieve de interior'],['soc-costa','Las formas del relieve de costa']],1:[['soc-records','Récords del relieve y los ríos']],3:[['soc-vertientes','Las tres vertientes de los ríos de España']]},
+  'social-poblacion':{1:[['soc-densidad-mundo','Densidad de población en el mundo (habitantes por km²)'],['soc-densidad-espana','Densidad de población por provincias en España']],2:[['soc-piramides','Pirámides progresiva (Níger), estancada y regresiva (España, 2025)']]},
+  'social-migraciones':{3:[['soc-emigracion','La emigración española de 1950 a 1975: interior (naranja) y exterior (azul)'],['soc-inmigracion','De dónde vienen hoy: principales países de nacimiento de la población nacida fuera (INE, 2025)']],4:[['soc-ingresos','Los países según sus ingresos por habitante (Banco Mundial)']]},
+  'social-territorio':{1:[['soc-ccaa','Las 17 comunidades autónomas y las ciudades autónomas de Ceuta y Melilla']],2:[['soc-andalucia','Las ocho provincias de Andalucía']]},
+  'social-economia':{2:[['soc-andalucia-economia','El campo andaluz y la Costa del Sol']],3:[['soc-planos','Los tres tipos de plano de una ciudad']]},
   'social-clima':{0:[['soc-elementos-clima','Los elementos del clima'],['soc-factores','Los factores del clima']],4:[['soc-medioambiente','Problemas ambientales y desarrollo sostenible']]},
   'lengua-comunicacion':{1:[['com-elementos','Los elementos de la comunicación en un ejemplo']],2:[['com-intencion','Las cuatro intenciones']]},
   'lengua-comprension':{3:[['com-estructura','La estructura de un texto']]},
@@ -4141,7 +4152,7 @@ function guia(id){
    PRES[ámbito][número de clase] = 'pres/archivo.pdf' */
 const PRES = {
   comunicacion:{1:'pres/com-01.pdf', 2:'pres/com-02.pdf', 3:'pres/com-03.pdf', 6:'pres/com-06.pdf', 7:'pres/com-07.pdf', 8:'pres/com-09.pdf', 9:'pres/com-10.pdf'},
-  social:{1:'pres/soc-01.pdf', 2:'pres/soc-02.pdf', 3:'pres/soc-03.pdf', 4:'pres/soc-04.pdf', 5:'pres/soc-05.pdf'},
+  social:{1:'pres/soc-01.pdf', 2:'pres/soc-02.pdf', 3:'pres/soc-03.pdf', 4:'pres/soc-04.pdf', 5:'pres/soc-05.pdf', 6:'pres/soc-06-07.pdf', 7:'pres/soc-06-07.pdf'},
   cientifico:{}
 };
 function presentaciones(a){

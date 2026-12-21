@@ -665,7 +665,7 @@ TEMAS['cie-tierra'].ficha = { ejercicios:[
 ]};
 
 /* ---- Vídeos ---- */
-TEMAS['cie-universo'].apartados[0].video = V('El Universo explicado: cómo surgió, galaxias, sistemas solares y planetas','5wsqu7rI1PA');
+TEMAS['cie-universo'].apartados[0].video = V('El origen del Universo y de la Tierra: el Big Bang, las galaxias y el Sistema Solar','yg_A80TMhaM');
 TEMAS['cie-universo'].apartados[1].video = V('Características y composición del Universo: estrellas y galaxias','WMcRjw8tKqc');
 TEMAS['cie-universo'].apartados[3].video = V('Movimientos de la Tierra, estaciones, equinoccios y solsticios (4.º ESO)','rTLFL3cn8G8');
 TEMAS['cie-elementos'].apartados[2].video = V('Número atómico y número másico. Estructura del átomo','CFvfOgYHCiI');

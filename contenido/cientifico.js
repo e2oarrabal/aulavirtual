@@ -32,7 +32,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:17, s:'2027-02-15', ta:'mat-mru-mrua', tb:'cie-locomotor-salud', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
         {n:18, s:'2027-02-22', ta:'mat-problemas-1', tb:'cie-fuerzas-materia', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
         {n:19, s:'2027-03-01', ta:'mat-vivienda-energia', tb:'cie-reacciones-energia', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
-        {n:20, s:'2027-03-08', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
+        {n:20, s:'2027-03-08', ta:'mat-finanzas', tb:'cie-energia-circuitos', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
         {n:21, s:'2027-03-15', a:'Repaso de problemas tipo examen', b:'Bloque 11 · Tema 2 Electricidad y electrónica, Tema 3 Telecomunicaciones y robótica y Tema 4 Servicios avanzados de las TIC'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas) con un examen oficial', b:''},
         {n:23, s:'2027-04-05', a:'Corrección del simulacro, dudas y estrategia para el día del examen', b:''}
@@ -2274,4 +2274,100 @@ JUEGOS['cie-reacciones-energia'] = { ambito:'cientifico', titulo:'Cambios quími
   {q:'Los alimentos y la gasolina tienen energía…', op:['Química','Cinética','Eléctrica','Nuclear'], ok:0, ex:'Química.'},
   {q:'La energía no se crea ni se destruye, solo se…', op:['Transforma','Pierde','Gasta','Destruye'], ok:0, ex:'Conservación.'},
   {q:'En una central hidroeléctrica, la energía final es…', op:['Eléctrica','Química','Nuclear','Sonora'], ok:0, ex:'Turbina y generador.'}
+]};
+
+/* ===================== CLASE 20 ===================== */
+TEMAS['mat-finanzas'] = { ambito:'cientifico', area:'Matemáticas', clase:20, titulo:'Gestión de gastos, presupuesto y productos financieros',
+  intro:'Matemáticas para el bolsillo: hacer un presupuesto, calcular intereses y entender préstamos, tarjetas y ahorro.',
+  apartados:[
+    {h:'1. El presupuesto personal', html:`
+      <p>Un <b>presupuesto</b> compara los <b>ingresos</b> (sueldo, ayudas) con los <b>gastos</b> de un mes.</p>
+      <ul><li><b>Gastos fijos</b>: siempre iguales (alquiler, móvil, transporte).</li>
+      <li><b>Gastos variables</b>: cambian (comida, ropa, ocio, luz).</li></ul>
+      <p class="ej">Ingresos 1.100 €. Gastos: alquiler 450, comida 250, transporte 40, móvil 20, luz y agua 60, ocio 100 → total 920 € → ahorro = <b>180 €</b> (≈ 16 %).</p>
+      <p class="ojo">Una regla orientativa: 50 % necesidades, 30 % deseos, 20 % ahorro.</p>`},
+    {h:'2. El interés simple', html:`
+      <p style="text-align:center"><b>I = C · r · t</b> (C: capital; r: tanto por uno anual; t: años)</p>
+      <p class="ej">Depositas 2.000 € al 3 % anual durante 2 años: I = 2.000 · 0,03 · 2 = <b>120 €</b>. Al final tienes 2.120 €.</p>`},
+    {h:'3. El interés compuesto', html:`
+      <p>Los intereses de cada año se suman al capital y también generan intereses.</p>
+      <p style="text-align:center"><b>C<sub>final</sub> = C · (1 + r)<sup>t</sup></b></p>
+      <p class="ej">1.000 € al 5 % durante 3 años: 1.000 · 1,05³ ≈ <b>1.157,63 €</b> (con interés simple serían 1.150 €).</p>`},
+    {h:'4. Préstamos, tarjetas y TAE', html:`
+      <ul><li><b>Préstamo</b>: el banco te deja dinero y lo devuelves en <b>cuotas</b> con intereses. Cuanto más largo el plazo, menos cuota pero más intereses en total.</li>
+      <li><b>Hipoteca</b>: préstamo para comprar una vivienda.</li>
+      <li><b>Tarjeta de débito</b>: paga con tu dinero. <b>De crédito</b>: el banco adelanta el dinero (cuidado con el pago aplazado).</li>
+      <li>La <b>TAE</b> (tasa anual equivalente) incluye intereses y comisiones: sirve para comparar ofertas. Cuanto más baja, mejor para quien pide prestado.</li></ul>
+      <p class="ej">Un móvil de 600 € a pagar en 12 cuotas de 55 € → pagas 660 €: <b>60 €</b> de más (10 %).</p>`},
+    {h:'5. Consumo responsable', html:`
+      <ul><li>Compara precios por unidad (€/kg, €/L): el paquete grande no siempre es más barato.</li>
+      <li>Calcula descuentos y ofertas: «3 × 2» es un 33 % de descuento.</li>
+      <li>Revisa facturas y contratos; guarda los tiques.</li>
+      <li>Fondo de emergencia: intenta ahorrar algo cada mes.</li></ul>`}
+  ], juego:'mat-finanzas' };
+TEMAS['mat-finanzas'].ficha = { ejercicios:[
+  {e:'Haz el presupuesto: ingresos 950 €; alquiler compartido 300, comida 220, transporte 35, móvil 15, ocio 120, otros 60. ¿Cuánto ahorras? ¿Qué porcentaje es?', items:[], lineas:4, sol:'Gastos 750 € → ahorro 200 € ≈ 21 %'},
+  {e:'Calcula el interés simple de 3.000 € al 2 % durante 4 años.', items:[], lineas:2, sol:'3.000 · 0,02 · 4 = 240 €'},
+  {e:'Un televisor cuesta 450 € al contado o 10 cuotas de 49 €. ¿Cuánto pagas de más con las cuotas?', items:[], lineas:2, sol:'490 − 450 = 40 €'},
+  {e:'Aceite: botella de 1 L a 8,50 € o garrafa de 5 L a 40 €. ¿Cuál sale más barato por litro?', items:[], lineas:2, sol:'Garrafa: 8 €/L (más barata)'}
+]};
+
+TEMAS['cie-energia-circuitos'] = { ambito:'cientifico', area:'Ciencias', clase:20, titulo:'La energía se transforma: máquinas, centrales eléctricas y circuitos neumáticos e hidráulicos',
+  intro:'Cómo se produce la electricidad que llega a casa, qué hacen las máquinas y cómo funcionan los sistemas que usan aire o líquidos a presión.',
+  apartados:[
+    {h:'1. Trabajo y potencia', html:`
+      <ul><li><b>Trabajo</b>: cuando una fuerza mueve un cuerpo. <b>W = F · d</b> (julios).</li>
+      <li><b>Potencia</b>: trabajo hecho cada segundo. <b>P = W / t</b> (vatios).</li></ul>
+      <p class="ej">Subir una caja con una fuerza de 200 N a 3 m de altura: W = 200 · 3 = <b>600 J</b>. Si tardas 4 s: P = 600 / 4 = <b>150 W</b>.</p>`},
+    {h:'2. Las máquinas simples', html:`
+      <ul><li><b>Palanca</b>: una barra que gira sobre un punto de apoyo (tijeras, balancín, carretilla). <b>Ley de la palanca</b>: F · d₁ = R · d₂.</li>
+      <li><b>Polea</b>: rueda con una cuerda para subir pesos (pozos, grúas).</li>
+      <li><b>Plano inclinado</b>: una rampa; cuesta menos fuerza pero se recorre más distancia.</li></ul>`},
+    {h:'3. Las centrales eléctricas', html:`
+      <p>Casi todas funcionan igual: algo hace girar una <b>turbina</b> que mueve un <b>alternador</b> (generador) y produce electricidad.</p>
+      <ul><li><b>Térmica</b>: quema carbón, gas o fuel para hacer vapor.</li><li><b>Nuclear</b>: el calor de la fisión del uranio.</li><li><b>Hidroeléctrica</b>: la caída del agua.</li><li><b>Eólica</b>: el viento mueve las aspas.</li><li><b>Solar fotovoltaica</b>: no tiene turbina: las placas convierten la luz en electricidad directamente. <b>Termosolar</b>: espejos concentran el sol para hacer vapor (Sanlúcar la Mayor, Sevilla).</li></ul>
+      <p>La electricidad se transporta en <b>alta tensión</b> por torres y se reduce en <b>transformadores</b> hasta los 230 V de casa.</p>`},
+    {h:'4. Circuitos neumáticos e hidráulicos', html:`
+      <ul><li><b>Neumáticos</b>: usan <b>aire comprimido</b>: puertas de autobús, martillos neumáticos, frenos de camión, herramientas de taller.</li>
+      <li><b>Hidráulicos</b>: usan <b>líquidos</b> (aceite) a presión: frenos de coche, gatos hidráulicos, excavadoras, sillas de peluquería.</li>
+      <li>Elementos: <b>compresor o bomba</b> (genera la presión), <b>tuberías</b>, <b>válvulas</b> (controlan el paso) y <b>cilindros</b> (hacen el movimiento).</li></ul>
+      <p><b>Principio de Pascal</b>: la presión en un líquido se transmite igual en todas direcciones. Por eso con poca fuerza en un émbolo pequeño se levanta un coche con el émbolo grande.</p>`},
+    {h:'5. La presión', html:`
+      <p><b>Presión = fuerza / superficie</b> (P = F / S), en <b>pascales (Pa)</b>.</p>
+      <p class="ej">Un cuchillo afilado corta mejor porque la misma fuerza se reparte en menos superficie: más presión. Las raquetas de nieve reparten el peso en más superficie: menos presión y no te hundes.</p>
+      <p>La <b>presión atmosférica</b> se mide con el barómetro; a nivel del mar es de unos 1.013 hPa.</p>`}
+  ], juego:'cie-energia-circuitos' };
+
+JUEGOS['mat-finanzas'] = { ambito:'cientifico', titulo:'Gastos y productos financieros', preguntas:[
+  {q:'El alquiler es un gasto…', op:['Fijo','Variable','Extraordinario','Opcional'], ok:0, ex:'Siempre igual.'},
+  {q:'La comida es un gasto…', op:['Variable','Fijo','Nulo','Financiero'], ok:0, ex:'Cambia cada mes.'},
+  {q:'Ingresos 1.100 €, gastos 920 €. Ahorro:', op:['180 €','2.020 €','920 €','80 €'], ok:0, ex:'Resta.'},
+  {q:'Fórmula del interés simple:', op:['I = C · r · t','I = C + r + t','I = C / t','I = C · (1 + r)ᵗ'], ok:0, ex:'Capital por rédito por tiempo.'},
+  {q:'2.000 € al 3 % durante 2 años (simple):', op:['120 €','60 €','6.000 €','1.200 €'], ok:0, ex:'2.000 · 0,03 · 2.'},
+  {q:'En el interés compuesto, los intereses…', op:['Se suman al capital y generan más intereses','Se pierden','Se pagan al banco','No existen'], ok:0, ex:'Interés sobre interés.'},
+  {q:'La TAE sirve para…', op:['Comparar el coste real de ofertas','Calcular el IVA','Medir la inflación','Pagar impuestos'], ok:0, ex:'Incluye comisiones.'},
+  {q:'Un préstamo para comprar casa es una…', op:['Hipoteca','Nómina','Transferencia','Factura'], ok:0, ex:'Hipoteca.'},
+  {q:'La tarjeta que paga con tu propio dinero es la de…', op:['Débito','Crédito','Regalo','Fidelización'], ok:0, ex:'Débito.'},
+  {q:'600 € en 12 cuotas de 55 €. Pagas de más:', op:['60 €','55 €','12 €','660 €'], ok:0, ex:'660 − 600.'},
+  {q:'Un «3 × 2» equivale a un descuento de aproximadamente…', op:['33 %','50 %','30 %','66 %'], ok:0, ex:'Pagas 2 de 3.'},
+  {q:'Garrafa de 5 L a 40 €. Precio por litro:', op:['8 €','5 €','40 €','4 €'], ok:0, ex:'40 : 5.'},
+  {q:'Más plazo en un préstamo significa…', op:['Menos cuota pero más intereses totales','Menos intereses','Cuota más alta','Ningún cambio'], ok:0, ex:'Ojo.'},
+  {q:'1.000 € al 5 % compuesto 1 año:', op:['1.050 €','1.500 €','1.005 €','1.100 €'], ok:0, ex:'1.000 · 1,05.'}
+]};
+JUEGOS['cie-energia-circuitos'] = { ambito:'cientifico', titulo:'Máquinas, centrales y circuitos', preguntas:[
+  {q:'Fórmula del trabajo:', op:['W = F · d','W = F / d','W = m · g','W = P · d'], ok:0, ex:'Fuerza por distancia.'},
+  {q:'El trabajo se mide en…', op:['Julios','Vatios','Newtons','Pascales'], ok:0, ex:'J.'},
+  {q:'La potencia se mide en…', op:['Vatios','Julios','Newtons','Metros'], ok:0, ex:'W.'},
+  {q:'600 J en 4 s. Potencia:', op:['150 W','2.400 W','604 W','0,15 W'], ok:0, ex:'600 / 4.'},
+  {q:'Las tijeras son un tipo de…', op:['Palanca','Polea','Plano inclinado','Rueda'], ok:0, ex:'Palanca.'},
+  {q:'Una rampa es un…', op:['Plano inclinado','Polea','Engranaje','Muelle'], ok:0, ex:'Menos fuerza, más distancia.'},
+  {q:'En casi todas las centrales, una turbina mueve un…', op:['Alternador','Transformador','Panel solar','Cable'], ok:0, ex:'Generador.'},
+  {q:'¿Qué central NO usa turbina?', op:['Solar fotovoltaica','Eólica','Hidroeléctrica','Nuclear'], ok:0, ex:'Convierte la luz directamente.'},
+  {q:'La electricidad llega a casa a unos…', op:['230 V','12 V','10.000 V','1 V'], ok:0, ex:'Tras los transformadores.'},
+  {q:'Los circuitos neumáticos usan…', op:['Aire comprimido','Aceite','Agua del grifo','Electricidad solo'], ok:0, ex:'Neumático = aire.'},
+  {q:'Los frenos del coche son un sistema…', op:['Hidráulico','Neumático','Eólico','Solar'], ok:0, ex:'Líquido de frenos.'},
+  {q:'El principio de Pascal trata de…', op:['La presión en los líquidos','La inercia','La gravedad','La luz'], ok:0, ex:'Se transmite igual.'},
+  {q:'Fórmula de la presión:', op:['P = F / S','P = F · S','P = m · a','P = W / t'], ok:0, ex:'Fuerza entre superficie.'},
+  {q:'Un cuchillo afilado corta mejor porque…', op:['Hay más presión','Hay menos fuerza','Pesa más','Es más largo'], ok:0, ex:'Menos superficie.'},
+  {q:'La central termosolar de Sanlúcar la Mayor está en…', op:['Sevilla','Málaga','Almería','Huelva'], ok:0, ex:'Espejos y torre.'}
 ]};

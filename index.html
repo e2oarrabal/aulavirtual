@@ -673,7 +673,7 @@ const AMBITOS = [
         {n:17, s:'2027-02-15', ta:'lengua-literatura-3', tb:'ingles-condicionales', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
         {n:18, s:'2027-02-22', ta:'lengua-variedades', tb:'ingles-instrucciones', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
         {n:19, s:'2027-03-01', ta:'lengua-literatura-4', tb:'ingles-opinion-reading', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
-        {n:20, s:'2027-03-08', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
+        {n:20, s:'2027-03-08', ta:'lengua-oracion-3', tb:'ingles-passive-relatives', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
         {n:21, s:'2027-03-15', a:'Repaso: comentario de un texto completo y redacción', b:'Use of English: test intensivo'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas)', b:''},
         {n:23, s:'2027-04-05', a:'Corrección del simulacro y repaso de puntos débiles', b:''}
@@ -713,7 +713,7 @@ const AMBITOS = [
         {n:16, s:'2027-02-15', tt:'social-republica-guerra', t:'Historia', a:'España: Segunda República y Guerra Civil'},
         {n:17, s:'2027-02-22', tt:'social-guerras-mundiales-2', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
         {n:18, s:'2027-03-01', tt:'social-franquismo-democracia', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
-        {n:19, s:'2027-03-08', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
+        {n:19, s:'2027-03-08', tt:'social-economia-trabajo', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
         {n:20, s:'2027-03-15', t:'Ciudadanía', a:'Ciudadanía: derechos humanos, igualdad de género, democracia y participación; globalización, Agenda 2030 y Objetivos de Desarrollo Sostenible'},
         {n:21, s:'2027-03-29', t:'Simulacro', a:'Examen oficial de una convocatoria anterior, en tiempo real'},
         {n:22, s:'2027-04-05', t:'Cierre', a:'Corrección del simulacro, dudas y estrategia para el día del examen'}
@@ -3897,6 +3897,148 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 20 ===================== */
+TEMAS['lengua-oracion-3'] = { ambito:'comunicacion', area:'Lengua', clase:20, titulo:'La oración III: clases de oraciones simples y nociones de la oración compuesta',
+  intro:'Clasificamos las oraciones según lo que quiere decir el hablante y según su verbo, y vemos cómo se unen varias oraciones para formar una compuesta.',
+  apartados:[
+    {h:'1. Según la intención del hablante (modalidad)', html:`
+      <div class="tabla"><table><tr><th>Tipo</th><th>Para</th><th>Ejemplo</th></tr>
+      <tr><td><b>Enunciativa</b> (afirmativa o negativa)</td><td>Informar</td><td>Mañana hay clase. / No hay clase.</td></tr>
+      <tr><td><b>Interrogativa</b></td><td>Preguntar</td><td>¿Vienes mañana?</td></tr>
+      <tr><td><b>Exclamativa</b></td><td>Expresar emociones</td><td>¡Qué bien lo has hecho!</td></tr>
+      <tr><td><b>Imperativa o exhortativa</b></td><td>Ordenar o pedir</td><td>Cierra la puerta.</td></tr>
+      <tr><td><b>Desiderativa</b></td><td>Expresar un deseo</td><td>Ojalá apruebe.</td></tr>
+      <tr><td><b>Dubitativa</b></td><td>Expresar duda</td><td>Quizás llueva.</td></tr></table></div>`},
+    {h:'2. Según el verbo', html:`
+      <ul><li><b>Copulativas</b>: con ser, estar, parecer + atributo. «Mi hermano es cocinero.»</li>
+      <li><b>Predicativas</b>: con los demás verbos.
+        <ul><li><b>Transitivas</b>: llevan complemento directo. «Ana compra <u>fruta</u>.»</li>
+        <li><b>Intransitivas</b>: no llevan CD. «Mi abuelo duerme.»</li>
+        <li><b>Reflexivas</b>: el sujeto hace y recibe la acción. «Me peino.»</li></ul></li></ul>`},
+    {h:'3. Activas, pasivas e impersonales', html:`
+      <ul><li><b>Activa</b>: el sujeto hace la acción. «<u>Los alumnos</u> leyeron el libro.»</li>
+      <li><b>Pasiva</b>: el sujeto recibe la acción (ser + participio). «<u>El libro</u> fue leído por los alumnos.» También la pasiva refleja: «Se venden pisos».</li>
+      <li><b>Impersonales</b>: no tienen sujeto. Fenómenos de la naturaleza («Llueve», «Nieva»), haber («Hay mucha gente»), hacer («Hace frío») y con «se» («Se vive bien en Málaga»).</li></ul>`},
+    {h:'4. La oración compuesta', html:`
+      <p>Tiene <b>dos o más verbos</b> conjugados (dos o más proposiciones).</p>
+      <ul><li><b>Coordinadas</b>: oraciones del mismo nivel unidas por nexos:
+        <ul><li>Copulativas (suman): <b>y, e, ni</b>. «Estudio <b>y</b> trabajo.»</li>
+        <li>Adversativas (oponen): <b>pero, sino, aunque</b>. «Quería ir, <b>pero</b> no pude.»</li>
+        <li>Disyuntivas (eligen): <b>o, u</b>. «¿Vienes <b>o</b> te quedas?»</li></ul></li>
+      <li><b>Yuxtapuestas</b>: unidas sin nexo, con coma o punto y coma. «Llegué, vi, vencí.»</li>
+      <li><b>Subordinadas</b>: una depende de otra. «Me dijo <b>que</b> vendría.» «Iré <b>si</b> me invitas.» «Estudio <b>porque</b> quiero aprobar.»</li></ul>`},
+    {h:'5. Practica', html:`
+      <details><summary>¿Qué tipo es «Ojalá haga sol mañana»?</summary><p>Desiderativa (deseo), impersonal (hacer + fenómeno).</p></details>
+      <details><summary>¿Simple o compuesta? «Quería comprar el móvil, pero era muy caro.»</summary><p>Compuesta: dos verbos (quería comprar / era) unidos por «pero»: coordinada adversativa.</p></details>
+      <details><summary>Pasa a pasiva: «El ayuntamiento arregló la calle.»</summary><p>La calle fue arreglada por el ayuntamiento.</p></details>`}
+  ], juego:'lengua-oracion-3' };
+
+TEMAS['ingles-passive-relatives'] = { ambito:'comunicacion', area:'Inglés', clase:20, titulo:'Basic passive and relative pronouns (who, which, where)',
+  intro:'La pasiva para decir lo que se hace sin importar quién lo hace (Olive oil is produced in Jaén) y los relativos para unir frases describiendo personas, cosas y lugares.',
+  apartados:[
+    {h:'1. The passive: presente', html:`
+      <p><b>am / is / are + participio</b>.</p>
+      <p class="ej">Olive oil <b>is produced</b> in Jaén. English <b>is spoken</b> all over the world. These cars <b>are made</b> in Spain.</p>`},
+    {h:'2. The passive: pasado', html:`
+      <p><b>was / were + participio</b>.</p>
+      <p class="ej">The Alhambra <b>was built</b> by the Nasrid kings. <i>Guernica</i> <b>was painted</b> by Picasso. The tickets <b>were sold</b> in one hour.</p>
+      <p>Para decir quién lo hizo: <b>by</b>.</p>`},
+    {h:'3. Relative pronouns: who, which, that', html:`
+      <ul><li><b>who</b>: personas. <i>The woman <b>who</b> lives next door is a nurse.</i></li>
+      <li><b>which</b>: cosas y animales. <i>The phone <b>which</b> I bought is broken.</i></li>
+      <li><b>that</b>: personas o cosas (más informal). <i>The film <b>that</b> we saw was great.</i></li></ul>`},
+    {h:'4. Where, whose', html:`
+      <ul><li><b>where</b>: lugares. <i>This is the town <b>where</b> I was born.</i></li>
+      <li><b>whose</b>: posesión (cuyo). <i>That\'s the boy <b>whose</b> father is a firefighter.</i></li></ul>`},
+    {h:'5. Úsalo para describir', html:`
+      <p class="ej">Málaga is a city <b>which</b> is famous for its beaches. Picasso, <b>who</b> was born in Málaga, is one of the most important painters. The Alcazaba <b>was built</b> in the 11th century. It\'s a place <b>where</b> you can see the whole city.</p>`}
+  ], juego:'ingles-passive-relatives' };
+
+JUEGOS['lengua-oracion-3'] = { ambito:'comunicacion', titulo:'La oración III', preguntas:[
+  {q:'«¿Vienes mañana?» es una oración…', op:['Interrogativa','Exclamativa','Desiderativa','Enunciativa'], ok:0, ex:'Pregunta.'},
+  {q:'«Ojalá apruebe» es…', op:['Desiderativa','Dubitativa','Imperativa','Interrogativa'], ok:0, ex:'Deseo.'},
+  {q:'«Quizás llueva» es…', op:['Dubitativa','Desiderativa','Exclamativa','Imperativa'], ok:0, ex:'Duda.'},
+  {q:'«Cierra la puerta» es…', op:['Imperativa','Enunciativa','Dubitativa','Interrogativa'], ok:0, ex:'Orden.'},
+  {q:'«Mi hermano es cocinero» es…', op:['Copulativa','Transitiva','Impersonal','Reflexiva'], ok:0, ex:'Ser + atributo.'},
+  {q:'«Ana compra fruta» es…', op:['Transitiva','Intransitiva','Copulativa','Impersonal'], ok:0, ex:'Lleva CD.'},
+  {q:'«Mi abuelo duerme» es…', op:['Intransitiva','Transitiva','Copulativa','Pasiva'], ok:0, ex:'Sin CD.'},
+  {q:'«Me peino» es…', op:['Reflexiva','Impersonal','Pasiva','Copulativa'], ok:0, ex:'Sujeto y CD la misma persona.'},
+  {q:'«El libro fue leído por los alumnos» es…', op:['Pasiva','Activa','Impersonal','Reflexiva'], ok:0, ex:'Ser + participio.'},
+  {q:'«Llueve mucho» es…', op:['Impersonal','Pasiva','Copulativa','Reflexiva'], ok:0, ex:'Fenómeno natural.'},
+  {q:'«Hay mucha gente» es…', op:['Impersonal','Transitiva con sujeto «gente»','Copulativa','Pasiva'], ok:0, ex:'Haber impersonal.'},
+  {q:'Una oración compuesta tiene…', op:['Dos o más verbos','Un solo verbo','Ningún verbo','Solo sujeto'], ok:0, ex:'Varias proposiciones.'},
+  {q:'«Quería ir, pero no pude» es coordinada…', op:['Adversativa','Copulativa','Disyuntiva','Yuxtapuesta'], ok:0, ex:'Pero.'},
+  {q:'«Estudio y trabajo» es coordinada…', op:['Copulativa','Adversativa','Disyuntiva','Subordinada'], ok:0, ex:'Y.'},
+  {q:'«¿Vienes o te quedas?» es coordinada…', op:['Disyuntiva','Copulativa','Adversativa','Yuxtapuesta'], ok:0, ex:'O.'},
+  {q:'«Llegué, vi, vencí» son oraciones…', op:['Yuxtapuestas','Subordinadas','Coordinadas con nexo','Impersonales'], ok:0, ex:'Sin nexo.'},
+  {q:'«Me dijo que vendría» es…', op:['Subordinada','Coordinada','Yuxtapuesta','Simple'], ok:0, ex:'Que vendría depende de dijo.'}
+]};
+JUEGOS['ingles-passive-relatives'] = { ambito:'comunicacion', titulo:'Passive and relatives', preguntas:[
+  {q:'Olive oil ___ produced in Jaén.', op:['is','are','was being','be'], ok:0, ex:'Present passive.'},
+  {q:'These cars ___ made in Spain.', op:['are','is','was','be'], ok:0, ex:'Plural.'},
+  {q:'The Alhambra ___ built by the Nasrid kings.', op:['was','is','were','has'], ok:0, ex:'Past passive.'},
+  {q:'The tickets ___ sold in one hour.', op:['were','was','are being','is'], ok:0, ex:'Plural pasado.'},
+  {q:'Guernica was painted ___ Picasso.', op:['by','for','of','with'], ok:0, ex:'Agente: by.'},
+  {q:'La pasiva se forma con be + …', op:['participio','infinitivo','-ing','presente'], ok:0, ex:'Past participle.'},
+  {q:'The woman ___ lives next door is a nurse.', op:['who','which','where','whose'], ok:0, ex:'Persona.'},
+  {q:'The phone ___ I bought is broken.', op:['which','who','where','whose'], ok:0, ex:'Cosa.'},
+  {q:'This is the town ___ I was born.', op:['where','which','who','whose'], ok:0, ex:'Lugar.'},
+  {q:"That's the boy ___ father is a firefighter.", op:['whose','who','which','where'], ok:0, ex:'Posesión.'},
+  {q:'«That» puede usarse para…', op:['Personas y cosas','Solo lugares','Solo posesión','Solo personas'], ok:0, ex:'Informal.'},
+  {q:'English ___ spoken all over the world.', op:['is','are','was been','be'], ok:0, ex:'Is spoken.'},
+  {q:'Picasso, ___ was born in Málaga, …', op:['who','which','where','whose'], ok:0, ex:'Persona.'}
+]};
+
+/* ===================== SOCIAL · CLASE 19 ===================== */
+TEMAS['social-economia-trabajo'] = { ambito:'social', area:'Economía', clase:19, titulo:'Economía y mundo laboral: dinero, bancos, inflación, paro, impuestos, el contrato y la nómina',
+  intro:'Economía para la vida diaria: cómo funcionan el dinero y los bancos, qué es la inflación, por qué pagamos impuestos, y lo básico del trabajo: el contrato, la nómina y tus derechos.',
+  apartados:[
+    {h:'1. Necesidades, recursos y agentes económicos', html:`
+      <ul><li>La <b>economía</b> estudia cómo usamos unos <b>recursos escasos</b> para cubrir <b>necesidades</b> que son ilimitadas (comida, vivienda, ocio…). Como no podemos tenerlo todo, hay que <b>elegir</b>.</li>
+      <li><b>Agentes económicos</b>: las <b>familias</b> (consumen y aportan trabajo), las <b>empresas</b> (producen bienes y servicios) y el <b>Estado</b> (cobra impuestos y ofrece servicios públicos).</li>
+      <li><b>Sectores</b>: primario (agricultura, pesca), secundario (industria, construcción), terciario (servicios: turismo, comercio, sanidad).</li></ul>`},
+    {h:'2. El dinero, los bancos y la inflación', html:`
+      <ul><li>El <b>dinero</b> sirve para comprar, para medir el valor de las cosas y para ahorrar.</li>
+      <li>Los <b>bancos</b> guardan el dinero (cuentas), prestan dinero (<b>préstamos e hipotecas</b>, cobrando <b>intereses</b>) y ofrecen tarjetas, transferencias, Bizum…</li>
+      <li>La <b>inflación</b> es la subida general de los precios. Se mide con el <b>IPC</b> (índice de precios de consumo). Si los precios suben un 3 % y tu sueldo no, puedes comprar menos.</li></ul>
+      <p class="ojo">Cuidado con los préstamos rápidos y las tarjetas «revolving»: los intereses pueden ser altísimos. Lee siempre la <b>TAE</b>.</p>`},
+    {h:'3. El paro y los impuestos', html:`
+      <ul><li><b>Población activa</b>: personas de 16 años o más que trabajan (<b>ocupadas</b>) o buscan trabajo (<b>paradas</b>).</li>
+      <li><b>Tasa de paro</b> = parados : población activa · 100. Andalucía tiene una de las tasas más altas de España, sobre todo entre los jóvenes.</li>
+      <li><b>Impuestos</b>: el dinero que pagamos al Estado para financiar <b>servicios públicos</b> (sanidad, educación, pensiones, carreteras). <b>Directos</b>: según lo que ganas (<b>IRPF</b>). <b>Indirectos</b>: al comprar (<b>IVA</b>, general del 21 %).</li></ul>`},
+    {h:'4. El contrato de trabajo', html:`
+      <p>Acuerdo entre el <b>trabajador</b> y el <b>empresario</b>. Debe indicar: puesto, jornada, horario, salario, duración y periodo de prueba.</p>
+      <ul><li><b>Indefinido</b> (sin fecha de fin), <b>temporal</b> (por una causa concreta), <b>fijo discontinuo</b> (trabajos de temporada, como el turismo o la aceituna), <b>formativo</b> (para jóvenes que se forman).</li>
+      <li>Jornada máxima: <b>40 horas</b> semanales de media; mínimo 12 horas de descanso entre jornadas; <b>30 días naturales</b> de vacaciones al año.</li>
+      <li>El <b>Salario Mínimo Interprofesional (SMI)</b>: lo mínimo que se puede cobrar por ley.</li></ul>`},
+    {h:'5. La nómina y tus derechos', html:`
+      <p>La <b>nómina</b> es el documento que recibes cada mes con tu sueldo:</p>
+      <ul><li><b>Devengos</b>: lo que ganas (salario base, pagas extra, pluses).</li>
+      <li><b>Deducciones</b>: lo que te descuentan: <b>Seguridad Social</b> (para sanidad, paro y pensión) e <b>IRPF</b>.</li>
+      <li><b>Líquido a percibir</b> = devengos − deducciones: lo que llega a tu cuenta.</li></ul>
+      <p><b>Derechos</b>: salario justo, descanso, igualdad y no discriminación, seguridad y salud, afiliarte a un <b>sindicato</b> y hacer <b>huelga</b>. Si tienes un problema, puedes acudir a un sindicato o a la Inspección de Trabajo.</p>
+      <p class="ej">Comprueba en tu <b>vida laboral</b> (Seguridad Social) que te han dado de alta: trabajar «en negro» te deja sin paro, sin baja y sin cotizar para tu pensión.</p>`}
+  ], juego:'social-economia-trabajo' };
+JUEGOS['social-economia-trabajo'] = { ambito:'social', titulo:'Economía y mundo laboral', preguntas:[
+  {q:'La economía estudia cómo usar recursos…', op:['Escasos para necesidades ilimitadas','Infinitos','Que no existen','Solo del Estado'], ok:0, ex:'Hay que elegir.'},
+  {q:'¿Cuál es un agente económico?', op:['Las familias','Los ríos','Los planetas','Los idiomas'], ok:0, ex:'Familias, empresas y Estado.'},
+  {q:'El turismo pertenece al sector…', op:['Terciario','Primario','Secundario','Cuaternario'], ok:0, ex:'Servicios.'},
+  {q:'La subida general de los precios se llama…', op:['Inflación','Deflación','Paro','IVA'], ok:0, ex:'Inflación.'},
+  {q:'La inflación se mide con el…', op:['IPC','IVA','IRPF','SMI'], ok:0, ex:'Índice de precios de consumo.'},
+  {q:'Lo que cobra un banco por prestar dinero son los…', op:['Intereses','Impuestos','Salarios','Devengos'], ok:0, ex:'Intereses.'},
+  {q:'La tasa de paro se calcula sobre…', op:['La población activa','Toda la población','Los jubilados','Los niños'], ok:0, ex:'Parados / activos.'},
+  {q:'El IVA es un impuesto…', op:['Indirecto (al comprar)','Directo (sobre el sueldo)','Voluntario','Solo de empresas'], ok:0, ex:'21 % general.'},
+  {q:'El IRPF es un impuesto…', op:['Directo, sobre lo que ganas','Indirecto','Sobre la gasolina','Solo de turistas'], ok:0, ex:'Renta.'},
+  {q:'Los impuestos sirven para pagar…', op:['Servicios públicos','Solo el sueldo del rey','Bancos privados','Nada'], ok:0, ex:'Sanidad, educación…'},
+  {q:'Un contrato sin fecha de fin es…', op:['Indefinido','Temporal','Formativo','En prácticas'], ok:0, ex:'Indefinido.'},
+  {q:'La jornada máxima legal es de…', op:['40 horas semanales','60 horas','30 horas','48 horas diarias'], ok:0, ex:'De media.'},
+  {q:'Las vacaciones mínimas al año son…', op:['30 días naturales','15 días','7 días','No hay'], ok:0, ex:'Estatuto de los Trabajadores.'},
+  {q:'Lo mínimo que se puede cobrar por ley es el…', op:['SMI','IPC','IVA','IRPF'], ok:0, ex:'Salario Mínimo Interprofesional.'},
+  {q:'En la nómina, lo que te descuentan son las…', op:['Deducciones','Devengos','Pagas extra','Pluses'], ok:0, ex:'SS e IRPF.'},
+  {q:'Lo que llega a tu cuenta es el…', op:['Líquido a percibir','Salario bruto','Devengo total','IPC'], ok:0, ex:'Neto.'},
+  {q:'Trabajar «en negro» significa…', op:['Sin estar dado de alta en la Seguridad Social','De noche','Con uniforme negro','En una mina'], ok:0, ex:'Sin derechos.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 19 ===================== */
 TEMAS['lengua-literatura-4'] = { ambito:'comunicacion', area:'Lengua', clase:19, titulo:'Literatura IV: el siglo XX y la actualidad; las autoras',
   intro:'De Machado y Lorca a la literatura de hoy: generaciones, poetas andaluces, novelistas y las escritoras que durante mucho tiempo quedaron en la sombra.',

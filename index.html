@@ -666,7 +666,7 @@ const AMBITOS = [
         {n:10, s:'2026-12-07', ta:'lengua-lexico', tb:'ingles-email-informal', a:'Léxico: formación de palabras; sinónimos, antónimos, polisemia, campo semántico', b:'El email informal de 50-70 palabras'},
         {n:11, s:'2026-12-14', ta:'lengua-ortografia-2', tb:'ingles-repaso-trimestre', a:'Ortografía II: b/v, g/j, h, ll/y y puntuación; repaso del trimestre', b:'Repaso del trimestre'},
         {n:12, s:'2027-01-11', ta:'lengua-textos-2', tb:'ingles-comparatives', a:'Tipos de texto II: exposición y argumentación; la noticia y el artículo de opinión', b:'Comparativos y superlativos'},
-        {n:13, s:'2027-01-18', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
+        {n:13, s:'2027-01-18', ta:'lengua-oracion-1', tb:'ingles-futuro', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
         {n:14, s:'2027-01-25', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
         {n:15, s:'2027-02-01', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
         {n:16, s:'2027-02-08', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
@@ -706,7 +706,7 @@ const AMBITOS = [
         {n:9, s:'2026-12-07', tt:'social-prehistoria', t:'Historia', a:'Prehistoria: Paleolítico, Neolítico, Edad de los Metales; Andalucía prehistórica'},
         {n:10, s:'2026-12-14', tt:'social-edad-antigua', t:'Historia', a:'Edad Antigua: Egipto, Grecia, Roma; Tartessos e Hispania romana; el arte griego y romano'},
         {n:11, s:'2027-01-11', tt:'social-edad-media', t:'Historia', a:'Edad Media: feudalismo, Al-Ándalus, reinos cristianos, románico, gótico y arte andalusí'},
-        {n:12, s:'2027-01-18', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
+        {n:12, s:'2027-01-18', tt:'social-edad-moderna', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
         {n:13, s:'2027-01-25', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
         {n:14, s:'2027-02-01', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
         {n:15, s:'2027-02-08', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
@@ -3897,6 +3897,165 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 13 ===================== */
+TEMAS['lengua-oracion-1'] = { ambito:'comunicacion', area:'Lengua', clase:13, titulo:'La oración I: sujeto y predicado, concordancia y sintagmas',
+  intro:'Empezamos con la sintaxis: cómo se organizan las palabras en una oración. Aprendemos a encontrar el sujeto y el predicado y a reconocer los sintagmas.',
+  apartados:[
+    {h:'1. Enunciado, oración y frase', html:`
+      <p>Un <b>enunciado</b> es un mensaje con sentido completo, entre dos pausas. Puede ser:</p>
+      <ul><li><b>Oración</b>: tiene un <b>verbo conjugado</b>. «Mi hermana trabaja en Marbella.»</li>
+      <li><b>Frase</b>: no tiene verbo conjugado. «¡Buenos días!», «Prohibido fumar».</li></ul>
+      <p class="ojo">Primer paso para analizar: busca el <b>verbo</b>. Sin verbo, no hay oración.</p>`},
+    {h:'2. Sujeto y predicado', html:`
+      <ul><li>El <b>sujeto</b> es quien realiza la acción o de quien se dice algo.</li>
+      <li>El <b>predicado</b> es lo que se dice del sujeto. Siempre contiene el verbo.</li></ul>
+      <p class="ej"><u>Los alumnos de la escuela</u> (sujeto) <u>preparan la prueba libre</u> (predicado).</p>
+      <p><b>Truco para encontrar el sujeto</b>: cambia el verbo de singular a plural (o al revés). La parte que también cambia es el sujeto: <i>El alumno prepara → Los alumnos preparan</i>.</p>
+      <p>El sujeto puede ir al final («Me gusta <b>el chocolate</b>») o no aparecer: <b>sujeto omitido o elíptico</b> («Vamos al cine» → sujeto: nosotros).</p>
+      <details><summary>Practica: ¿cuál es el sujeto en «Me encantan las playas de Nerja»?</summary><p><b>Las playas de Nerja</b> (encantan concuerda con playas, en plural).</p></details>`},
+    {h:'3. La concordancia', html:`
+      <p>El sujeto y el verbo deben coincidir en <b>número</b> (singular / plural) y <b>persona</b> (1.ª, 2.ª, 3.ª). El sustantivo, el determinante y el adjetivo coinciden en <b>género y número</b>.</p>
+      <p class="ej">✗ «La gente <b>vinieron</b> tarde» → ✓ «La gente <b>vino</b> tarde» (gente es singular).<br>✗ «<b>Hubieron</b> muchos problemas» → ✓ «<b>Hubo</b> muchos problemas» (haber, en este uso, siempre en singular).</p>`},
+    {h:'4. Los sintagmas', html:`
+      <p>Un <b>sintagma</b> es un grupo de palabras que funciona junto alrededor de una palabra principal (el <b>núcleo</b>).</p>
+      <div class="tabla"><table><tr><th>Sintagma</th><th>Núcleo</th><th>Ejemplo</th></tr>
+      <tr><td>Nominal (SN)</td><td>Sustantivo o pronombre</td><td><i>las <b>playas</b> de Málaga</i></td></tr>
+      <tr><td>Verbal (SV)</td><td>Verbo</td><td><i><b>estudia</b> mucho</i></td></tr>
+      <tr><td>Adjetival (SAdj)</td><td>Adjetivo</td><td><i>muy <b>contento</b></i></td></tr>
+      <tr><td>Adverbial (SAdv)</td><td>Adverbio</td><td><i>bastante <b>lejos</b></i></td></tr>
+      <tr><td>Preposicional (SPrep)</td><td>Empieza por preposición</td><td><i><b>de</b> Málaga</i>, <i><b>con</b> sus amigos</i></td></tr></table></div>
+      <p class="ojo">El sujeto es siempre un <b>sintagma nominal</b>. El predicado es un <b>sintagma verbal</b>.</p>`},
+    {h:'5. Analizar paso a paso', html:`
+      <ol><li>Busca el <b>verbo</b>.</li><li>Busca el <b>sujeto</b> (concordancia con el verbo).</li><li>Lo demás es el <b>predicado</b>.</li><li>Dentro de cada parte, señala el <b>núcleo</b> y los sintagmas.</li></ol>
+      <p class="ej">«<b>Mi prima</b> <b>trabaja</b> en un hotel de Torremolinos.»<br>Verbo: trabaja · Sujeto (SN): mi prima (núcleo: prima) · Predicado (SV): trabaja en un hotel de Torremolinos.</p>
+      <details><summary>Practica: analiza «Los turistas visitan la Alhambra»</summary><p>Verbo: visitan · Sujeto: los turistas (núcleo: turistas) · Predicado: visitan la Alhambra.</p></details>`}
+  ], juego:'lengua-oracion-1' };
+TEMAS['lengua-oracion-1'].ficha = { ejercicios:[
+  {e:'Di si son oraciones o frases:', items:['a) ¡Qué calor!','b) Mañana llueve.','c) Silencio, por favor.','d) Mis amigos viven en Ronda.'], lineas:2, sol:'a) Frase · b) Oración · c) Frase · d) Oración'},
+  {e:'Subraya el sujeto y rodea el verbo:', items:['a) Los niños juegan en el parque.','b) Me gustan las películas de miedo.','c) Ayer llegó tu paquete.','d) Estudiamos todas las tardes.'], lineas:3, sol:'a) Los niños · b) las películas de miedo · c) tu paquete · d) Sujeto omitido: nosotros'},
+  {e:'Corrige los errores de concordancia:', items:['a) La gente están contentos.','b) Hubieron muchas personas.','c) Los chicos y la chica llegó tarde.'], lineas:3, sol:'a) La gente está contenta · b) Hubo muchas personas · c) llegaron'},
+  {e:'Di qué tipo de sintagma es:', items:['a) muy cansado','b) en la playa','c) el coche rojo','d) bastante cerca'], lineas:2, sol:'a) SAdj · b) SPrep · c) SN · d) SAdv'}
+]};
+
+TEMAS['ingles-futuro'] = { ambito:'comunicacion', area:'Inglés', clase:13, titulo:'The future: will and going to',
+  intro:'Para hablar del futuro: planes que ya tienes decididos (going to) y predicciones, promesas o decisiones del momento (will).',
+  apartados:[
+    {h:'1. Going to: planes e intenciones', html:`
+      <p><b>am / is / are + going to + verbo</b>: planes que ya hemos decidido.</p>
+      <p class="ej">I <b>am going to</b> study English this summer. She <b>is going to</b> look for a job. We <b>aren't going to</b> travel. <b>Are</b> you <b>going to</b> come?</p>
+      <p>También para predicciones con pruebas: <i>Look at the clouds! It <b>is going to</b> rain.</i></p>`},
+    {h:'2. Will: predicciones, promesas y decisiones rápidas', html:`
+      <p><b>will + verbo</b> (igual para todas las personas). Negativa: <b>won't</b>.</p>
+      <ul><li>Predicciones u opiniones sobre el futuro: <i>I think you <b>will</b> pass the exam.</i></li>
+      <li>Promesas: <i>I <b>will</b> help you.</i></li>
+      <li>Decisiones en el momento: <i>— It's cold. — I<b>'ll</b> close the window.</i></li></ul>
+      <p class="ej">In the future, people <b>will</b> use more electric cars. I <b>won't</b> forget your birthday.</p>`},
+    {h:'3. Will o going to', html:`
+      <div class="tabla"><table><tr><th>Going to</th><th>Will</th></tr>
+      <tr><td>Plan decidido antes</td><td>Decisión en el momento</td></tr>
+      <tr><td>Predicción con pruebas (lo estás viendo)</td><td>Predicción u opinión (I think…, probably)</td></tr>
+      <tr><td><i>I'm going to visit my aunt on Sunday.</i></td><td><i>I'll answer the phone!</i></td></tr></table></div>
+      <p>Expresiones de futuro: <i>tomorrow, next week, next year, in 2030, soon, tonight</i>.</p>`},
+    {h:'4. Present continuous para citas', html:`
+      <p>Para planes con hora y lugar ya fijados (citas, viajes reservados) también se usa el <b>present continuous</b>:</p>
+      <p class="ej">I <b>am meeting</b> my friends at 8 tonight. We <b>are flying</b> to London on Friday.</p>`},
+    {h:'5. Escribir sobre tus planes', html:`
+      <p>En la prueba te pueden pedir un email sobre tus planes (vacaciones, fin de semana, futuro).</p>
+      <p class="ej">Hi Marta,<br>Next summer I'm <b>going to</b> work in a hotel in Marbella. I'm <b>going to</b> save money because I want to study a course. I think it <b>will</b> be hard, but I <b>will</b> learn a lot. What are you <b>going to</b> do? Write soon!<br>Pablo</p>`}
+  ], juego:'ingles-futuro' };
+
+JUEGOS['lengua-oracion-1'] = { ambito:'comunicacion', titulo:'La oración I', preguntas:[
+  {q:'Una oración siempre tiene…', op:['Un verbo conjugado','Un adjetivo','Un sujeto escrito','Una coma'], ok:0, ex:'Sin verbo es una frase.'},
+  {q:'«¡Buenos días!» es…', op:['Una frase','Una oración','Un sintagma verbal','Un predicado'], ok:0, ex:'No tiene verbo.'},
+  {q:'El sujeto de «Los alumnos preparan la prueba» es…', op:['Los alumnos','preparan','la prueba','preparan la prueba'], ok:0, ex:'Concuerda con preparan.'},
+  {q:'El sujeto de «Me gustan las playas» es…', op:['las playas','me','gustan','No tiene'], ok:0, ex:'Gustan → playas.'},
+  {q:'En «Vamos al cine», el sujeto es…', op:['Omitido (nosotros)','al cine','vamos','cine'], ok:0, ex:'Sujeto elíptico.'},
+  {q:'Para encontrar el sujeto…', op:['Cambia el número del verbo y mira qué más cambia','Busca la primera palabra','Busca un adjetivo','Busca la coma'], ok:0, ex:'Prueba de concordancia.'},
+  {q:'El predicado contiene siempre…', op:['El verbo','El sujeto','Un adjetivo','Una preposición'], ok:0, ex:'Su núcleo es el verbo.'},
+  {q:'¿Cuál es correcta?', op:['La gente vino tarde','La gente vinieron tarde','La gente vinimos tarde','La gentes vino'], ok:0, ex:'Gente es singular.'},
+  {q:'¿Cuál es correcta?', op:['Hubo muchos problemas','Hubieron muchos problemas','Habían muchos problemas','Hubieran problemas'], ok:0, ex:'Haber impersonal en singular.'},
+  {q:'«Las playas de Málaga» es un sintagma…', op:['Nominal','Verbal','Adjetival','Adverbial'], ok:0, ex:'Núcleo: playas.'},
+  {q:'«Muy contento» es un sintagma…', op:['Adjetival','Nominal','Verbal','Preposicional'], ok:0, ex:'Núcleo: contento.'},
+  {q:'«En la playa» es un sintagma…', op:['Preposicional','Nominal','Adverbial','Verbal'], ok:0, ex:'Empieza por preposición.'},
+  {q:'«Bastante lejos» es un sintagma…', op:['Adverbial','Adjetival','Nominal','Verbal'], ok:0, ex:'Núcleo: lejos.'},
+  {q:'El núcleo del sujeto es un…', op:['Sustantivo o pronombre','Verbo','Adverbio','Adjetivo'], ok:0, ex:'Es un SN.'},
+  {q:'El núcleo de «mi prima de Sevilla» es…', op:['prima','mi','Sevilla','de'], ok:0, ex:'El sustantivo principal.'},
+  {q:'El sujeto y el verbo concuerdan en…', op:['Número y persona','Género y tiempo','Tiempo y modo','Género y persona'], ok:0, ex:'Número y persona.'},
+  {q:'En «Ayer llegó tu paquete», el sujeto es…', op:['tu paquete','ayer','llegó','No tiene'], ok:0, ex:'El sujeto puede ir detrás.'}
+]};
+JUEGOS['ingles-futuro'] = { ambito:'comunicacion', titulo:'Will and going to', preguntas:[
+  {q:'I ___ going to study tomorrow.', op:['am','is','are','will'], ok:0, ex:'I am going to.'},
+  {q:'She ___ going to look for a job.', op:['is','are','am','will'], ok:0, ex:'She is.'},
+  {q:'They ___ going to travel to Madrid.', op:['are','is','am','be'], ok:0, ex:'They are.'},
+  {q:'Negativa de «I will»:', op:["I won't","I willn't","I don't will","I not will"], ok:0, ex:'won’t = will not.'},
+  {q:'I think you ___ pass the exam.', op:['will','are going','going to','is going to'], ok:0, ex:'Predicción con I think: will.'},
+  {q:'Look at those clouds! It ___ rain.', op:['is going to','will to','goes to','is will'], ok:0, ex:'Predicción con pruebas.'},
+  {q:'— The phone is ringing. — I ___ answer it!', op:["'ll","am going to","going","will to"], ok:0, ex:'Decisión del momento.'},
+  {q:'Promesa: «Te ayudaré»', op:['I will help you','I am helping you','I helped you','I help you yesterday'], ok:0, ex:'Promesas con will.'},
+  {q:'Plan decidido: «Voy a visitar a mi tía el domingo»', op:["I'm going to visit my aunt on Sunday","I will visit yesterday","I visit my aunt last Sunday","I visited my aunt"], ok:0, ex:'Going to para planes.'},
+  {q:'___ you going to come to the party?', op:['Are','Will','Do','Is'], ok:0, ex:'Are you going to…?'},
+  {q:'Will he come? — Yes, he ___.', op:['will','does','is','goes'], ok:0, ex:'Respuesta corta.'},
+  {q:'«Will» con he/she lleva -s?', op:['No: he will','Sí: he wills','Solo en preguntas','Solo en negativa'], ok:0, ex:'Igual para todos.'},
+  {q:'«Next year» indica…', op:['Futuro','Pasado','Presente','Nada'], ok:0, ex:'El año que viene.'},
+  {q:'I ___ meeting my friends at 8 tonight (cita fijada).', op:['am','will','is','do'], ok:0, ex:'Present continuous para citas.'},
+  {q:'She ___ going to buy a car. (negativa)', op:["isn't","won't","doesn't","not"], ok:0, ex:'Isn’t going to.'},
+  {q:'In 2050 people ___ live on Mars? (predicción)', op:['will','are going','going to','is'], ok:0, ex:'Will people live…?'}
+]};
+
+/* ===================== SOCIAL · CLASE 12 ===================== */
+TEMAS['social-edad-moderna'] = { ambito:'social', area:'Historia', clase:12, titulo:'La Edad Moderna: Renacimiento, descubrimientos, los Austrias y el Barroco',
+  intro:'De 1492 a 1789: los grandes viajes, el descubrimiento de América desde puertos andaluces, el imperio de los Austrias y el arte de Velázquez y Murillo.',
+  apartados:[
+    {h:'1. La Edad Moderna y el Humanismo', html:`
+      <p>La <b>Edad Moderna</b> va desde <b>1492</b> (descubrimiento de América) hasta <b>1789</b> (Revolución francesa).</p>
+      <ul><li>Crecen las ciudades, el comercio y la <b>burguesía</b>.</li>
+      <li>Los reyes concentran el poder: <b>monarquías autoritarias</b> y después <b>absolutas</b>.</li>
+      <li>El <b>Humanismo</b>: el ser humano pasa al centro del interés (antes era Dios). Se recupera la cultura griega y romana. La <b>imprenta</b> (Gutenberg, s. XV) difunde los libros.</li>
+      <li>La <b>Reforma protestante</b> (Lutero, 1517) divide a los cristianos de Europa; la Iglesia católica responde con la <b>Contrarreforma</b>.</li></ul>`},
+    {h:'2. Los Reyes Católicos y los descubrimientos', html:`
+      <ul><li>Los <b>Reyes Católicos</b> unieron Castilla y Aragón, conquistaron Granada (1492) y expulsaron a los judíos (1492).</li>
+      <li>En <b>1492</b> Cristóbal <b>Colón</b> salió del <b>puerto de Palos</b> (Huelva) y llegó a América. Su viaje se preparó en el monasterio de La Rábida.</li>
+      <li>Después llegaron la vuelta al mundo de <b>Magallanes y Elcano</b> (salió de Sanlúcar de Barrameda, 1519-1522) y la conquista de los imperios azteca (Hernán Cortés) e inca (Pizarro).</li></ul>
+      <p class="ej"><b>Sevilla</b> tuvo el monopolio del comercio con América (Casa de Contratación, 1503): por su puerto entraban la plata y el oro. Fue una de las ciudades más ricas de Europa.</p>
+      <p class="ojo">La conquista tuvo consecuencias terribles para los pueblos indígenas: guerras, trabajos forzados y epidemias.</p>`},
+    {h:'3. Los Austrias', html:`
+      <div class="tabla"><table><tr><th>Etapa</th><th>Reyes</th><th>Qué pasó</th></tr>
+      <tr><td><b>Austrias mayores</b> (s. XVI)</td><td><b>Carlos I</b> y <b>Felipe II</b></td><td>El imperio más grande del mundo: «donde no se ponía el sol». Guerras en Europa. Felipe II: El Escorial, capital en Madrid.</td></tr>
+      <tr><td><b>Austrias menores</b> (s. XVII)</td><td>Felipe III, Felipe IV y Carlos II</td><td>Crisis: guerras, pestes, hambre. Expulsión de los moriscos (1609). Gobiernan los validos.</td></tr></table></div>
+      <p>Al morir Carlos II sin hijos (1700) llegó la <b>Guerra de Sucesión</b>, y en el s. XVIII reinaron los <b>Borbones</b>.</p>`},
+    {h:'4. El arte del Renacimiento', html:`
+      <p>Nace en <b>Italia</b> (s. XV-XVI) e imita a los griegos y romanos: equilibrio, proporción, <b>perspectiva</b> y el cuerpo humano.</p>
+      <ul><li>Artistas: <b>Leonardo da Vinci</b> (<i>La Gioconda</i>), <b>Miguel Ángel</b> (Capilla Sixtina, <i>David</i>), <b>Rafael</b>.</li>
+      <li>En Andalucía: la <b>Catedral de Granada</b>, el <b>Palacio de Carlos V</b> (Alhambra) y las ciudades de <b>Úbeda y Baeza</b> (Jaén), Patrimonio de la Humanidad.</li></ul>`},
+    {h:'5. El arte del Barroco', html:`
+      <p>En el <b>s. XVII</b>: movimiento, contrastes de <b>luz y sombra</b> (claroscuro), mucho dramatismo y decoración. La Iglesia lo usó para emocionar a los fieles.</p>
+      <ul><li><b>Velázquez</b> (Sevilla, 1599): pintor de la corte de Felipe IV, <i>Las Meninas</i>, <i>La rendición de Breda</i>.</li>
+      <li><b>Murillo</b> (Sevilla): vírgenes y niños, <i>Inmaculadas</i>.</li>
+      <li><b>Zurbarán</b>: santos y monjes. Escultura de imaginería religiosa: los <b>pasos de Semana Santa</b> (Martínez Montañés, Pedro de Mena en Málaga).</li>
+      <li>Arquitectura: retablos dorados, iglesias muy decoradas.</li></ul>`}
+  ], juego:'social-edad-moderna' };
+JUEGOS['social-edad-moderna'] = { ambito:'social', titulo:'La Edad Moderna', preguntas:[
+  {q:'La Edad Moderna va de…', op:['1492 a 1789','476 a 1492','1789 a 1914','711 a 1492'], ok:0, ex:'De América a la Revolución francesa.'},
+  {q:'El Humanismo pone en el centro…', op:['Al ser humano','A Dios','Al rey','A la naturaleza'], ok:0, ex:'Antropocentrismo.'},
+  {q:'¿Quién inventó la imprenta moderna?', op:['Gutenberg','Colón','Lutero','Leonardo'], ok:0, ex:'S. XV.'},
+  {q:'La Reforma protestante la inició…', op:['Lutero','Felipe II','Velázquez','Colón'], ok:0, ex:'En 1517.'},
+  {q:'Colón salió en 1492 del puerto de…', op:['Palos (Huelva)','Cádiz','Málaga','Barcelona'], ok:0, ex:'Palos de la Frontera.'},
+  {q:'La primera vuelta al mundo la completó…', op:['Elcano','Colón','Cortés','Pizarro'], ok:0, ex:'Salió de Sanlúcar.'},
+  {q:'¿Qué ciudad tuvo el monopolio del comercio con América?', op:['Sevilla','Madrid','Málaga','Toledo'], ok:0, ex:'Casa de Contratación.'},
+  {q:'Hernán Cortés conquistó el imperio…', op:['Azteca','Inca','Romano','Maya'], ok:0, ex:'México.'},
+  {q:'Los Austrias mayores fueron…', op:['Carlos I y Felipe II','Felipe III y Felipe IV','Isabel y Fernando','Carlos II y Felipe V'], ok:0, ex:'S. XVI.'},
+  {q:'«Un imperio donde no se ponía el sol» se refiere a…', op:['Felipe II','Carlos II','Abderramán III','Augusto'], ok:0, ex:'Por su tamaño.'},
+  {q:'El siglo XVII en España fue una época de…', op:['Crisis','Gran riqueza','Paz total','Revolución industrial'], ok:0, ex:'Austrias menores.'},
+  {q:'Tras Carlos II reinó la dinastía…', op:['Borbón','Austria','Trastámara','Omeya'], ok:0, ex:'Tras la Guerra de Sucesión.'},
+  {q:'El Renacimiento nació en…', op:['Italia','España','Francia','Inglaterra'], ok:0, ex:'Florencia, Roma…'},
+  {q:'La Gioconda la pintó…', op:['Leonardo da Vinci','Velázquez','Murillo','Goya'], ok:0, ex:'Renacimiento.'},
+  {q:'Úbeda y Baeza son famosas por su arte…', op:['Renacentista','Gótico','Andalusí','Romano'], ok:0, ex:'Patrimonio de la Humanidad.'},
+  {q:'El claroscuro y el dramatismo son del…', op:['Barroco','Renacimiento','Románico','Gótico'], ok:0, ex:'S. XVII.'},
+  {q:'Las Meninas las pintó…', op:['Velázquez','Murillo','Zurbarán','Goya'], ok:0, ex:'Sevillano, pintor de Felipe IV.'},
+  {q:'Murillo nació en…', op:['Sevilla','Málaga','Madrid','Granada'], ok:0, ex:'Barroco sevillano.'},
+  {q:'Los pasos de Semana Santa son ejemplo de…', op:['Imaginería barroca','Pintura gótica','Arte romano','Arte andalusí'], ok:0, ex:'Escultura religiosa.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 12 ===================== */
 TEMAS['lengua-textos-2'] = { ambito:'comunicacion', area:'Lengua', clase:12, titulo:'Tipos de texto II: exposición, argumentación, la noticia y el artículo de opinión',
   intro:'En la prueba suele aparecer un texto periodístico o expositivo. Aprendemos a reconocer si un texto informa, explica u opina, y cómo están organizados la noticia y el artículo de opinión.',

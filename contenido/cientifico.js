@@ -25,7 +25,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:10, s:'2026-12-07', ta:'mat-algebra-1', tb:'cie-evolucion-materia', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
         {n:11, s:'2026-12-14', ta:'mat-algebra-2', tb:'cie-materiales-agua', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
         {n:12, s:'2027-01-11', ta:'mat-geometria-1', tb:'cie-agua-ecosistemas', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
-        {n:13, s:'2027-01-18', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
+        {n:13, s:'2027-01-18', ta:'mat-geometria-2', tb:'cie-recursos-impacto', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
         {n:14, s:'2027-01-25', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
         {n:15, s:'2027-02-01', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
         {n:16, s:'2027-02-08', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
@@ -1562,4 +1562,116 @@ JUEGOS['cie-agua-ecosistemas'] = { ambito:'cientifico', titulo:'Usos del agua y 
   {q:'El único desierto de Europa está en…', op:['Tabernas (Almería)','Doñana','Sierra Nevada','Ronda'], ok:0, ex:'Tabernas.'},
   {q:'La dehesa es un ecosistema…', op:['Humanizado, para el ganado','De alta montaña','Marino','Desértico'], ok:0, ex:'Encinar aclarado.'},
   {q:'En la laguna de Fuente de Piedra destacan los…', op:['Flamencos','Linces','Osos','Delfines'], ok:0, ex:'Málaga.'}
+]};
+
+/* ===================== CLASE 13 ===================== */
+TEMAS['mat-geometria-2'] = { ambito:'cientifico', area:'Matemáticas', clase:13, titulo:'Geometría II: cuerpos geométricos, volumen y capacidad',
+  intro:'Los objetos tienen tres dimensiones. Aprendemos a reconocer los cuerpos geométricos y a calcular cuánto ocupan (volumen) y cuánto cabe en ellos (capacidad).',
+  apartados:[
+    {h:'1. Cuerpos geométricos', html:`
+      <ul><li><b>Poliedros</b>: tienen caras planas (polígonos). <b>Prismas</b> (dos bases iguales: un tetrabrik, una caja), <b>pirámides</b> (una base y caras triangulares que se juntan en un vértice), el <b>cubo</b>.</li>
+      <li><b>Cuerpos redondos</b>: tienen superficies curvas. <b>Cilindro</b> (una lata), <b>cono</b> (un cucurucho), <b>esfera</b> (una pelota).</li></ul>
+      <p>Elementos de un poliedro: <b>caras</b>, <b>aristas</b> (donde se juntan dos caras) y <b>vértices</b> (esquinas). Un cubo tiene 6 caras, 12 aristas y 8 vértices.</p>`},
+    {h:'2. Unidades de volumen y capacidad', html:`
+      <ul><li>El <b>volumen</b> es el espacio que ocupa un cuerpo. Se mide en unidades <b>cúbicas</b>: m³, dm³, cm³. Cada paso multiplica o divide por <b>1.000</b>.</li>
+      <li>La <b>capacidad</b> es lo que cabe dentro. Se mide en <b>litros</b> (L), mL…</li></ul>
+      <p style="font-size:1.1em;text-align:center"><b>1 dm³ = 1 L · 1 cm³ = 1 mL · 1 m³ = 1.000 L</b></p>
+      <p class="ej">Una piscina de 30 m³ tiene 30.000 litros de agua.</p>`},
+    {h:'3. Volumen de prismas y cilindros', html:`
+      <p>Para prismas y cilindros: <b>V = área de la base · altura</b>.</p>
+      <div class="tabla"><table><tr><th>Cuerpo</th><th>Volumen</th></tr>
+      <tr><td>Cubo de arista a</td><td>V = a³</td></tr>
+      <tr><td>Ortoedro (caja)</td><td>V = largo · ancho · alto</td></tr>
+      <tr><td>Cilindro</td><td>V = π · r² · h</td></tr></table></div>
+      <p class="ej">Una caja de 30 × 20 × 10 cm: V = 6.000 cm³ = 6 dm³ = <b>6 litros</b>.</p>
+      <p class="ej">Una lata de radio 3 cm y altura 12 cm: V = 3,14 · 9 · 12 ≈ <b>339 cm³</b> (unos 33 cL).</p>`},
+    {h:'4. Volumen de pirámides, conos y esferas', html:`
+      <div class="tabla"><table><tr><th>Cuerpo</th><th>Volumen</th></tr>
+      <tr><td>Pirámide</td><td>V = (área de la base · altura) / 3</td></tr>
+      <tr><td>Cono</td><td>V = (π · r² · h) / 3</td></tr>
+      <tr><td>Esfera</td><td>V = (4/3) · π · r³</td></tr></table></div>
+      <p class="ojo">La pirámide y el cono ocupan la <b>tercera parte</b> que el prisma o el cilindro con la misma base y altura.</p>
+      <details><summary>Practica: volumen de un cono de radio 3 cm y altura 10 cm</summary><p>(3,14 · 9 · 10) / 3 = <b>94,2 cm³</b></p></details>`},
+    {h:'5. Problemas de volumen y capacidad', html:`
+      <p class="ej">Un depósito de agua con forma de ortoedro mide 2 m × 1,5 m × 1 m. ¿Cuántos litros caben? V = 3 m³ = <b>3.000 L</b>. Si una familia gasta 150 L al día, le dura 3.000 : 150 = <b>20 días</b>.</p>
+      <p class="ej">¿Cuántos vasos de 250 mL se llenan con una botella de 1,5 L? 1.500 : 250 = <b>6 vasos</b>.</p>
+      <p class="ojo">Antes de operar, pon todas las medidas en la <b>misma unidad</b>.</p>`}
+  ], juego:'mat-geometria-2' };
+TEMAS['mat-geometria-2'].ficha = { ejercicios:[
+  {e:'Completa:', items:['a) 2 m³ = ___ L','b) 500 cm³ = ___ mL = ___ L','c) 3,5 L = ___ dm³'], lineas:2, sol:'a) 2.000 L · b) 500 mL = 0,5 L · c) 3,5 dm³'},
+  {e:'Calcula el volumen:', items:['a) Cubo de 4 cm de arista','b) Caja de 20 × 10 × 5 cm','c) Cilindro de radio 2 cm y altura 10 cm'], lineas:4, sol:'a) 64 cm³ · b) 1.000 cm³ = 1 L · c) 125,6 cm³'},
+  {e:'Una piscina mide 8 m × 4 m × 1,5 m. ¿Cuántos litros de agua caben? Si el agua cuesta 2 € el m³, ¿cuánto cuesta llenarla?', items:[], lineas:4, sol:'48 m³ = 48.000 L; 96 €'}
+]};
+
+TEMAS['cie-recursos-impacto'] = { ambito:'cientifico', area:'Ciencias', clase:13, titulo:'Recursos naturales e impacto ambiental',
+  intro:'Todo lo que usamos sale de la naturaleza. Vemos qué recursos son renovables y cuáles se agotan, y qué impactos causa la actividad humana en el medio ambiente.',
+  apartados:[
+    {h:'1. Los recursos naturales', html:`
+      <p>Un <b>recurso natural</b> es todo lo que obtenemos de la naturaleza para vivir: agua, alimentos, madera, minerales, energía.</p>
+      <ul><li><b>Renovables</b>: se regeneran si no los gastamos más rápido de lo que se reponen: agua, bosques, pesca, sol, viento.</li>
+      <li><b>No renovables</b>: existen en cantidad limitada y se agotan: <b>petróleo</b>, <b>gas natural</b>, <b>carbón</b> (combustibles fósiles), <b>uranio</b>, minerales.</li></ul>
+      <p class="ojo">Un recurso renovable también se puede agotar si se sobreexplota: la pesca excesiva o los acuíferos que se secan.</p>`},
+    {h:'2. Las fuentes de energía', html:`
+      <div class="tabla"><table><tr><th>Renovables</th><th>No renovables</th></tr>
+      <tr><td><b>Solar</b> (placas fotovoltaicas, como las de Andalucía), <b>eólica</b> (aerogeneradores en Tarifa), <b>hidráulica</b> (embalses), <b>biomasa</b> (restos de poda, orujillo de aceituna), <b>geotérmica</b></td><td><b>Petróleo</b>, <b>carbón</b>, <b>gas natural</b> y <b>nuclear</b> (uranio)</td></tr>
+      <tr><td>Limpias, no se agotan; dependen del tiempo (sol, viento)</td><td>Contaminan (CO₂) o generan residuos peligrosos; se agotan</td></tr></table></div>`},
+    {h:'3. Impactos ambientales', html:`
+      <p>Un <b>impacto ambiental</b> es un cambio que la actividad humana produce en el medio ambiente.</p>
+      <ul><li><b>Deforestación</b> y pérdida de suelo (erosión, desertificación: muy importante en Almería y Murcia).</li>
+      <li><b>Pérdida de biodiversidad</b>: especies en peligro como el lince ibérico.</li>
+      <li><b>Contaminación</b> del aire, el agua y el suelo.</li>
+      <li><b>Sobreexplotación</b> de acuíferos (Doñana) y de la pesca.</li>
+      <li><b>Urbanización</b> excesiva de la costa.</li></ul>`},
+    {h:'4. El cambio climático', html:`
+      <p>Algunos gases (CO₂, metano) retienen el calor en la atmósfera: es el <b>efecto invernadero</b>. Es natural y necesario, pero al quemar combustibles fósiles hemos aumentado mucho estos gases y la Tierra se está calentando: <b>cambio climático</b>.</p>
+      <p>Consecuencias: más olas de calor y sequías, subida del nivel del mar, incendios, lluvias torrenciales (DANA).</p>
+      <p class="ej">Andalucía es una de las zonas de Europa más afectadas: veranos más largos y calurosos y menos agua en los embalses.</p>`},
+    {h:'5. ¿Qué podemos hacer?', html:`
+      <ul><li><b>Ahorrar energía</b>: apagar luces, bombillas LED, electrodomésticos eficientes (etiqueta A).</li>
+      <li><b>Moverse</b> en transporte público, bici o andando.</li>
+      <li><b>Ahorrar agua</b> y <b>reciclar</b> (las tres erres).</li>
+      <li>Consumir productos <b>locales y de temporada</b>.</li>
+      <li>Apostar por las <b>energías renovables</b>.</li></ul>
+      <p>El <b>desarrollo sostenible</b> es satisfacer nuestras necesidades sin poner en peligro las de las generaciones futuras.</p>`}
+  ], juego:'cie-recursos-impacto' };
+
+JUEGOS['mat-geometria-2'] = { ambito:'cientifico', titulo:'Geometría II: volumen y capacidad', preguntas:[
+  {q:'Una lata de refresco tiene forma de…', op:['Cilindro','Cono','Esfera','Pirámide'], ok:0, ex:'Cuerpo redondo.'},
+  {q:'Un cucurucho tiene forma de…', op:['Cono','Cilindro','Prisma','Cubo'], ok:0, ex:'Cono.'},
+  {q:'¿Cuántas caras tiene un cubo?', op:['6','8','12','4'], ok:0, ex:'6 cuadrados.'},
+  {q:'¿Cuántas aristas tiene un cubo?', op:['12','6','8','10'], ok:0, ex:'12.'},
+  {q:'¿Cuántos vértices tiene un cubo?', op:['8','6','12','4'], ok:0, ex:'8 esquinas.'},
+  {q:'El volumen se mide en…', op:['m³','m²','m','kg'], ok:0, ex:'Unidades cúbicas.'},
+  {q:'1 dm³ equivale a…', op:['1 L','1 mL','10 L','100 L'], ok:0, ex:'Muy útil.'},
+  {q:'1 m³ equivale a…', op:['1.000 L','100 L','10 L','10.000 L'], ok:0, ex:'1.000 litros.'},
+  {q:'1 cm³ equivale a…', op:['1 mL','1 L','1 cL','10 mL'], ok:0, ex:'1 mililitro.'},
+  {q:'Volumen de un cubo de 3 cm de arista:', op:['27 cm³','9 cm³','18 cm³','12 cm³'], ok:0, ex:'3 · 3 · 3.'},
+  {q:'Volumen de una caja de 30 × 20 × 10 cm:', op:['6.000 cm³','600 cm³','60 cm³','60.000 cm³'], ok:0, ex:'= 6 litros.'},
+  {q:'Volumen del cilindro:', op:['π · r² · h','2 · π · r','π · r²','(π · r² · h) / 3'], ok:0, ex:'Base por altura.'},
+  {q:'El volumen del cono es… el del cilindro con la misma base y altura.', op:['La tercera parte','La mitad','El doble','Igual'], ok:0, ex:'Dividido entre 3.'},
+  {q:'Fórmula del volumen de la esfera:', op:['(4/3) · π · r³','π · r²','4 · π · r²','2 · π · r'], ok:0, ex:'(4/3)πr³.'},
+  {q:'Un depósito de 3 m³ tiene…', op:['3.000 L','300 L','30 L','30.000 L'], ok:0, ex:'× 1.000.'},
+  {q:'¿Cuántos vasos de 250 mL llenas con 1,5 L?', op:['6','4','5','15'], ok:0, ex:'1.500 : 250.'},
+  {q:'Una piscina de 8 × 4 × 1,5 m tiene…', op:['48 m³','13,5 m³','32 m³','480 m³'], ok:0, ex:'8 · 4 · 1,5.'},
+  {q:'Antes de calcular un volumen hay que…', op:['Poner todo en la misma unidad','Sumar las medidas','Dividir entre 3','Multiplicar por π siempre'], ok:0, ex:'Mismas unidades.'}
+]};
+JUEGOS['cie-recursos-impacto'] = { ambito:'cientifico', titulo:'Recursos naturales e impacto ambiental', preguntas:[
+  {q:'¿Cuál es un recurso renovable?', op:['El viento','El petróleo','El carbón','El uranio'], ok:0, ex:'No se agota.'},
+  {q:'¿Cuál es un recurso no renovable?', op:['El gas natural','El sol','El agua','La madera'], ok:0, ex:'Combustible fósil.'},
+  {q:'Petróleo, carbón y gas son…', op:['Combustibles fósiles','Energías renovables','Minerales metálicos','Biomasa'], ok:0, ex:'Se formaron hace millones de años.'},
+  {q:'Los aerogeneradores producen energía…', op:['Eólica','Solar','Hidráulica','Nuclear'], ok:0, ex:'Del viento.'},
+  {q:'Las placas fotovoltaicas producen energía…', op:['Solar','Eólica','Geotérmica','Nuclear'], ok:0, ex:'Del sol.'},
+  {q:'La energía de los embalses es…', op:['Hidráulica','Eólica','Biomasa','Fósil'], ok:0, ex:'Del agua.'},
+  {q:'El orujillo de aceituna se usa como…', op:['Biomasa','Petróleo','Uranio','Energía eólica'], ok:0, ex:'Restos orgánicos.'},
+  {q:'La energía nuclear usa…', op:['Uranio','Viento','Carbón','Agua'], ok:0, ex:'Genera residuos radiactivos.'},
+  {q:'Un inconveniente de la energía solar es que…', op:['Depende del tiempo y de la hora','Contamina mucho','Se agota','Produce CO₂'], ok:0, ex:'De noche no hay sol.'},
+  {q:'La pérdida de suelo fértil en zonas secas se llama…', op:['Desertificación','Reforestación','Reciclaje','Erosión marina'], ok:0, ex:'Muy importante en el sureste.'},
+  {q:'Un animal en peligro de extinción en Andalucía es el…', op:['Lince ibérico','Conejo','Gorrión','Jabalí'], ok:0, ex:'Lince.'},
+  {q:'El efecto invernadero lo causan gases como el…', op:['CO₂','Oxígeno','Nitrógeno','Helio'], ok:0, ex:'Y el metano.'},
+  {q:'El cambio climático se debe sobre todo a…', op:['Quemar combustibles fósiles','Las mareas','Los volcanes','La Luna'], ok:0, ex:'Más CO₂.'},
+  {q:'Una consecuencia del cambio climático es…', op:['Más sequías y olas de calor','Más glaciares','Inviernos más fríos siempre','Menos incendios'], ok:0, ex:'Muy notable en Andalucía.'},
+  {q:'¿Qué ayuda a ahorrar energía?', op:['Bombillas LED','Dejar luces encendidas','Usar más el coche','Abrir la nevera mucho'], ok:0, ex:'LED.'},
+  {q:'El desarrollo sostenible es…', op:['Cubrir nuestras necesidades sin perjudicar a las generaciones futuras','Producir lo máximo posible','No usar recursos','Construir más'], ok:0, ex:'Definición.'},
+  {q:'La sobreexplotación de acuíferos amenaza a…', op:['Doñana','Sierra Nevada','Tabernas','El Torcal'], ok:0, ex:'Por los regadíos.'},
+  {q:'Un recurso renovable se puede agotar si…', op:['Se sobreexplota','Llueve','Hace sol','Se recicla'], ok:0, ex:'Pesca excesiva, por ejemplo.'}
 ]};

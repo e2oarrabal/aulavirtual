@@ -669,7 +669,7 @@ const AMBITOS = [
         {n:13, s:'2027-01-18', ta:'lengua-oracion-1', tb:'ingles-futuro', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
         {n:14, s:'2027-01-25', ta:'lengua-literatura-2', tb:'ingles-food-quantity', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
         {n:15, s:'2027-02-01', ta:'lengua-oracion-2', tb:'ingles-modales', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
-        {n:16, s:'2027-02-08', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
+        {n:16, s:'2027-02-08', ta:'lengua-redaccion', tb:'ingles-present-perfect', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
         {n:17, s:'2027-02-15', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
         {n:18, s:'2027-02-22', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
         {n:19, s:'2027-03-01', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
@@ -709,7 +709,7 @@ const AMBITOS = [
         {n:12, s:'2027-01-18', tt:'social-edad-moderna', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
         {n:13, s:'2027-01-25', tt:'social-ilustracion', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
         {n:14, s:'2027-02-01', tt:'social-siglo-xix', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
-        {n:15, s:'2027-02-08', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
+        {n:15, s:'2027-02-08', tt:'social-guerras-mundiales-1', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
         {n:16, s:'2027-02-15', t:'Historia', a:'España: Segunda República y Guerra Civil'},
         {n:17, s:'2027-02-22', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
         {n:18, s:'2027-03-01', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
@@ -3897,6 +3897,158 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 16 ===================== */
+TEMAS['lengua-redaccion'] = { ambito:'comunicacion', area:'Lengua', clase:16, titulo:'La redacción de 200 palabras: carta de reclamación, solicitud y texto de opinión',
+  intro:'En la prueba hay que escribir un texto de unas 200 palabras. Aprendemos a planificarlo y a cumplir las propiedades de un buen texto: adecuación, coherencia y cohesión.',
+  apartados:[
+    {h:'1. Antes de escribir: planificar', html:`
+      <ol><li>Lee bien el enunciado: <b>¿qué tipo de texto?</b> (reclamación, solicitud, opinión) <b>¿a quién?</b> <b>¿para qué?</b></li>
+      <li>Haz una <b>lluvia de ideas</b> en sucio.</li>
+      <li>Ordena las ideas en un <b>esquema</b>: introducción, desarrollo, conclusión.</li>
+      <li>Escribe, y al final <b>revisa</b> ortografía, tildes y puntuación. Cuenta las palabras aproximadamente (unas 10 por línea).</li></ol>
+      <p class="ojo">Dedica 5 minutos a planificar: ahorra tiempo y el texto sale mucho mejor.</p>`},
+    {h:'2. Adecuación, coherencia y cohesión', html:`
+      <ul><li><b>Adecuación</b>: el texto se adapta a la situación. Una reclamación a una empresa es <b>formal</b> (usted, sin coloquialismos); un mensaje a un amigo, informal.</li>
+      <li><b>Coherencia</b>: hay un tema claro, las ideas tienen sentido, no se contradicen y van ordenadas en párrafos (una idea por párrafo).</li>
+      <li><b>Cohesión</b>: las ideas están bien unidas con <b>conectores</b> y se evitan repeticiones con sinónimos y pronombres.</li></ul>
+      <div class="tabla"><table><tr><th>Para…</th><th>Conectores</th></tr>
+      <tr><td>Ordenar</td><td>en primer lugar, además, por otro lado, por último</td></tr>
+      <tr><td>Oponer</td><td>sin embargo, pero, no obstante, en cambio</td></tr>
+      <tr><td>Explicar la causa</td><td>porque, ya que, puesto que</td></tr>
+      <tr><td>Consecuencia</td><td>por tanto, por eso, así que</td></tr>
+      <tr><td>Concluir</td><td>en conclusión, en resumen, para terminar</td></tr></table></div>`},
+    {h:'3. La carta o correo de reclamación', html:`
+      <p class="ej"><b>Estimados señores:</b><br>Me dirijo a ustedes para presentar una reclamación por el teléfono móvil que compré en su tienda online el pasado 3 de marzo (pedido n.º 4521).<br>En primer lugar, el paquete llegó con diez días de retraso. Además, al abrirlo comprobé que la pantalla estaba rota. Me puse en contacto con atención al cliente en dos ocasiones, pero no obtuve respuesta.<br>Por todo ello, solicito que me cambien el teléfono por uno nuevo o que me devuelvan el importe (249 €) en un plazo de quince días. En caso contrario, acudiré a la Oficina de Consumo.<br>Quedo a la espera de su respuesta.<br><b>Atentamente,</b><br>Laura Pérez Ruiz</p>
+      <p class="ojo">Estructura: saludo formal → motivo → hechos ordenados → lo que pides → despedida formal y firma.</p>`},
+    {h:'4. La solicitud', html:`
+      <p>Para pedir algo a una administración (un certificado, una beca, plaza en un curso). Tiene un formato fijo:</p>
+      <ul><li><b>Datos de la persona</b> que solicita (nombre, DNI, dirección).</li>
+      <li><b>EXPONE</b>: los hechos o razones, numerados («Que está inscrita en…», «Que cumple los requisitos…»).</li>
+      <li><b>SOLICITA</b>: lo que se pide.</li>
+      <li>Lugar, fecha y firma. Destinatario: «SR./SRA. DIRECTOR/A DE…».</li></ul>`},
+    {h:'5. El texto de opinión', html:`
+      <p>Defiende tu punto de vista sobre un tema (redes sociales, transporte, empleo juvenil…).</p>
+      <ol><li><b>Introducción</b>: presenta el tema y tu opinión (tesis). «Hoy en día… En mi opinión…»</li>
+      <li><b>Desarrollo</b>: 2 o 3 argumentos, cada uno en un párrafo, con ejemplos.</li>
+      <li><b>Conclusión</b>: resume y cierra. «En conclusión, creo que…»</li></ol>
+      <p class="ej">«En mi opinión, las redes sociales tienen ventajas e inconvenientes. Por un lado, nos permiten… Sin embargo,… Por tanto,…»</p>`}
+  ], juego:'lengua-redaccion' };
+TEMAS['lengua-redaccion'].ficha = { ejercicios:[
+  {e:'Escribe una carta de reclamación (unas 150-200 palabras) a una compañía de luz porque te han cobrado dos veces la factura del mes de enero.', items:[], lineas:14, sol:'Debe incluir saludo formal, motivo, hechos ordenados, petición concreta y despedida formal. Revisa conectores y ortografía.'},
+  {e:'Escribe un texto de opinión (unas 200 palabras): «¿Debería ser gratis el transporte público para los jóvenes?»', items:[], lineas:16, sol:'Introducción con tesis, dos o tres argumentos con ejemplos en párrafos distintos y conclusión.'}
+]};
+
+TEMAS['ingles-present-perfect'] = { ambito:'comunicacion', area:'Inglés', clase:16, titulo:'Present perfect: ever, never, already, yet',
+  intro:'Para hablar de experiencias (¿has estado alguna vez en…?) y de cosas que acaban de pasar o ya se han hecho.',
+  apartados:[
+    {h:'1. Cómo se forma', html:`
+      <p><b>have / has + participio</b> (regulares: -ed; irregulares: 3.ª columna).</p>
+      <div class="tabla"><table><tr><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr>
+      <tr><td>I <b>have worked</b> · She <b>has visited</b></td><td>I <b>haven't</b> seen · He <b>hasn't</b> eaten</td><td><b>Have</b> you <b>been</b>…? <b>Has</b> she <b>finished</b>?</td></tr></table></div>
+      <p>Participios irregulares frecuentes: be → <b>been</b>, go → <b>gone</b>, see → <b>seen</b>, eat → <b>eaten</b>, do → <b>done</b>, have → <b>had</b>, make → <b>made</b>, write → <b>written</b>.</p>`},
+    {h:'2. Experiencias: ever y never', html:`
+      <p class="ej"><b>Have you ever been</b> to London? — Yes, I have. / No, I haven't. I've <b>never</b> been to London.</p>
+      <p>No decimos cuándo: solo si lo hemos hecho en nuestra vida. Si decimos cuándo, usamos el <b>past simple</b>: <i>I went to London <b>in 2019</b>.</i></p>`},
+    {h:'3. Already, yet, just', html:`
+      <ul><li><b>already</b> (ya), en afirmativas: <i>I have <b>already</b> finished.</i></li>
+      <li><b>yet</b> (ya / todavía), al final en preguntas y negativas: <i>Have you finished <b>yet</b>? I haven't finished <b>yet</b>.</i></li>
+      <li><b>just</b> (acabar de): <i>She has <b>just</b> arrived.</i></li></ul>`},
+    {h:'4. Present perfect o past simple', html:`
+      <div class="tabla"><table><tr><th>Present perfect</th><th>Past simple</th></tr>
+      <tr><td>Sin fecha concreta, experiencia, resultado ahora</td><td>Con fecha o momento terminado</td></tr>
+      <tr><td><i>I've lost my keys.</i></td><td><i>I lost my keys yesterday.</i></td></tr>
+      <tr><td>ever, never, already, yet, just</td><td>yesterday, last week, in 2020, ago</td></tr></table></div>`},
+    {h:'5. En un email', html:`
+      <p class="ej">Hi Tom,<br>I've just started a new job in a hotel in Nerja! I've never worked in a hotel before, but I like it. I've already met my colleagues and they're very friendly. Have you ever been to Nerja? You should come!<br>Bye,<br>Sara</p>`}
+  ], juego:'ingles-present-perfect' };
+
+JUEGOS['lengua-redaccion'] = { ambito:'comunicacion', titulo:'La redacción', preguntas:[
+  {q:'Antes de escribir conviene…', op:['Hacer un esquema','Empezar sin pensar','Copiar el enunciado','Escribir en mayúsculas'], ok:0, ex:'Planificar.'},
+  {q:'Que el texto se adapte a la situación y al destinatario es la…', op:['Adecuación','Coherencia','Cohesión','Ortografía'], ok:0, ex:'Formal o informal.'},
+  {q:'Que las ideas tengan sentido y orden es la…', op:['Coherencia','Adecuación','Cohesión','Tilde'], ok:0, ex:'Coherencia.'},
+  {q:'Unir las ideas con conectores es la…', op:['Cohesión','Adecuación','Coherencia','Concordancia'], ok:0, ex:'Cohesión.'},
+  {q:'«Sin embargo» es un conector de…', op:['Oposición','Orden','Causa','Conclusión'], ok:0, ex:'Contraste.'},
+  {q:'«Por tanto» es un conector de…', op:['Consecuencia','Oposición','Orden','Causa'], ok:0, ex:'Consecuencia.'},
+  {q:'«Ya que» es un conector de…', op:['Causa','Consecuencia','Orden','Conclusión'], ok:0, ex:'Causa.'},
+  {q:'«En conclusión» sirve para…', op:['Terminar','Empezar','Oponer','Dar un ejemplo'], ok:0, ex:'Concluir.'},
+  {q:'Un buen saludo para una reclamación es…', op:['Estimados señores:','¡Hola, colegas!','Qué pasa:','Querido amigo,'], ok:0, ex:'Formal con dos puntos.'},
+  {q:'Una buena despedida formal es…', op:['Atentamente,','Besos','Chao','Un abrazo fuerte'], ok:0, ex:'Atentamente.'},
+  {q:'En una solicitud, las razones van en el apartado…', op:['EXPONE','SOLICITA','FIRMA','ASUNTO'], ok:0, ex:'Expone.'},
+  {q:'En una solicitud, lo que pides va en…', op:['SOLICITA','EXPONE','Saludo','Datos personales'], ok:0, ex:'Solicita.'},
+  {q:'En un texto de opinión, la tesis va en…', op:['La introducción','La firma','El título solamente','Ninguna parte'], ok:0, ex:'Y se refuerza al final.'},
+  {q:'Cada párrafo debe tener…', op:['Una idea principal','Todas las ideas','Una sola línea','Una pregunta'], ok:0, ex:'Orden y coherencia.'},
+  {q:'200 palabras son aproximadamente…', op:['20 líneas','5 líneas','50 líneas','2 líneas'], ok:0, ex:'Unas 10 palabras por línea.'},
+  {q:'«Tío, la peli fue una pasada» en una reclamación es un error de…', op:['Adecuación','Coherencia','Ortografía','Cohesión'], ok:0, ex:'Registro coloquial.'}
+]};
+JUEGOS['ingles-present-perfect'] = { ambito:'comunicacion', titulo:'Present perfect', preguntas:[
+  {q:'I ___ visited Granada.', op:['have','has','am','did'], ok:0, ex:'I have.'},
+  {q:'She ___ finished her homework.', op:['has','have','is','did'], ok:0, ex:'She has.'},
+  {q:'Participio de «see»:', op:['seen','saw','seed','seeing'], ok:0, ex:'see-saw-seen.'},
+  {q:'Participio de «go»:', op:['gone','went','goed','going'], ok:0, ex:'go-went-gone.'},
+  {q:'Participio de «eat»:', op:['eaten','ate','eated','eat'], ok:0, ex:'eat-ate-eaten.'},
+  {q:'Participio de «be»:', op:['been','was','be','being'], ok:0, ex:'be-was-been.'},
+  {q:'Have you ___ been to Paris?', op:['ever','never','yet','ago'], ok:0, ex:'Ever en preguntas.'},
+  {q:"I've ___ eaten sushi. (nunca)", op:['never','ever','yet','already'], ok:0, ex:'Never.'},
+  {q:"I haven't finished ___.", op:['yet','already','ever','just'], ok:0, ex:'Yet al final en negativas.'},
+  {q:"I've ___ done it. (ya)", op:['already','yet','ever','ago'], ok:0, ex:'Already en afirmativas.'},
+  {q:'She has ___ arrived. (acaba de)', op:['just','yet','ever','never'], ok:0, ex:'Just.'},
+  {q:'I ___ to London in 2019.', op:['went','have gone','have been','go'], ok:0, ex:'Fecha concreta: past simple.'},
+  {q:"I ___ my keys. I can't open the door.", op:["'ve lost","lost yesterday","lose","losed"], ok:0, ex:'Resultado ahora.'},
+  {q:'___ she finished yet?', op:['Has','Have','Did','Is'], ok:0, ex:'Has she…?'},
+  {q:'Have you ever been to Nerja? — No, I ___.', op:["haven't","didn't","don't","wasn't"], ok:0, ex:'Respuesta corta.'}
+]};
+
+/* ===================== SOCIAL · CLASE 15 ===================== */
+TEMAS['social-guerras-mundiales-1'] = { ambito:'social', area:'Historia', clase:15, titulo:'La Primera Guerra Mundial, la Revolución rusa, el periodo de entreguerras y los fascismos; Picasso y las vanguardias',
+  intro:'De 1914 a 1939: una guerra que cambió el mundo, la primera revolución comunista, la crisis de 1929 y el ascenso de Mussolini y Hitler. Y el arte rompedor de Picasso, malagueño universal.',
+  apartados:[
+    {h:'1. La Primera Guerra Mundial (1914-1918)', html:`
+      <ul><li><b>Causas</b>: rivalidad entre potencias por las colonias y la industria, carrera de armamentos y nacionalismos. La chispa: el asesinato del heredero de Austria-Hungría en <b>Sarajevo</b> (1914).</li>
+      <li><b>Bandos</b>: <b>Aliados</b> (Francia, Reino Unido, Rusia y, desde 1917, EE. UU.) contra los <b>Imperios Centrales</b> (Alemania, Austria-Hungría, Imperio otomano).</li>
+      <li>Guerra de <b>trincheras</b>, nuevas armas (gases, tanques, aviones). Unos 10 millones de soldados muertos.</li>
+      <li>Ganaron los Aliados. El <b>Tratado de Versalles</b> (1919) castigó duramente a Alemania. Se creó la <b>Sociedad de Naciones</b>.</li></ul>
+      <p class="ojo">España fue <b>neutral</b> y vendió productos a los dos bandos.</p>`},
+    {h:'2. La Revolución rusa (1917)', html:`
+      <p>Rusia era un imperio pobre gobernado por un <b>zar</b> absoluto. La guerra empeoró el hambre.</p>
+      <ul><li>En <b>1917</b> cayó el zar y en octubre los <b>bolcheviques</b> de <b>Lenin</b> tomaron el poder.</li>
+      <li>Nació la <b>URSS</b> (Unión Soviética, 1922), el primer Estado <b>comunista</b>: sin propiedad privada de fábricas y tierras, un solo partido.</li>
+      <li>Después, <b>Stalin</b> gobernó con una dictadura muy dura.</li></ul>`},
+    {h:'3. El periodo de entreguerras y la crisis de 1929', html:`
+      <ul><li>En los años 20, <b>EE. UU.</b> vivió una época de prosperidad («los felices años veinte»).</li>
+      <li>En <b>1929</b> la Bolsa de Nueva York se hundió (<b>crac del 29</b>): quiebra de bancos y empresas y millones de parados en todo el mundo: la <b>Gran Depresión</b>.</li>
+      <li>La crisis y el miedo al comunismo favorecieron a partidos autoritarios.</li></ul>`},
+    {h:'4. Los fascismos', html:`
+      <div class="tabla"><table><tr><th></th><th>Italia</th><th>Alemania</th></tr>
+      <tr><td>Líder</td><td><b>Mussolini</b> (1922)</td><td><b>Hitler</b> (1933)</td></tr>
+      <tr><td>Partido</td><td>Fascista</td><td>Nazi</td></tr></table></div>
+      <p>Rasgos: <b>dictadura</b> de un solo partido y un líder, culto al jefe, nacionalismo extremo, militarismo, propaganda, persecución de opositores. El nazismo añadió un <b>racismo</b> extremo, sobre todo contra los <b>judíos</b> (antisemitismo).</p>`},
+    {h:'5. Picasso y las vanguardias', html:`
+      <p>Las <b>vanguardias</b> (principios del s. XX) rompieron con el arte tradicional: ya no buscan copiar la realidad.</p>
+      <ul><li><b>Cubismo</b>: descompone las figuras en formas geométricas y las muestra desde varios puntos de vista. Lo creó <b>Pablo Picasso</b> (nacido en <b>Málaga</b> en 1881) con Braque. <i>Las señoritas de Avignon</i> (1907).</li>
+      <li><b>Surrealismo</b>: el mundo de los sueños. <b>Salvador Dalí</b>, Joan Miró.</li>
+      <li>Otras: expresionismo, fauvismo, arte abstracto.</li></ul>
+      <p class="ej">En Málaga puedes visitar la <b>Casa Natal de Picasso</b> (plaza de la Merced) y el <b>Museo Picasso</b>. Su obra más famosa, <i>Guernica</i> (1937), la veremos con la Guerra Civil.</p>`}
+  ], juego:'social-guerras-mundiales-1' };
+JUEGOS['social-guerras-mundiales-1'] = { ambito:'social', titulo:'De la Primera Guerra Mundial a los fascismos', preguntas:[
+  {q:'La Primera Guerra Mundial duró de…', op:['1914 a 1918','1939 a 1945','1936 a 1939','1898 a 1914'], ok:0, ex:'Cuatro años.'},
+  {q:'La chispa de la guerra fue un asesinato en…', op:['Sarajevo','París','Berlín','Moscú'], ok:0, ex:'1914.'},
+  {q:'¿Qué país entró en 1917 con los Aliados?', op:['EE. UU.','Alemania','España','Japón solo'], ok:0, ex:'EE. UU.'},
+  {q:'La guerra de trincheras es típica de la…', op:['Primera Guerra Mundial','Guerra Civil española','Guerra Fría','Edad Media'], ok:0, ex:'Frente occidental.'},
+  {q:'¿Qué tratado castigó a Alemania en 1919?', op:['Versalles','Berlín','Utrecht','Viena'], ok:0, ex:'Versalles.'},
+  {q:'En la Primera Guerra Mundial, España fue…', op:['Neutral','Aliada','De los Imperios Centrales','Invadida'], ok:0, ex:'No participó.'},
+  {q:'El líder de la Revolución rusa de octubre fue…', op:['Lenin','Stalin','Hitler','Trotsky solo'], ok:0, ex:'Bolcheviques.'},
+  {q:'La URSS fue el primer Estado…', op:['Comunista','Fascista','Democrático','Monárquico'], ok:0, ex:'1922.'},
+  {q:'El crac de la Bolsa de Nueva York fue en…', op:['1929','1914','1945','1917'], ok:0, ex:'Gran Depresión.'},
+  {q:'Mussolini gobernó en…', op:['Italia','Alemania','España','Rusia'], ok:0, ex:'Fascismo.'},
+  {q:'Hitler llegó al poder en Alemania en…', op:['1933','1918','1945','1929'], ok:0, ex:'Partido nazi.'},
+  {q:'Un rasgo de los fascismos es…', op:['La dictadura de un solo partido','La libertad de prensa','La división de poderes','Las elecciones libres'], ok:0, ex:'Totalitarismo.'},
+  {q:'El nazismo persiguió especialmente a…', op:['Los judíos','Los católicos','Los ingleses','Los campesinos'], ok:0, ex:'Antisemitismo.'},
+  {q:'Picasso nació en…', op:['Málaga','Barcelona','Madrid','París'], ok:0, ex:'1881.'},
+  {q:'El cubismo lo crearon…', op:['Picasso y Braque','Dalí y Miró','Velázquez y Goya','Monet y Renoir'], ok:0, ex:'Hacia 1907.'},
+  {q:'El surrealismo se inspira en…', op:['Los sueños','La geometría','La naturaleza','La guerra'], ok:0, ex:'Dalí.'},
+  {q:'«Las señoritas de Avignon» es una obra…', op:['Cubista','Barroca','Gótica','Impresionista'], ok:0, ex:'Picasso, 1907.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 15 ===================== */
 TEMAS['lengua-oracion-2'] = { ambito:'comunicacion', area:'Lengua', clase:15, titulo:'La oración II: los complementos del verbo (CD, CI, CC y atributo)',
   intro:'Dentro del predicado hay palabras que completan al verbo. Aprendemos a reconocer el complemento directo, el indirecto, los circunstanciales y el atributo con trucos sencillos.',

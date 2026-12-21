@@ -28,7 +28,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:13, s:'2027-01-18', ta:'mat-geometria-2', tb:'cie-recursos-impacto', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
         {n:14, s:'2027-01-25', ta:'mat-estadistica-1', tb:'cie-sostenibilidad-alimentacion', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
         {n:15, s:'2027-02-01', ta:'mat-estadistica-2', tb:'cie-nutricion-aparatos', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
-        {n:16, s:'2027-02-08', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
+        {n:16, s:'2027-02-08', ta:'mat-movimiento', tb:'cie-sistema-nervioso', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
         {n:17, s:'2027-02-15', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
         {n:18, s:'2027-02-22', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
         {n:19, s:'2027-03-01', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
@@ -1877,4 +1877,101 @@ JUEGOS['cie-nutricion-aparatos'] = { ambito:'cientifico', titulo:'La nutrición 
   {q:'Las plaquetas sirven para…', op:['Coagular la sangre','Respirar','Digerir','Ver'], ok:0, ex:'Cierran heridas.'},
   {q:'Los riñones forman la…', op:['Orina','Saliva','Bilis','Sangre'], ok:0, ex:'Filtran la sangre.'},
   {q:'La orina se acumula en la…', op:['Vejiga','Vesícula','Laringe','Faringe'], ok:0, ex:'Vejiga.'}
+]};
+
+/* ===================== CLASE 16 ===================== */
+TEMAS['mat-movimiento'] = { ambito:'cientifico', area:'Matemáticas', clase:16, titulo:'Vectores y el movimiento: posición, trayectoria, velocidad',
+  intro:'Para describir un movimiento necesitamos saber dónde está algo, qué camino sigue y lo rápido que va. Usamos vectores, unidades y la fórmula de la velocidad.',
+  apartados:[
+    {h:'1. Magnitudes escalares y vectoriales', html:`
+      <ul><li><b>Escalares</b>: quedan definidas con un número y su unidad: masa (5 kg), tiempo (20 s), temperatura (25 °C).</li>
+      <li><b>Vectoriales</b>: necesitan además una <b>dirección</b> y un <b>sentido</b>: la velocidad, la fuerza, el desplazamiento. Se representan con un <b>vector</b> (una flecha).</li></ul>
+      <p>Un vector tiene: <b>módulo</b> (lo largo que es: su valor), <b>dirección</b> (la recta sobre la que está), <b>sentido</b> (hacia dónde apunta la flecha) y <b>punto de aplicación</b> (donde empieza).</p>`},
+    {h:'2. Posición, trayectoria y desplazamiento', html:`
+      <ul><li>Un cuerpo está en <b>movimiento</b> si cambia de posición respecto a un <b>sistema de referencia</b> (un punto que tomamos como fijo).</li>
+      <li><b>Trayectoria</b>: el camino que sigue. Puede ser <b>rectilínea</b> o <b>curvilínea</b> (circular, parabólica…).</li>
+      <li><b>Distancia recorrida</b>: lo que mide la trayectoria. <b>Desplazamiento</b>: la línea recta (vector) entre el punto de salida y el de llegada.</li></ul>
+      <p class="ej">Si das una vuelta completa a una pista de 400 m, has recorrido 400 m pero tu desplazamiento es <b>0</b> (vuelves al mismo sitio).</p>`},
+    {h:'3. La velocidad', html:`
+      <p style="text-align:center;font-size:1.15em"><b>v = d / t</b> (velocidad = distancia : tiempo)</p>
+      <ul><li>Unidades: <b>m/s</b> (sistema internacional) o <b>km/h</b>.</li>
+      <li>Para pasar de <b>km/h a m/s</b>: divide entre <b>3,6</b>. De m/s a km/h: multiplica por 3,6.</li></ul>
+      <p class="ej">De Málaga a Granada hay unos 125 km. Si tardas 1,25 h: v = 125 : 1,25 = <b>100 km/h</b> ≈ 27,8 m/s.</p>
+      <p>Despejando: <b>d = v · t</b> y <b>t = d / v</b>.</p>
+      <details><summary>Practica: ¿cuánto tarda un tren a 250 km/h en recorrer 500 km?</summary><p>t = 500 : 250 = <b>2 horas</b></p></details>`},
+    {h:'4. Gráficas de movimiento', html:`
+      <p>En una gráfica <b>posición-tiempo</b>:</p>
+      <ul><li>Línea recta inclinada → velocidad constante (cuanto más inclinada, más rápido).</li>
+      <li>Línea horizontal → el cuerpo está <b>parado</b>.</li></ul>
+      <p class="ej">Un repartidor recorre 2 km en 10 min, para 5 min a entregar y vuelve a recorrer 3 km en 15 min. La gráfica tiene un tramo subiendo, uno plano y otro subiendo.</p>`},
+    {h:'5. Seguridad vial y velocidad', html:`
+      <p>La <b>distancia de frenado</b> crece mucho con la velocidad. Por eso los límites: <b>50 km/h</b> en ciudad (30 en calles de un carril), 90 en carreteras convencionales, <b>120</b> en autopistas y autovías.</p>
+      <p class="ej">A 120 km/h (33 m/s), si miras el móvil 2 segundos, recorres unos <b>66 metros</b> sin mirar la carretera.</p>`}
+  ], juego:'mat-movimiento' };
+TEMAS['mat-movimiento'].ficha = { ejercicios:[
+  {e:'Pasa las unidades:', items:['a) 90 km/h a m/s','b) 20 m/s a km/h','c) 36 km/h a m/s'], lineas:2, sol:'a) 25 m/s · b) 72 km/h · c) 10 m/s'},
+  {e:'Un autobús va de Málaga a Marbella (60 km) en 45 minutos. ¿A qué velocidad media va en km/h?', items:[], lineas:3, sol:'45 min = 0,75 h → 60 : 0,75 = 80 km/h'},
+  {e:'Una persona camina a 5 km/h. ¿Cuántos kilómetros recorre en 2 h y media?', items:[], lineas:2, sol:'5 · 2,5 = 12,5 km'}
+]};
+
+TEMAS['cie-sistema-nervioso'] = { ambito:'cientifico', area:'Ciencias', clase:16, titulo:'La relación: los sentidos, el sistema nervioso y el sistema endocrino',
+  intro:'Cómo recibimos información del exterior, cómo la procesa el cerebro y cómo responde el cuerpo, gracias a los nervios y a las hormonas.',
+  apartados:[
+    {h:'1. La función de relación', html:`
+      <p>Permite captar lo que pasa fuera y dentro del cuerpo y responder. Pasos: <b>estímulo</b> (algo que cambia: luz, ruido, calor) → <b>receptores</b> (órganos de los sentidos) → <b>coordinación</b> (sistema nervioso y endocrino) → <b>respuesta</b> (músculos y glándulas).</p>
+      <p class="ej">Ves el semáforo en rojo (estímulo, ojo) → el cerebro lo procesa → frenas (respuesta, músculos de la pierna).</p>`},
+    {h:'2. Los órganos de los sentidos', html:`
+      <div class="tabla"><table><tr><th>Sentido</th><th>Órgano</th><th>Capta</th></tr>
+      <tr><td>Vista</td><td>Ojo (retina)</td><td>La luz</td></tr><tr><td>Oído</td><td>Oído (también controla el equilibrio)</td><td>Los sonidos</td></tr>
+      <tr><td>Olfato</td><td>Nariz</td><td>Los olores</td></tr><tr><td>Gusto</td><td>Lengua (papilas)</td><td>Los sabores: dulce, salado, ácido, amargo, umami</td></tr>
+      <tr><td>Tacto</td><td>Piel</td><td>Presión, temperatura, dolor</td></tr></table></div>
+      <p class="ojo">Cuidados: no escuchar música muy alta con cascos, gafas de sol, revisiones de la vista.</p>`},
+    {h:'3. El sistema nervioso', html:`
+      <p>Está formado por <b>neuronas</b>, células que transmiten impulsos nerviosos.</p>
+      <ul><li><b>Sistema nervioso central</b>: <b>encéfalo</b> (cerebro: pensamiento, memoria, movimientos voluntarios; cerebelo: equilibrio y coordinación; bulbo raquídeo: respiración y latido) y <b>médula espinal</b> (dentro de la columna).</li>
+      <li><b>Sistema nervioso periférico</b>: los <b>nervios</b> que llevan la información del cuerpo al sistema central y las órdenes de vuelta.</li></ul>
+      <p><b>Actos reflejos</b>: respuestas rápidas e involuntarias que controla la médula sin pasar por el cerebro (retirar la mano del fuego).</p>`},
+    {h:'4. El sistema endocrino', html:`
+      <p>Está formado por <b>glándulas</b> que fabrican <b>hormonas</b>, sustancias que viajan por la sangre y regulan el cuerpo (más lento que el sistema nervioso, pero duradero).</p>
+      <ul><li><b>Hipófisis</b>: controla a las demás glándulas y el crecimiento.</li><li><b>Tiroides</b>: el metabolismo.</li>
+      <li><b>Páncreas</b>: la <b>insulina</b> (controla el azúcar en sangre; su fallo causa diabetes).</li><li><b>Glándulas suprarrenales</b>: la <b>adrenalina</b> (respuesta ante el peligro).</li>
+      <li><b>Ovarios y testículos</b>: hormonas sexuales (estrógenos, testosterona).</li></ul>`},
+    {h:'5. Salud del sistema nervioso', html:`
+      <ul><li>Dormir lo suficiente (7-9 horas) y descansar.</li><li>Evitar el alcohol y las drogas: alteran las neuronas y pueden crear adicción.</li><li>Usar casco en moto o bici: protege el encéfalo.</li><li>Cuidar la salud mental: hablar de cómo nos sentimos y pedir ayuda si la necesitamos.</li></ul>`}
+  ], juego:'cie-sistema-nervioso' };
+
+JUEGOS['mat-movimiento'] = { ambito:'cientifico', titulo:'Vectores y movimiento', preguntas:[
+  {q:'¿Cuál es una magnitud vectorial?', op:['La velocidad','La masa','El tiempo','La temperatura'], ok:0, ex:'Tiene dirección y sentido.'},
+  {q:'¿Cuál es una magnitud escalar?', op:['La masa','La fuerza','El desplazamiento','La velocidad'], ok:0, ex:'Solo número y unidad.'},
+  {q:'El valor (longitud) de un vector es su…', op:['Módulo','Sentido','Dirección','Origen'], ok:0, ex:'Módulo.'},
+  {q:'El camino que sigue un cuerpo es la…', op:['Trayectoria','Velocidad','Fuerza','Aceleración'], ok:0, ex:'Trayectoria.'},
+  {q:'Una vuelta completa a una pista: desplazamiento…', op:['0','400 m','800 m','Depende'], ok:0, ex:'Vuelves al punto de partida.'},
+  {q:'Fórmula de la velocidad:', op:['v = d / t','v = d · t','v = t / d','v = d + t'], ok:0, ex:'Distancia entre tiempo.'},
+  {q:'La unidad de velocidad del Sistema Internacional es…', op:['m/s','km/h','m','s'], ok:0, ex:'m/s.'},
+  {q:'90 km/h en m/s:', op:['25','324','90','15'], ok:0, ex:'90 : 3,6.'},
+  {q:'20 m/s en km/h:', op:['72','5,6','20','200'], ok:0, ex:'20 · 3,6.'},
+  {q:'125 km en 1,25 h. Velocidad:', op:['100 km/h','156 km/h','80 km/h','125 km/h'], ok:0, ex:'125 : 1,25.'},
+  {q:'Tren a 250 km/h, 500 km. Tiempo:', op:['2 h','5 h','0,5 h','250 h'], ok:0, ex:'500 : 250.'},
+  {q:'A 5 km/h durante 2 h recorres…', op:['10 km','2,5 km','7 km','5 km'], ok:0, ex:'5 · 2.'},
+  {q:'En una gráfica posición-tiempo, una línea horizontal significa…', op:['Que está parado','Que acelera','Que va muy rápido','Que retrocede'], ok:0, ex:'No cambia de posición.'},
+  {q:'Límite de velocidad en autovía en España:', op:['120 km/h','150 km/h','90 km/h','100 km/h'], ok:0, ex:'120.'},
+  {q:'Límite general en ciudad (calles de dos carriles):', op:['50 km/h','80 km/h','30 km/h','70 km/h'], ok:0, ex:'50 (30 en calles de un carril).'},
+  {q:'Para describir un movimiento necesitamos un…', op:['Sistema de referencia','Termómetro','Vector siempre nulo','Reloj de arena'], ok:0, ex:'Un punto fijo.'}
+]};
+JUEGOS['cie-sistema-nervioso'] = { ambito:'cientifico', titulo:'Sentidos, sistema nervioso y hormonas', preguntas:[
+  {q:'Algo que cambia y que el cuerpo detecta es un…', op:['Estímulo','Reflejo','Nervio','Músculo'], ok:0, ex:'Estímulo.'},
+  {q:'La luz se capta en la…', op:['Retina','Lengua','Piel','Cóclea'], ok:0, ex:'Del ojo.'},
+  {q:'El oído también controla el…', op:['Equilibrio','Olfato','Gusto','Sueño'], ok:0, ex:'Equilibrio.'},
+  {q:'El órgano del tacto es la…', op:['Piel','Lengua','Nariz','Oreja'], ok:0, ex:'Piel.'},
+  {q:'Las células del sistema nervioso son las…', op:['Neuronas','Hormonas','Plaquetas','Alvéolos'], ok:0, ex:'Neuronas.'},
+  {q:'El sistema nervioso central lo forman…', op:['Encéfalo y médula espinal','Nervios','Glándulas','Músculos'], ok:0, ex:'SNC.'},
+  {q:'El equilibrio y la coordinación los controla el…', op:['Cerebelo','Bulbo','Tiroides','Páncreas'], ok:0, ex:'Cerebelo.'},
+  {q:'La respiración y el latido los controla el…', op:['Bulbo raquídeo','Cerebro','Cerebelo','Hipófisis'], ok:0, ex:'Funciones vitales.'},
+  {q:'Retirar la mano del fuego sin pensar es un…', op:['Acto reflejo','Acto voluntario','Hormona','Estímulo'], ok:0, ex:'Lo controla la médula.'},
+  {q:'Las hormonas viajan por…', op:['La sangre','Los nervios','El aire','La orina'], ok:0, ex:'Sistema endocrino.'},
+  {q:'La insulina la produce el…', op:['Páncreas','Hígado','Tiroides','Riñón'], ok:0, ex:'Controla el azúcar.'},
+  {q:'Un fallo de la insulina provoca…', op:['Diabetes','Gripe','Miopía','Asma'], ok:0, ex:'Diabetes.'},
+  {q:'La adrenalina actúa ante…', op:['El peligro','El sueño','La digestión','El frío solo'], ok:0, ex:'Lucha o huida.'},
+  {q:'La glándula que controla a las demás es la…', op:['Hipófisis','Tiroides','Suprarrenal','Páncreas'], ok:0, ex:'Hipófisis.'},
+  {q:'¿Qué ayuda a cuidar el sistema nervioso?', op:['Dormir bien','Beber alcohol','Ir en moto sin casco','Dormir 3 horas'], ok:0, ex:'Descanso.'}
 ]};

@@ -24,7 +24,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:9, s:'2026-11-30', ta:'mat-unidades-derivadas', tb:'cie-energia-celula', a:'Bloque 4 · Tema 2 Unidades derivadas', b:'Bloque 3 · Tema 2 La energía interna de la Tierra y Tema 3 La célula y la genética'},
         {n:10, s:'2026-12-07', ta:'mat-algebra-1', tb:'cie-evolucion-materia', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
         {n:11, s:'2026-12-14', ta:'mat-algebra-2', tb:'cie-materiales-agua', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
-        {n:12, s:'2027-01-11', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
+        {n:12, s:'2027-01-11', ta:'mat-geometria-1', tb:'cie-agua-ecosistemas', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
         {n:13, s:'2027-01-18', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
         {n:14, s:'2027-01-25', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
         {n:15, s:'2027-02-01', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
@@ -1433,4 +1433,133 @@ JUEGOS['cie-materiales-agua'] = { ambito:'cientifico', titulo:'Los materiales y 
   {q:'Aproximadamente, ¿qué parte del agua de la Tierra es salada?', op:['97 %','50 %','10 %','75 %'], ok:0, ex:'Casi toda.'},
   {q:'En Andalucía, la mayor parte del agua se usa en…', op:['La agricultura','Las casas','Las piscinas','Los coches'], ok:0, ex:'Sobre todo regadíos.'},
   {q:'El agua sucia de las casas se limpia en una…', op:['Depuradora (EDAR)','Potabilizadora','Desaladora de casa','Fuente'], ok:0, ex:'Antes de volver al río o al mar.'}
+]};
+
+/* ===================== CLASE 12 ===================== */
+TEMAS['mat-geometria-1'] = { ambito:'cientifico', area:'Matemáticas', clase:12, titulo:'Geometría I: teorema de Pitágoras, perímetros y áreas',
+  intro:'Calculamos lo que mide el borde de una figura (perímetro) y lo que ocupa por dentro (área), y usamos el teorema de Pitágoras para encontrar lados que no conocemos.',
+  apartados:[
+    {h:'1. Perímetro y área', html:`
+      <ul><li>El <b>perímetro</b> es la suma de todos los lados: lo que mide el borde. Se mide en <b>cm, m, km</b>.</li>
+      <li>El <b>área</b> es la superficie que ocupa la figura por dentro. Se mide en unidades <b>al cuadrado</b>: <b>cm², m², km²</b>.</li></ul>
+      <p class="ej">Para poner rodapié en una habitación necesitas el <b>perímetro</b>; para comprar las losas del suelo, el <b>área</b>.</p>
+      <p class="ojo">Recuerda: 1 m² = 10.000 cm². En superficies, cada paso de unidad multiplica o divide por <b>100</b>.</p>`},
+    {h:'2. Áreas de los polígonos', html:`
+      <div class="tabla"><table><tr><th>Figura</th><th>Área</th></tr>
+      <tr><td>Cuadrado de lado l</td><td>A = l · l = l²</td></tr>
+      <tr><td>Rectángulo</td><td>A = base · altura</td></tr>
+      <tr><td>Triángulo</td><td>A = (base · altura) / 2</td></tr>
+      <tr><td>Rombo</td><td>A = (D · d) / 2 (diagonales)</td></tr>
+      <tr><td>Trapecio</td><td>A = (B + b) · h / 2</td></tr>
+      <tr><td>Polígono regular</td><td>A = (perímetro · apotema) / 2</td></tr></table></div>
+      <p class="ej">Un salón rectangular de 5 m × 4 m mide 5 · 4 = <b>20 m²</b>. Si la losa cuesta 15 €/m², el suelo cuesta 20 · 15 = <b>300 €</b>.</p>
+      <details><summary>Practica: área de un triángulo de base 8 cm y altura 5 cm</summary><p>(8 · 5) / 2 = <b>20 cm²</b></p></details>`},
+    {h:'3. La circunferencia y el círculo', html:`
+      <ul><li>La <b>circunferencia</b> es la línea (el borde). Su <b>longitud</b> es L = 2 · π · r.</li>
+      <li>El <b>círculo</b> es la superficie de dentro. Su <b>área</b> es A = π · r².</li>
+      <li><b>π ≈ 3,14</b>. El radio (r) es la mitad del diámetro (d).</li></ul>
+      <p class="ej">Una mesa redonda de 60 cm de radio: borde = 2 · 3,14 · 60 ≈ <b>376,8 cm</b>; superficie = 3,14 · 60² ≈ <b>11.304 cm²</b>.</p>
+      <p class="ojo">r² es r · r, no 2 · r.</p>`},
+    {h:'4. El teorema de Pitágoras', html:`
+      <p>En un triángulo <b>rectángulo</b> (con un ángulo de 90°), el lado más largo, opuesto al ángulo recto, es la <b>hipotenusa</b> (h); los otros dos son los <b>catetos</b> (a y b).</p>
+      <p style="font-size:1.2em;text-align:center"><b>h² = a² + b²</b></p>
+      <ul><li>Para hallar la <b>hipotenusa</b>: h = √(a² + b²).</li>
+      <li>Para hallar un <b>cateto</b>: a = √(h² − b²).</li></ul>
+      <p class="ej">Catetos 3 y 4: h² = 9 + 16 = 25 → h = <b>5</b>.</p>
+      <p class="ej">Una escalera de 5 m apoyada en una pared con el pie a 3 m: altura = √(25 − 9) = √16 = <b>4 m</b>.</p>
+      <details><summary>Practica: la diagonal de una pantalla de 24 × 18 cm</summary><p>√(576 + 324) = √900 = <b>30 cm</b></p></details>`},
+    {h:'5. Problemas de áreas y perímetros', html:`
+      <ol><li>Haz un <b>dibujo</b> y pon los datos.</li><li>Divide las figuras complicadas en otras sencillas (rectángulos, triángulos…).</li><li>Calcula y suma (o resta).</li><li>Pon siempre las <b>unidades</b> (m o m²).</li></ol>
+      <p class="ej">Un huerto rectangular de 12 m × 8 m con una fuente circular de 1 m de radio en el centro. Superficie para plantar: 12 · 8 − 3,14 · 1² = 96 − 3,14 = <b>92,86 m²</b>. Valla alrededor: 2 · 12 + 2 · 8 = <b>40 m</b>.</p>`}
+  ], juego:'mat-geometria-1' };
+TEMAS['mat-geometria-1'].ficha = { ejercicios:[
+  {e:'Calcula el perímetro y el área:', items:['a) Cuadrado de 7 cm de lado','b) Rectángulo de 9 m × 4 m','c) Triángulo rectángulo de catetos 6 y 8 cm (calcula antes la hipotenusa)'], lineas:4, sol:'a) P = 28 cm; A = 49 cm² · b) P = 26 m; A = 36 m² · c) h = 10 cm; P = 24 cm; A = 24 cm²'},
+  {e:'Calcula la longitud y el área de un círculo de 10 cm de radio (π ≈ 3,14).', items:[], lineas:3, sol:'L = 62,8 cm; A = 314 cm²'},
+  {e:'Una rampa sube 3 m de altura y avanza 4 m en horizontal. ¿Cuánto mide la rampa?', items:[], lineas:3, sol:'√(9 + 16) = 5 m'},
+  {e:'Queremos pintar una pared de 6 m × 3 m que tiene una ventana de 1,5 m × 1 m. Si un bote cubre 10 m², ¿cuántos botes necesitamos?', items:[], lineas:4, sol:'18 − 1,5 = 16,5 m² → 2 botes'}
+]};
+
+TEMAS['cie-agua-ecosistemas'] = { ambito:'cientifico', area:'Ciencias', clase:12, titulo:'Usos del agua, la biosfera y los ecosistemas',
+  intro:'Primero, cómo usamos el agua y cómo se trata. Después, los ecosistemas: qué seres viven en ellos, cómo se alimentan unos de otros y qué ecosistemas hay en Andalucía.',
+  apartados:[
+    {h:'1. Los usos del agua', html:`
+      <ul><li><b>Agricultura</b> (riego): es el mayor consumo, alrededor del 70-80 % en Andalucía.</li>
+      <li><b>Uso doméstico</b>: beber, cocinar, higiene, limpieza.</li>
+      <li><b>Industria</b> y producción de <b>energía</b> (centrales hidroeléctricas, refrigeración).</li>
+      <li><b>Ocio</b>: piscinas, campos de golf, turismo.</li></ul>
+      <p>Del embalse al grifo: el agua se capta, se lleva a una <b>potabilizadora</b> (ETAP), se distribuye por la red, se usa, va por el alcantarillado a una <b>depuradora</b> (EDAR) y vuelve limpia al río o al mar. En zonas secas también se usan <b>desaladoras</b> (quitan la sal al agua del mar).</p>
+      <p class="ojo">Contaminan el agua los vertidos industriales, los fertilizantes y pesticidas, los plásticos y las aguas residuales sin depurar.</p>`},
+    {h:'2. La biosfera y el ecosistema', html:`
+      <p>La <b>biosfera</b> es el conjunto de todos los seres vivos de la Tierra y los lugares donde viven.</p>
+      <p>Un <b>ecosistema</b> está formado por:</p>
+      <ul><li><b>Biotopo</b>: el lugar y sus condiciones físicas (agua, suelo, luz, temperatura, clima).</li>
+      <li><b>Biocenosis</b> o comunidad: todos los seres vivos que viven en él.</li>
+      <li>Y las <b>relaciones</b> entre ellos.</li></ul>
+      <p>Una <b>población</b> es el grupo de individuos de la misma especie que viven en un lugar (los flamencos de Fuente de Piedra).</p>`},
+    {h:'3. Cadenas y redes tróficas', html:`
+      <ul><li><b>Productores</b>: fabrican su propio alimento con la luz del sol (plantas, algas). Son la base.</li>
+      <li><b>Consumidores primarios</b> (herbívoros): comen productores (conejo, saltamontes).</li>
+      <li><b>Consumidores secundarios y terciarios</b> (carnívoros): comen otros animales (zorro, águila).</li>
+      <li><b>Descomponedores</b>: hongos y bacterias que transforman los restos de seres muertos en sustancias para el suelo.</li></ul>
+      <p class="ej">Cadena: hierba → conejo → lince ibérico. Si desaparece el conejo, el lince pasa hambre: por eso se protege también al conejo.</p>
+      <p>Una <b>red trófica</b> es el conjunto de muchas cadenas que se cruzan.</p>`},
+    {h:'4. Relaciones entre seres vivos', html:`
+      <div class="tabla"><table><tr><th>Relación</th><th>Qué pasa</th><th>Ejemplo</th></tr>
+      <tr><td>Depredación</td><td>Uno caza y se come al otro</td><td>Lince y conejo</td></tr>
+      <tr><td>Competencia</td><td>Luchan por el mismo recurso</td><td>Dos árboles por la luz</td></tr>
+      <tr><td>Parasitismo</td><td>Uno vive a costa del otro y le perjudica</td><td>Pulga y perro</td></tr>
+      <tr><td>Mutualismo / simbiosis</td><td>Los dos salen ganando</td><td>Abeja y flor</td></tr>
+      <tr><td>Asociaciones de la misma especie</td><td>Viven en grupo para ayudarse</td><td>Colmena, manada, bancos de peces</td></tr></table></div>`},
+    {h:'5. Ecosistemas de Andalucía', html:`
+      <ul><li><b>Bosque mediterráneo</b>: encinas, alcornoques, acebuches; adaptado a veranos secos (Sierra de las Nieves, Los Alcornocales).</li>
+      <li><b>Dehesa</b>: encinar aclarado por el ser humano para el ganado (cerdo ibérico) — ecosistema humanizado.</li>
+      <li><b>Humedales y marismas</b>: <b>Doñana</b>, refugio de millones de aves; la laguna de <b>Fuente de Piedra</b> (flamencos).</li>
+      <li><b>Alta montaña</b>: Sierra Nevada, con especies que solo viven allí (endemismos).</li>
+      <li><b>Desierto</b>: Tabernas (Almería), el único desierto de Europa. Y el <b>litoral</b> y el mar (Cabo de Gata).</li></ul>
+      <p class="ojo">Los <b>espacios naturales protegidos</b> (parques nacionales y naturales) sirven para conservar estos ecosistemas.</p>`}
+  ], juego:'cie-agua-ecosistemas' };
+
+JUEGOS['mat-geometria-1'] = { ambito:'cientifico', titulo:'Geometría I: Pitágoras, perímetros y áreas', preguntas:[
+  {q:'El perímetro es…', op:['La suma de los lados','La superficie de dentro','La altura','La diagonal'], ok:0, ex:'El borde.'},
+  {q:'El área se mide en…', op:['m²','m','m³','litros'], ok:0, ex:'Unidades al cuadrado.'},
+  {q:'Área de un cuadrado de 6 cm de lado:', op:['36 cm²','24 cm²','12 cm²','36 cm'], ok:0, ex:'6 · 6.'},
+  {q:'Perímetro de un cuadrado de 6 cm de lado:', op:['24 cm','36 cm','12 cm','24 cm²'], ok:0, ex:'4 · 6.'},
+  {q:'Área de un rectángulo de 5 m × 4 m:', op:['20 m²','18 m²','9 m²','20 m'], ok:0, ex:'Base · altura.'},
+  {q:'Área de un triángulo de base 8 y altura 5:', op:['20','40','13','26'], ok:0, ex:'(8 · 5) / 2.'},
+  {q:'Fórmula del área del círculo:', op:['π · r²','2 · π · r','π · d','r²'], ok:0, ex:'π por radio al cuadrado.'},
+  {q:'Fórmula de la longitud de la circunferencia:', op:['2 · π · r','π · r²','r · r','π / r'], ok:0, ex:'2πr.'},
+  {q:'Si el diámetro mide 10 cm, el radio mide…', op:['5 cm','20 cm','10 cm','3,14 cm'], ok:0, ex:'La mitad.'},
+  {q:'Área aproximada de un círculo de radio 10 (π ≈ 3,14):', op:['314','62,8','31,4','100'], ok:0, ex:'3,14 · 100.'},
+  {q:'En un triángulo rectángulo, el lado más largo se llama…', op:['Hipotenusa','Cateto','Apotema','Radio'], ok:0, ex:'Opuesto al ángulo recto.'},
+  {q:'El teorema de Pitágoras dice…', op:['h² = a² + b²','h = a + b','h² = a² − b²','a² = h + b'], ok:0, ex:'Para triángulos rectángulos.'},
+  {q:'Catetos 3 y 4. Hipotenusa:', op:['5','7','25','12'], ok:0, ex:'√(9 + 16).'},
+  {q:'Catetos 6 y 8. Hipotenusa:', op:['10','14','100','48'], ok:0, ex:'√(36 + 64).'},
+  {q:'Hipotenusa 5 y un cateto 3. El otro cateto:', op:['4','2','8','√34'], ok:0, ex:'√(25 − 9).'},
+  {q:'1 m² son…', op:['10.000 cm²','100 cm²','1.000 cm²','10 cm²'], ok:0, ex:'100 · 100.'},
+  {q:'Para comprar el césped de un jardín necesitas…', op:['El área','El perímetro','El volumen','La diagonal'], ok:0, ex:'La superficie.'},
+  {q:'Para poner una valla alrededor de una parcela necesitas…', op:['El perímetro','El área','El volumen','El radio'], ok:0, ex:'El borde.'},
+  {q:'Área de un rombo de diagonales 6 y 4:', op:['12','24','10','20'], ok:0, ex:'(6 · 4) / 2.'},
+  {q:'Un salón de 20 m² con losas a 15 €/m² cuesta…', op:['300 €','35 €','150 €','200 €'], ok:0, ex:'20 · 15.'}
+]};
+JUEGOS['cie-agua-ecosistemas'] = { ambito:'cientifico', titulo:'Usos del agua y ecosistemas', preguntas:[
+  {q:'¿En qué se usa más agua en Andalucía?', op:['Agricultura','Casas','Industria','Piscinas'], ok:0, ex:'Regadío.'},
+  {q:'El agua se hace potable en una…', op:['Potabilizadora (ETAP)','Depuradora','Desaladora de río','Presa'], ok:0, ex:'ETAP.'},
+  {q:'Las aguas residuales se limpian en una…', op:['Depuradora (EDAR)','Potabilizadora','Fuente','Central'], ok:0, ex:'EDAR.'},
+  {q:'Una desaladora…', op:['Quita la sal al agua del mar','Añade sal','Congela el agua','Calienta el agua'], ok:0, ex:'Útil en zonas secas.'},
+  {q:'El conjunto de todos los seres vivos de la Tierra es la…', op:['Biosfera','Biotopo','Población','Atmósfera'], ok:0, ex:'Biosfera.'},
+  {q:'El lugar y sus condiciones físicas forman el…', op:['Biotopo','Biocenosis','Ecosistema','Productor'], ok:0, ex:'Biotopo.'},
+  {q:'El conjunto de seres vivos de un ecosistema es la…', op:['Biocenosis','Biotopo','Biosfera','Hidrosfera'], ok:0, ex:'O comunidad.'},
+  {q:'Los individuos de la misma especie en un lugar forman una…', op:['Población','Comunidad','Red trófica','Biosfera'], ok:0, ex:'Población.'},
+  {q:'Las plantas son…', op:['Productores','Consumidores primarios','Descomponedores','Carnívoros'], ok:0, ex:'Fabrican su alimento.'},
+  {q:'El conejo es un…', op:['Consumidor primario','Productor','Descomponedor','Consumidor terciario'], ok:0, ex:'Herbívoro.'},
+  {q:'Los hongos y bacterias que transforman restos son…', op:['Descomponedores','Productores','Depredadores','Parásitos'], ok:0, ex:'Cierran el ciclo.'},
+  {q:'Hierba → conejo → lince. El lince es…', op:['Consumidor secundario','Productor','Consumidor primario','Descomponedor'], ok:0, ex:'Come herbívoros.'},
+  {q:'Varias cadenas tróficas que se cruzan forman una…', op:['Red trófica','Población','Pirámide','Biotopo'], ok:0, ex:'Red trófica.'},
+  {q:'La abeja y la flor tienen una relación de…', op:['Mutualismo','Parasitismo','Depredación','Competencia'], ok:0, ex:'Ganan los dos.'},
+  {q:'La pulga y el perro tienen una relación de…', op:['Parasitismo','Mutualismo','Competencia','Depredación'], ok:0, ex:'La pulga perjudica al perro.'},
+  {q:'Dos árboles que luchan por la luz están en…', op:['Competencia','Mutualismo','Parasitismo','Simbiosis'], ok:0, ex:'Mismo recurso.'},
+  {q:'Doñana es sobre todo un…', op:['Humedal y marisma','Desierto','Bosque de alta montaña','Arrecife'], ok:0, ex:'Refugio de aves.'},
+  {q:'El único desierto de Europa está en…', op:['Tabernas (Almería)','Doñana','Sierra Nevada','Ronda'], ok:0, ex:'Tabernas.'},
+  {q:'La dehesa es un ecosistema…', op:['Humanizado, para el ganado','De alta montaña','Marino','Desértico'], ok:0, ex:'Encinar aclarado.'},
+  {q:'En la laguna de Fuente de Piedra destacan los…', op:['Flamencos','Linces','Osos','Delfines'], ok:0, ex:'Málaga.'}
 ]};

@@ -33,7 +33,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:18, s:'2027-02-22', ta:'mat-problemas-1', tb:'cie-fuerzas-materia', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
         {n:19, s:'2027-03-01', ta:'mat-vivienda-energia', tb:'cie-reacciones-energia', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
         {n:20, s:'2027-03-08', ta:'mat-finanzas', tb:'cie-energia-circuitos', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
-        {n:21, s:'2027-03-15', a:'Repaso de problemas tipo examen', b:'Bloque 11 · Tema 2 Electricidad y electrónica, Tema 3 Telecomunicaciones y robótica y Tema 4 Servicios avanzados de las TIC'},
+        {n:21, s:'2027-03-15', ta:'mat-problemas-2', tb:'cie-electricidad-tic', a:'Repaso de problemas tipo examen', b:'Bloque 11 · Tema 2 Electricidad y electrónica, Tema 3 Telecomunicaciones y robótica y Tema 4 Servicios avanzados de las TIC'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas) con un examen oficial', b:''},
         {n:23, s:'2027-04-05', a:'Corrección del simulacro, dudas y estrategia para el día del examen', b:''}
       ]}},
@@ -2370,4 +2370,98 @@ JUEGOS['cie-energia-circuitos'] = { ambito:'cientifico', titulo:'Máquinas, cent
   {q:'Fórmula de la presión:', op:['P = F / S','P = F · S','P = m · a','P = W / t'], ok:0, ex:'Fuerza entre superficie.'},
   {q:'Un cuchillo afilado corta mejor porque…', op:['Hay más presión','Hay menos fuerza','Pesa más','Es más largo'], ok:0, ex:'Menos superficie.'},
   {q:'La central termosolar de Sanlúcar la Mayor está en…', op:['Sevilla','Málaga','Almería','Huelva'], ok:0, ex:'Espejos y torre.'}
+]};
+
+/* ===================== CLASE 21 ===================== */
+TEMAS['mat-problemas-2'] = { ambito:'cientifico', area:'Matemáticas', clase:21, titulo:'Repaso de problemas tipo examen',
+  intro:'Un repaso de todo el bloque de Matemáticas con problemas como los del examen: números, ecuaciones, geometría, estadística, movimiento y economía.',
+  apartados:[
+    {h:'1. Números y operaciones', html:`
+      <ul><li><b>Prioridad</b>: paréntesis → potencias y raíces → multiplicaciones y divisiones → sumas y restas.</li>
+      <li><b>Fracciones</b>: para sumar, común denominador; para multiplicar, en línea; para dividir, en cruz.</li>
+      <li><b>Notación científica</b>: 3.500.000 = 3,5 · 10⁶ · 0,0004 = 4 · 10⁻⁴.</li></ul>
+      <p class="ej">3 + 4 · (6 − 2)² = 3 + 4 · 16 = 3 + 64 = <b>67</b>.</p>`},
+    {h:'2. Ecuaciones y sistemas', html:`
+      <p class="ej">5x − 3 = 2x + 9 → 3x = 12 → <b>x = 4</b>.</p>
+      <p class="ej">x + y = 30 ; x − y = 4 → 2x = 34 → x = 17, y = 13.</p>
+      <p class="ojo">En los problemas: define x, plantea, resuelve, responde con una frase y comprueba.</p>`},
+    {h:'3. Geometría', html:`
+      <ul><li>Pitágoras: h² = a² + b².</li><li>Áreas: rectángulo b · h; triángulo b · h / 2; círculo π · r².</li><li>Volúmenes: ortoedro l · a · h; cilindro π · r² · h. 1 dm³ = 1 L.</li></ul>
+      <p class="ej">Un depósito cilíndrico de radio 1 m y altura 2 m: V = 3,14 · 1 · 2 = 6,28 m³ = <b>6.280 L</b>.</p>`},
+    {h:'4. Estadística, probabilidad y movimiento', html:`
+      <ul><li>Media (suma : n), mediana (centro), moda (más repetido).</li><li>Probabilidad = favorables / posibles.</li><li>v = d / t · de km/h a m/s, entre 3,6.</li></ul>
+      <p class="ej">Notas 4, 6, 6, 7, 9 → media 6,4; mediana 6; moda 6.</p>`},
+    {h:'5. Proporcionalidad y economía', html:`
+      <ul><li>Regla de tres directa e inversa.</li><li>Porcentajes: descuento × (1 − %), aumento × (1 + %).</li><li>Interés simple I = C · r · t · Energía E = P · t (kWh).</li></ul>
+      <p class="ej">Un ordenador de 700 € con un 15 % de descuento y luego el 21 % de IVA: 700 · 0,85 · 1,21 = <b>719,95 €</b>.</p>
+      <p class="ojo">Consejo de examen: escribe siempre la fórmula, sustituye y pon unidades; aunque te equivoques en una cuenta, el planteamiento puntúa.</p>`}
+  ], juego:'mat-problemas-2' };
+TEMAS['mat-problemas-2'].ficha = { ejercicios:[
+  {e:'Calcula: 2 · (5 − 3)³ − 12 : 4', items:[], lineas:2, sol:'2 · 8 − 3 = 13'},
+  {e:'Resuelve: 3(x − 2) = x + 8', items:[], lineas:3, sol:'3x − 6 = x + 8 → 2x = 14 → x = 7'},
+  {e:'Una escalera de 10 m apoyada en una pared con el pie a 6 m. ¿A qué altura llega?', items:[], lineas:3, sol:'√(100 − 36) = 8 m'},
+  {e:'Un coche recorre 180 km en 2 h 15 min. ¿Cuál es su velocidad media en km/h?', items:[], lineas:3, sol:'2,25 h → 180 : 2,25 = 80 km/h'},
+  {e:'Las temperaturas de una semana fueron 18, 20, 21, 19, 22, 20 y 20 °C. Calcula media, mediana y moda.', items:[], lineas:3, sol:'Media 20 °C · mediana 20 °C · moda 20 °C'}
+]};
+
+TEMAS['cie-electricidad-tic'] = { ambito:'cientifico', area:'Ciencias', clase:21, titulo:'Electricidad y electrónica, telecomunicaciones, robótica y servicios TIC',
+  intro:'Cómo funciona un circuito eléctrico, la ley de Ohm, los componentes electrónicos, cómo viaja la información y qué son la robótica y los servicios digitales que usamos cada día.',
+  apartados:[
+    {h:'1. El circuito eléctrico', html:`
+      <p>Un circuito es un camino cerrado por donde circulan los <b>electrones</b>. Elementos:</p>
+      <ul><li><b>Generador</b> (pila, batería, enchufe): da la energía.</li><li><b>Conductores</b> (cables de cobre).</li><li><b>Receptores</b>: transforman la electricidad (bombilla → luz, motor → movimiento, resistencia → calor).</li><li><b>Elementos de control</b>: interruptor, pulsador, conmutador.</li><li><b>Protección</b>: fusibles, diferencial.</li></ul>
+      <p>En <b>serie</b>: uno detrás de otro (si se funde una bombilla, se apagan todas). En <b>paralelo</b>: cada uno en su rama (como en casa: si se funde una, las otras siguen).</p>`},
+    {h:'2. Magnitudes y ley de Ohm', html:`
+      <div class="tabla"><table><tr><th>Magnitud</th><th>Unidad</th><th>Se mide con</th></tr>
+      <tr><td>Voltaje o tensión (V)</td><td>Voltio (V)</td><td>Voltímetro</td></tr>
+      <tr><td>Intensidad (I)</td><td>Amperio (A)</td><td>Amperímetro</td></tr>
+      <tr><td>Resistencia (R)</td><td>Ohmio (Ω)</td><td>Óhmetro</td></tr></table></div>
+      <p style="text-align:center"><b>Ley de Ohm: V = I · R</b> · Potencia: <b>P = V · I</b></p>
+      <p class="ej">Una bombilla de 230 V por la que pasan 0,5 A: R = 230 / 0,5 = <b>460 Ω</b>; P = 230 · 0,5 = <b>115 W</b>.</p>`},
+    {h:'3. La electrónica', html:`
+      <ul><li><b>Resistencias</b>: limitan la corriente.</li><li><b>Diodos</b> y <b>LED</b>: dejan pasar la corriente en un solo sentido (el LED además da luz).</li><li><b>Condensadores</b>: almacenan carga.</li><li><b>Transistores</b>: interruptores o amplificadores; la base de los <b>chips</b> y los ordenadores.</li></ul>
+      <p>Electrónica <b>analógica</b> (valores continuos) y <b>digital</b> (solo 0 y 1: el lenguaje de los ordenadores, <b>bits</b>).</p>`},
+    {h:'4. Telecomunicaciones y robótica', html:`
+      <ul><li>La información viaja por <b>cable</b> (cobre, <b>fibra óptica</b> con luz) o sin cables mediante <b>ondas</b> (radio, TV, <b>wifi</b>, <b>bluetooth</b>, <b>móvil 4G/5G</b>, satélites y <b>GPS</b>).</li>
+      <li>Un <b>robot</b> es una máquina programable con <b>sensores</b> (captan información: luz, distancia, temperatura), un <b>controlador</b> (el «cerebro», un programa) y <b>actuadores</b> (motores, luces). Ejemplos: robots aspiradores, brazos robóticos en fábricas, drones.</li>
+      <li>La <b>inteligencia artificial</b> permite a las máquinas aprender de datos (asistentes de voz, traductores, chatbots).</li></ul>`},
+    {h:'5. Servicios TIC y seguridad', html:`
+      <ul><li><b>Internet</b>: red mundial de redes. Servicios: web, correo electrónico, mensajería, videollamadas, <b>almacenamiento en la nube</b>, banca online, <b>administración electrónica</b> (cita previa, certificado digital, Cl@ve, SEPE).</li>
+      <li><b>Seguridad</b>: contraseñas largas y distintas, verificación en dos pasos, no abrir enlaces sospechosos (<b>phishing</b>), actualizar el sistema, copias de seguridad.</li>
+      <li><b>Huella digital</b> y privacidad: lo que publicas en redes puede verlo cualquiera, también una empresa que te va a contratar.</li></ul>`}
+  ], juego:'cie-electricidad-tic' };
+
+JUEGOS['mat-problemas-2'] = { ambito:'cientifico', titulo:'Repaso final de Matemáticas', preguntas:[
+  {q:'3 + 4 · 2 =', op:['11','14','10','24'], ok:0, ex:'Primero la multiplicación.'},
+  {q:'(6 − 2)² =', op:['16','8','32','4'], ok:0, ex:'4².'},
+  {q:'3.500.000 en notación científica:', op:['3,5 · 10⁶','35 · 10⁵','3,5 · 10⁵','0,35 · 10⁷'], ok:0, ex:'6 cifras.'},
+  {q:'1/2 + 1/4 =', op:['3/4','2/6','1/6','2/4'], ok:0, ex:'2/4 + 1/4.'},
+  {q:'5x − 3 = 2x + 9 → x =', op:['4','2','6','12'], ok:0, ex:'3x = 12.'},
+  {q:'x + y = 30 ; x − y = 4 → x =', op:['17','13','15','34'], ok:0, ex:'2x = 34.'},
+  {q:'Catetos 6 y 8. Hipotenusa:', op:['10','14','12','48'], ok:0, ex:'√100.'},
+  {q:'Área de un círculo de radio 2 (π ≈ 3,14):', op:['12,56','6,28','4','25,12'], ok:0, ex:'3,14 · 4.'},
+  {q:'6,28 m³ son…', op:['6.280 L','628 L','62,8 L','62.800 L'], ok:0, ex:'× 1.000.'},
+  {q:'Media de 4, 6, 6, 7, 9:', op:['6,4','6','7','32'], ok:0, ex:'32 : 5.'},
+  {q:'P(sacar un 1 o un 2 con un dado):', op:['1/3','1/6','1/2','2'], ok:0, ex:'2/6.'},
+  {q:'180 km en 2,25 h:', op:['80 km/h','90 km/h','405 km/h','75 km/h'], ok:0, ex:'180 : 2,25.'},
+  {q:'700 € con un 15 % de descuento:', op:['595 €','685 €','105 €','805 €'], ok:0, ex:'700 · 0,85.'},
+  {q:'Interés simple de 1.000 € al 4 % en 3 años:', op:['120 €','40 €','1.120 €','12 €'], ok:0, ex:'1.000 · 0,04 · 3.'},
+  {q:'Un aparato de 1,5 kW durante 2 h consume…', op:['3 kWh','0,75 kWh','1,5 kWh','30 kWh'], ok:0, ex:'E = P · t.'}
+]};
+JUEGOS['cie-electricidad-tic'] = { ambito:'cientifico', titulo:'Electricidad, electrónica y TIC', preguntas:[
+  {q:'El elemento que da energía a un circuito es el…', op:['Generador','Receptor','Interruptor','Cable'], ok:0, ex:'Pila, batería.'},
+  {q:'Una bombilla es un…', op:['Receptor','Generador','Conductor','Fusible'], ok:0, ex:'Transforma en luz.'},
+  {q:'En casa los enchufes están conectados en…', op:['Paralelo','Serie','Ninguno','Espiral'], ok:0, ex:'Si uno falla, los demás siguen.'},
+  {q:'La intensidad se mide en…', op:['Amperios','Voltios','Ohmios','Vatios'], ok:0, ex:'A.'},
+  {q:'La resistencia se mide en…', op:['Ohmios','Amperios','Voltios','Julios'], ok:0, ex:'Ω.'},
+  {q:'Ley de Ohm:', op:['V = I · R','V = I / R','P = V / I','R = V · I'], ok:0, ex:'Ohm.'},
+  {q:'230 V y 0,5 A. Potencia:', op:['115 W','460 W','230 W','0,5 W'], ok:0, ex:'P = V · I.'},
+  {q:'El voltaje se mide con un…', op:['Voltímetro','Amperímetro','Termómetro','Barómetro'], ok:0, ex:'Voltímetro.'},
+  {q:'Un LED es un tipo de…', op:['Diodo','Condensador','Motor','Fusible'], ok:0, ex:'Diodo emisor de luz.'},
+  {q:'La base de los chips son los…', op:['Transistores','Fusibles','Cables','Imanes'], ok:0, ex:'Transistores.'},
+  {q:'La electrónica digital trabaja con…', op:['0 y 1','Valores continuos','Solo luz','Solo sonido'], ok:0, ex:'Bits.'},
+  {q:'La fibra óptica transmite la información con…', op:['Luz','Sonido','Agua','Calor'], ok:0, ex:'Pulsos de luz.'},
+  {q:'Las partes de un robot que captan información son los…', op:['Sensores','Actuadores','Motores','Cables'], ok:0, ex:'Sensores.'},
+  {q:'Un correo falso para robar tus datos es…', op:['Phishing','Wifi','Bluetooth','Spam legal'], ok:0, ex:'Phishing.'},
+  {q:'Para proteger tus cuentas conviene…', op:['Verificación en dos pasos','Usar «1234»','La misma contraseña en todo','Compartir la contraseña'], ok:0, ex:'Seguridad.'}
 ]};

@@ -674,7 +674,7 @@ const AMBITOS = [
         {n:18, s:'2027-02-22', ta:'lengua-variedades', tb:'ingles-instrucciones', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
         {n:19, s:'2027-03-01', ta:'lengua-literatura-4', tb:'ingles-opinion-reading', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
         {n:20, s:'2027-03-08', ta:'lengua-oracion-3', tb:'ingles-passive-relatives', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
-        {n:21, s:'2027-03-15', a:'Repaso: comentario de un texto completo y redacción', b:'Use of English: test intensivo'},
+        {n:21, s:'2027-03-15', ta:'lengua-repaso-examen', tb:'ingles-use-of-english', a:'Repaso: comentario de un texto completo y redacción', b:'Use of English: test intensivo'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas)', b:''},
         {n:23, s:'2027-04-05', a:'Corrección del simulacro y repaso de puntos débiles', b:''}
       ]}},
@@ -714,7 +714,7 @@ const AMBITOS = [
         {n:17, s:'2027-02-22', tt:'social-guerras-mundiales-2', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
         {n:18, s:'2027-03-01', tt:'social-franquismo-democracia', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
         {n:19, s:'2027-03-08', tt:'social-economia-trabajo', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
-        {n:20, s:'2027-03-15', t:'Ciudadanía', a:'Ciudadanía: derechos humanos, igualdad de género, democracia y participación; globalización, Agenda 2030 y Objetivos de Desarrollo Sostenible'},
+        {n:20, s:'2027-03-15', tt:'social-ciudadania', t:'Ciudadanía', a:'Ciudadanía: derechos humanos, igualdad de género, democracia y participación; globalización, Agenda 2030 y Objetivos de Desarrollo Sostenible'},
         {n:21, s:'2027-03-29', t:'Simulacro', a:'Examen oficial de una convocatoria anterior, en tiempo real'},
         {n:22, s:'2027-04-05', t:'Cierre', a:'Corrección del simulacro, dudas y estrategia para el día del examen'}
       ]}},
@@ -3897,6 +3897,156 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 21 ===================== */
+TEMAS['lengua-repaso-examen'] = { ambito:'comunicacion', area:'Lengua', clase:21, titulo:'Repaso: el comentario de un texto completo y la redacción',
+  intro:'Juntamos todo lo aprendido para hacer el examen de Lengua de principio a fin: leer el texto, responder a las preguntas de comprensión, lengua y literatura, y escribir la redacción.',
+  apartados:[
+    {h:'1. Cómo es el examen de Lengua', html:`
+      <p>Suele tener estas partes, a partir de un <b>texto</b>:</p>
+      <ol><li><b>Comprensión</b>: tema, idea principal, resumen, tipo de texto, intención, estructura.</li>
+      <li><b>Conocimiento de la lengua</b>: clases de palabras, sintaxis (sujeto, predicado, complementos), léxico (sinónimos, antónimos, formación de palabras), ortografía.</li>
+      <li><b>Literatura</b>: géneros, figuras, autores y movimientos.</li>
+      <li><b>Expresión escrita</b>: redacción de unas 200 palabras.</li></ol>
+      <p class="ojo">Reparte el tiempo: deja al menos 30-40 minutos para la redacción y 5 para repasar.</p>`},
+    {h:'2. Paso a paso con el texto', html:`
+      <ol><li>Lee el texto <b>dos veces</b>: una para la idea general, otra subrayando.</li>
+      <li>Pon un título a cada párrafo en el margen (te sirve para la estructura).</li>
+      <li><b>Tema</b>: en pocas palabras. <b>Idea principal</b>: una oración. <b>Resumen</b>: con tus palabras, en tercera persona, sin opiniones, unas 4-6 líneas.</li>
+      <li><b>Tipo de texto</b>: justifícalo con rasgos que se vean en el texto.</li></ol>`},
+    {h:'3. Errores que restan puntos', html:`
+      <ul><li>Copiar frases del texto en el resumen.</li><li>Opinar cuando te piden resumir.</li><li>No justificar las respuestas («es argumentativo» sin decir por qué).</li><li>Faltas de ortografía y tildes (pueden restar en todo el examen).</li><li>Letra ilegible y no respetar márgenes.</li><li>Redacción sin párrafos o sin conectores.</li></ul>`},
+    {h:'4. Checklist de la redacción', html:`
+      <ul><li>¿He respondido a lo que me piden (tipo de texto y tema)?</li><li>¿Tiene introducción, desarrollo y conclusión?</li><li>¿Uso párrafos y conectores (además, sin embargo, por tanto, en conclusión)?</li><li>¿El registro es el adecuado (formal si es una carta oficial)?</li><li>¿He revisado tildes, b/v, h, g/j y puntuación?</li><li>¿Tiene unas 200 palabras?</li></ul>`},
+    {h:'5. Repaso exprés', html:`
+      <div class="tabla"><table><tr><th>Si te preguntan…</th><th>Recuerda…</th></tr>
+      <tr><td>Sujeto</td><td>Concuerda con el verbo</td></tr>
+      <tr><td>CD / CI</td><td>lo, la / le, les</td></tr>
+      <tr><td>Atributo</td><td>Con ser, estar, parecer; se cambia por «lo»</td></tr>
+      <tr><td>Tildes</td><td>Agudas en n, s, vocal; llanas en lo demás; esdrújulas siempre</td></tr>
+      <tr><td>Metáfora / símil</td><td>Identificación / comparación con «como»</td></tr>
+      <tr><td>Géneros</td><td>Lírico (sentimientos), narrativo (historia), teatral (diálogo)</td></tr></table></div>`}
+  ], juego:'lengua-repaso-examen' };
+
+TEMAS['ingles-use-of-english'] = { ambito:'comunicacion', area:'Inglés', clase:21, titulo:'Use of English: intensive review test',
+  intro:'Repaso intensivo de la gramática que más cae en la prueba, con ejemplos rápidos. Juega al test tantas veces como quieras.',
+  apartados:[
+    {h:'1. Tiempos verbales', html:`
+      <div class="tabla"><table><tr><th>Tiempo</th><th>Uso</th><th>Ejemplo</th></tr>
+      <tr><td>Present simple</td><td>Rutinas</td><td>She <b>works</b> every day.</td></tr>
+      <tr><td>Present continuous</td><td>Ahora</td><td>She <b>is working</b> now.</td></tr>
+      <tr><td>Past simple</td><td>Pasado terminado</td><td>She <b>worked</b> yesterday.</td></tr>
+      <tr><td>Past continuous</td><td>Acción en curso en el pasado</td><td>She <b>was working</b> when I called.</td></tr>
+      <tr><td>Present perfect</td><td>Experiencias, sin fecha</td><td>She <b>has worked</b> in London.</td></tr>
+      <tr><td>Future</td><td>Planes / predicciones</td><td>She <b>is going to</b> / <b>will</b> work.</td></tr></table></div>`},
+    {h:'2. Verbos y estructuras clave', html:`
+      <ul><li>to be / have got / there is-are · can · must, have to, should</li><li>Comparatives and superlatives (bigger than, the best)</li><li>Conditionals: If it rains, I will stay.</li><li>Passive: It was built in 1500.</li><li>Relatives: who, which, where</li></ul>`},
+    {h:'3. Palabras pequeñas que fallan mucho', html:`
+      <ul><li><b>Preposiciones de tiempo</b>: <b>at</b> 8 o\'clock, <b>on</b> Monday / on 5th May, <b>in</b> May / in 2027 / in the morning.</li>
+      <li><b>Preposiciones de lugar</b>: in, on, under, next to, between, opposite.</li>
+      <li><b>a / an</b>: a car, an apple, an hour.</li>
+      <li><b>some / any</b>, <b>much / many</b>.</li></ul>`},
+    {h:'4. Errores típicos de hispanohablantes', html:`
+      <ul><li>✗ He have → ✓ He <b>has</b>. ✗ She don\'t → ✓ She <b>doesn\'t</b>.</li>
+      <li>✗ I have 20 years → ✓ I <b>am</b> 20 years old.</li>
+      <li>✗ People is → ✓ People <b>are</b>.</li>
+      <li>✗ I went to the cinema yesterday night → ✓ <b>last</b> night.</li>
+      <li>✗ Did you went? → ✓ Did you <b>go</b>?</li></ul>`},
+    {h:'5. Estrategia para el examen', html:`
+      <ul><li>Lee toda la frase antes de elegir: busca pistas de tiempo (yesterday, now, every day, never).</li><li>Mira el sujeto: he/she/it → -s en presente.</li><li>Si dudas entre dos, descarta las imposibles.</li><li>No dejes huecos en blanco.</li></ul>`}
+  ], juego:'ingles-use-of-english' };
+
+JUEGOS['lengua-repaso-examen'] = { ambito:'comunicacion', titulo:'Repaso del examen de Lengua', preguntas:[
+  {q:'Un buen resumen se escribe…', op:['Con tus palabras y sin opinar','Copiando frases','Dando tu opinión','En primera persona'], ok:0, ex:'Objetivo.'},
+  {q:'El tema de un texto se expresa…', op:['En pocas palabras','En un párrafo','Con una pregunta','Con el título copiado'], ok:0, ex:'Breve.'},
+  {q:'Para decir el tipo de texto hay que…', op:['Justificarlo con rasgos','Solo nombrarlo','Adivinar','Copiar el texto'], ok:0, ex:'Justificar.'},
+  {q:'«Lo compré»: «lo» sustituye a un…', op:['CD','CI','Sujeto','CC'], ok:0, ex:'Lo/la = CD.'},
+  {q:'«Le di un regalo»: «le» es…', op:['CI','CD','Sujeto','Atributo'], ok:0, ex:'Le = CI.'},
+  {q:'«Camión» lleva tilde porque es…', op:['Aguda acabada en n','Llana','Esdrújula','Monosílaba'], ok:0, ex:'Agudas en n, s, vocal.'},
+  {q:'«Árbol» lleva tilde porque es…', op:['Llana acabada en consonante (no n ni s)','Aguda','Esdrújula','Diacrítica'], ok:0, ex:'Llana.'},
+  {q:'Las esdrújulas…', op:['Siempre llevan tilde','Nunca llevan tilde','Solo si acaban en n','A veces'], ok:0, ex:'Siempre.'},
+  {q:'«Tus ojos son como luceros» es un…', op:['Símil','Metáfora','Hipérbole','Personificación'], ok:0, ex:'Con «como».'},
+  {q:'«Tus ojos son luceros» es una…', op:['Metáfora','Comparación','Anáfora','Hipérbaton'], ok:0, ex:'Identificación.'},
+  {q:'El género que expresa sentimientos es el…', op:['Lírico','Narrativo','Teatral','Didáctico'], ok:0, ex:'Lírica.'},
+  {q:'¿Cuánto tiempo conviene dejar para la redacción?', op:['30-40 minutos','5 minutos','Nada','2 horas'], ok:0, ex:'Planificar y revisar.'},
+  {q:'¿Cuál NO es un conector?', op:['Mesa','Sin embargo','Además','Por tanto'], ok:0, ex:'Mesa es un sustantivo.'},
+  {q:'Antes de entregar el examen hay que…', op:['Revisar ortografía y tildes','Borrar todo','Irse corriendo','Cambiar el bolígrafo'], ok:0, ex:'5 minutos de repaso.'}
+]};
+JUEGOS['ingles-use-of-english'] = { ambito:'comunicacion', titulo:'Use of English: test intensivo', preguntas:[
+  {q:'He ___ two brothers.', op:['has got','have got','is','are'], ok:0, ex:'He has got.'},
+  {q:"She ___ like coffee.", op:["doesn't","don't","isn't","not"], ok:0, ex:'She doesn’t.'},
+  {q:'I ___ 20 years old.', op:['am','have','has','do'], ok:0, ex:'Edad con be.'},
+  {q:'People ___ very friendly here.', op:['are','is','be','was'], ok:0, ex:'People es plural.'},
+  {q:'Look! It ___.', op:['is raining','rains','rained','rain'], ok:0, ex:'Ahora.'},
+  {q:'I ___ to the beach yesterday.', op:['went','go','have gone','going'], ok:0, ex:'Past simple.'},
+  {q:'___ you go out last night?', op:['Did','Do','Were','Have'], ok:0, ex:'Did + infinitivo.'},
+  {q:'I was sleeping when the phone ___.', op:['rang','was ringing','rings','ring'], ok:0, ex:'Past simple interrumpe.'},
+  {q:'Have you ever ___ to Granada?', op:['been','went','go','be'], ok:0, ex:'Participio.'},
+  {q:"I think it ___ rain tomorrow.", op:['will','is','going','does'], ok:0, ex:'Predicción.'},
+  {q:"We're ___ visit my aunt on Sunday.", op:['going to','will','go to','gonna to'], ok:0, ex:'Plan.'},
+  {q:'Madrid is ___ than Málaga.', op:['bigger','biggest','more big','big'], ok:0, ex:'Comparativo.'},
+  {q:'This is the ___ day of the year.', op:['best','better','goodest','most good'], ok:0, ex:'Superlativo.'},
+  {q:'You ___ smoke here. It\'s forbidden.', op:["mustn't","don't have to","should","can"], ok:0, ex:'Prohibición.'},
+  {q:'If it rains, we ___ at home.', op:['will stay','stay will','stayed','would stays'], ok:0, ex:'First conditional.'},
+  {q:'The Alhambra ___ built in the 13th and 14th centuries.', op:['was','is','were','has'], ok:0, ex:'Pasiva.'},
+  {q:'The man ___ lives next door is a doctor.', op:['who','which','where','what'], ok:0, ex:'Persona.'},
+  {q:'The class starts ___ 10 o\'clock.', op:['at','on','in','to'], ok:0, ex:'Hora: at.'},
+  {q:'My birthday is ___ May.', op:['in','on','at','to'], ok:0, ex:'Mes: in.'},
+  {q:'I have ___ apple.', op:['an','a','some','any'], ok:0, ex:'Vocal: an.'},
+  {q:"There isn't ___ milk.", op:['any','some','many','a'], ok:0, ex:'Negativa.'},
+  {q:'How ___ people came?', op:['many','much','lot','any'], ok:0, ex:'Contable.'}
+]};
+
+/* ===================== SOCIAL · CLASE 20 ===================== */
+TEMAS['social-ciudadania'] = { ambito:'social', area:'Ciudadanía', clase:20, titulo:'Ciudadanía: derechos humanos, igualdad, democracia y participación; globalización y Agenda 2030',
+  intro:'Lo que nos une como ciudadanos y ciudadanas: nuestros derechos y deberes, la igualdad entre mujeres y hombres, cómo participar en democracia y los retos de un mundo globalizado.',
+  apartados:[
+    {h:'1. Los derechos humanos', html:`
+      <p>Son los derechos que tiene <b>toda persona</b> por el hecho de serlo, sin distinción. La <b>Declaración Universal de los Derechos Humanos</b> (ONU, 1948) tiene 30 artículos.</p>
+      <ul><li>Derechos <b>civiles y políticos</b>: vida, libertad, igualdad ante la ley, libertad de expresión, votar.</li>
+      <li>Derechos <b>económicos, sociales y culturales</b>: trabajo, educación, salud, vivienda.</li>
+      <li>Derechos de <b>tercera generación</b>: medio ambiente sano, paz, desarrollo.</li></ul>
+      <p>Organizaciones que los defienden: la ONU, Amnistía Internacional, Cruz Roja, Save the Children… En España, el <b>Defensor del Pueblo</b> (y en Andalucía, el Defensor del Pueblo Andaluz).</p>`},
+    {h:'2. La igualdad de género', html:`
+      <ul><li>La Constitución prohíbe la discriminación por sexo (art. 14).</li>
+      <li>Aún hay desigualdades: <b>brecha salarial</b> (las mujeres cobran de media menos), más paro y precariedad, el reparto desigual de los cuidados y las tareas de casa, el «techo de cristal» y la <b>violencia de género</b>.</li>
+      <li><b>Corresponsabilidad</b>: repartir por igual tareas y cuidados.</li>
+      <li>Días clave: <b>8 de marzo</b> (Día Internacional de la Mujer) y <b>25 de noviembre</b> (contra la violencia de género).</li></ul>
+      <p class="ojo">Teléfono contra la violencia de género: <b>016</b> (gratuito, no deja rastro en la factura).</p>`},
+    {h:'3. La democracia y la participación', html:`
+      <ul><li>En una <b>democracia</b> el poder reside en el pueblo, que elige a sus representantes en <b>elecciones</b> libres. Hay <b>división de poderes</b> y se respetan los derechos.</li>
+      <li>Elecciones en España: generales (Congreso y Senado), autonómicas (Parlamento de Andalucía), municipales (ayuntamiento) y europeas. Se vota desde los <b>18 años</b>.</li>
+      <li>Otras formas de participar: asociaciones vecinales y juveniles, ONG, voluntariado, sindicatos, consejos de la juventud, recogidas de firmas, manifestaciones pacíficas.</li>
+      <li><b>Deberes</b>: cumplir las leyes, pagar impuestos, respetar a los demás, cuidar lo público.</li></ul>`},
+    {h:'4. La globalización', html:`
+      <p>El mundo está cada vez más <b>interconectado</b>: comercio internacional, empresas multinacionales, internet, viajes, migraciones.</p>
+      <div class="tabla"><table><tr><th>Ventajas</th><th>Inconvenientes</th></tr>
+      <tr><td>Más intercambio cultural y de información, productos más baratos, cooperación entre países</td><td>Desigualdad entre países ricos y pobres, deslocalización de empresas, pérdida de culturas locales, impacto ambiental del transporte</td></tr></table></div>`},
+    {h:'5. La Agenda 2030 y los ODS', html:`
+      <p>En 2015 la ONU aprobó <b>17 Objetivos de Desarrollo Sostenible</b> para 2030. Algunos:</p>
+      <ol><li>Fin de la pobreza</li><li>Hambre cero</li><li>Salud y bienestar</li><li>Educación de calidad</li><li>Igualdad de género</li><li>Agua limpia</li><li>Energía asequible y no contaminante</li><li>Trabajo decente y crecimiento económico</li><li value="13">Acción por el clima</li><li value="16">Paz, justicia e instituciones sólidas</li></ol>
+      <p class="ej">Tú también participas: estudiar (ODS 4), reciclar (ODS 12), no desperdiciar agua (ODS 6), tratar a todos por igual (ODS 5 y 10).</p>`}
+  ], juego:'social-ciudadania' };
+JUEGOS['social-ciudadania'] = { ambito:'social', titulo:'Ciudadanía y Agenda 2030', preguntas:[
+  {q:'La Declaración Universal de los Derechos Humanos es de…', op:['1948','1978','1789','2015'], ok:0, ex:'ONU.'},
+  {q:'¿Cuántos artículos tiene?', op:['30','17','100','10'], ok:0, ex:'30.'},
+  {q:'El derecho a la educación es un derecho…', op:['Social','Político','De tercera generación','Militar'], ok:0, ex:'Económico, social y cultural.'},
+  {q:'El derecho a un medio ambiente sano es de…', op:['Tercera generación','Primera generación','Ninguna','Solo de Europa'], ok:0, ex:'Tercera.'},
+  {q:'El artículo 14 de la Constitución prohíbe…', op:['La discriminación','Votar','Trabajar','Viajar'], ok:0, ex:'Igualdad ante la ley.'},
+  {q:'La diferencia media de sueldo entre hombres y mujeres se llama…', op:['Brecha salarial','Techo de cristal','Corresponsabilidad','Paridad'], ok:0, ex:'Brecha.'},
+  {q:'Repartir por igual las tareas de casa es…', op:['Corresponsabilidad','Globalización','Brecha','Inflación'], ok:0, ex:'Corresponsabilidad.'},
+  {q:'El Día Internacional de la Mujer es el…', op:['8 de marzo','25 de noviembre','28 de febrero','1 de mayo'], ok:0, ex:'8M.'},
+  {q:'El teléfono contra la violencia de género es el…', op:['016','112','091','010'], ok:0, ex:'Gratuito y no deja rastro.'},
+  {q:'En España se puede votar desde los…', op:['18 años','16 años','21 años','14 años'], ok:0, ex:'Mayoría de edad.'},
+  {q:'En las elecciones municipales se elige…', op:['El ayuntamiento','El Congreso','El Parlamento Europeo','El rey'], ok:0, ex:'Municipales.'},
+  {q:'¿Cuál es una forma de participar?', op:['El voluntariado','No votar nunca','Romper el mobiliario','Ignorar las leyes'], ok:0, ex:'Participación ciudadana.'},
+  {q:'Un deber ciudadano es…', op:['Pagar impuestos','Cobrar sin trabajar','No respetar a otros','Contaminar'], ok:0, ex:'Deberes.'},
+  {q:'La globalización es…', op:['La interconexión mundial','El aislamiento','Una guerra','Un impuesto'], ok:0, ex:'Comercio, internet, viajes.'},
+  {q:'Un inconveniente de la globalización es…', op:['La deslocalización de empresas','El intercambio cultural','Los productos baratos','La cooperación'], ok:0, ex:'Se van las fábricas.'},
+  {q:'¿Cuántos ODS tiene la Agenda 2030?', op:['17','30','10','2030'], ok:0, ex:'17.'},
+  {q:'El ODS 4 es…', op:['Educación de calidad','Hambre cero','Acción por el clima','Agua limpia'], ok:0, ex:'Educación.'},
+  {q:'El ODS 5 es…', op:['Igualdad de género','Fin de la pobreza','Vida submarina','Energía limpia'], ok:0, ex:'Igualdad.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 20 ===================== */
 TEMAS['lengua-oracion-3'] = { ambito:'comunicacion', area:'Lengua', clase:20, titulo:'La oración III: clases de oraciones simples y nociones de la oración compuesta',
   intro:'Clasificamos las oraciones según lo que quiere decir el hablante y según su verbo, y vemos cómo se unen varias oraciones para formar una compuesta.',

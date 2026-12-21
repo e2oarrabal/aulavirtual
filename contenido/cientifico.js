@@ -23,7 +23,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:8, s:'2026-11-23', ta:'mat-si-unidades', tb:'cie-aula-relieve', a:'Bloque 4 · Tema 1 Sistema Internacional de Unidades', b:'Bloque 2 · Tema 4 Un aula en mi casa y Bloque 3 · Tema 1 El relieve terrestre'},
         {n:9, s:'2026-11-30', ta:'mat-unidades-derivadas', tb:'cie-energia-celula', a:'Bloque 4 · Tema 2 Unidades derivadas', b:'Bloque 3 · Tema 2 La energía interna de la Tierra y Tema 3 La célula y la genética'},
         {n:10, s:'2026-12-07', ta:'mat-algebra-1', tb:'cie-evolucion-materia', a:'Bloque 5 · Tema 3 Álgebra básica I: expresiones y ecuaciones de primer grado', b:'Bloque 3 · Tema 4 La evolución y Bloque 4 · Tema 3 Estados de agregación, mezclas y disoluciones'},
-        {n:11, s:'2026-12-14', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
+        {n:11, s:'2026-12-14', ta:'mat-algebra-2', tb:'cie-materiales-agua', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
         {n:12, s:'2027-01-11', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
         {n:13, s:'2027-01-18', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
         {n:14, s:'2027-01-25', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
@@ -1295,4 +1295,142 @@ JUEGOS['cie-evolucion-materia'] = { ambito:'cientifico', titulo:'Evolución y es
   {q:'Para separar agua y arena usamos…', op:['Filtración','Imantación','Destilación','Sublimación'], ok:0, ex:'El filtro retiene la arena.'},
   {q:'En las salinas de Cádiz se obtiene la sal por…', op:['Evaporación','Filtración','Decantación','Imantación'], ok:0, ex:'El agua se evapora y queda la sal.'},
   {q:'El agua es…', op:['Un compuesto (sustancia pura)','Una mezcla','Un elemento','Una disolución'], ok:0, ex:'Formada por hidrógeno y oxígeno, composición fija.'}
+]};
+
+/* ===================== CLASE 11 ===================== */
+TEMAS['mat-algebra-2'] = { ambito:'cientifico', area:'Matemáticas', clase:11, titulo:'Álgebra II: sistemas de ecuaciones y problemas',
+  intro:'Cuando un problema tiene dos cosas que no conocemos, usamos dos letras (x e y) y dos ecuaciones: un sistema. Aprendemos tres formas de resolverlo y a plantear problemas.',
+  apartados:[
+    {h:'1. ¿Qué es un sistema de ecuaciones?', html:`
+      <p>Un <b>sistema de dos ecuaciones con dos incógnitas</b> son dos ecuaciones que se tienen que cumplir a la vez:</p>
+      <p class="ej">x + y = 10<br>x − y = 2</p>
+      <p>La <b>solución</b> es la pareja de números que cumple las dos: aquí <b>x = 6, y = 4</b> (6 + 4 = 10 y 6 − 4 = 2).</p>
+      <p class="ojo">Comprueba siempre la solución en <b>las dos</b> ecuaciones. Si solo cumple una, está mal.</p>`},
+    {h:'2. Método de sustitución', html:`
+      <ol><li>Despeja una letra en una ecuación (la que sea más fácil).</li><li>Sustitúyela en la otra ecuación: te queda una ecuación con una sola letra.</li><li>Resuélvela.</li><li>Calcula la otra letra.</li></ol>
+      <p class="ej">x + y = 10 ; 2x − y = 5<br>1) De la primera: y = 10 − x<br>2) En la segunda: 2x − (10 − x) = 5<br>3) 2x − 10 + x = 5 → 3x = 15 → <b>x = 5</b><br>4) y = 10 − 5 → <b>y = 5</b></p>
+      <details><summary>Practica: x + y = 7 ; x − y = 1</summary><p>x = 7 − y → (7 − y) − y = 1 → 7 − 2y = 1 → y = 3; x = 4. <b>x = 4, y = 3</b></p></details>`},
+    {h:'3. Métodos de igualación y reducción', html:`
+      <p><b>Igualación:</b> despeja la misma letra en las dos ecuaciones e iguala los resultados.</p>
+      <p class="ej">y = 2x + 1 ; y = x + 4 → 2x + 1 = x + 4 → <b>x = 3</b> → y = 3 + 4 = <b>7</b></p>
+      <p><b>Reducción:</b> sumas o restas las dos ecuaciones para que desaparezca una letra. Si hace falta, antes multiplicas una ecuación por un número.</p>
+      <p class="ej">x + y = 10 ; x − y = 2 → sumamos: 2x = 12 → <b>x = 6</b> → 6 + y = 10 → <b>y = 4</b></p>
+      <p class="ej">2x + y = 8 ; x + y = 5 → restamos: x = 3 → 3 + y = 5 → <b>y = 2</b></p>
+      <p class="ojo">Los tres métodos dan la misma solución. Elige el que te resulte más cómodo: si una letra ya está despejada, sustitución o igualación; si una letra tiene coeficientes iguales u opuestos, reducción.</p>`},
+    {h:'4. Problemas con sistemas', html:`
+      <ol><li>Elige qué es <b>x</b> y qué es <b>y</b>.</li><li>Escribe <b>dos ecuaciones</b> con los datos.</li><li>Resuelve el sistema.</li><li>Responde con una frase y comprueba.</li></ol>
+      <p class="ej"><b>Problema:</b> en un cine de Málaga, 2 entradas de adulto y 1 de niño cuestan 20 €, y 1 de adulto y 1 de niño cuestan 13 €. ¿Cuánto cuesta cada una?<br>x = adulto, y = niño → 2x + y = 20 ; x + y = 13 → restando: x = 7 → y = 6. <b>Adulto 7 €, niño 6 €.</b></p>
+      <p class="ej"><b>Problema:</b> en un aparcamiento hay coches y motos: 20 vehículos y 64 ruedas. ¿Cuántos hay de cada?<br>x = coches, y = motos → x + y = 20 ; 4x + 2y = 64 → y = 20 − x → 4x + 40 − 2x = 64 → 2x = 24 → x = 12, y = 8. <b>12 coches y 8 motos.</b></p>
+      <details><summary>Practica: dos números suman 30 y su diferencia es 6. ¿Cuáles son?</summary><p>x + y = 30 ; x − y = 6 → 2x = 36 → x = 18, y = 12.</p></details>`},
+    {h:'5. Repaso: ecuaciones y problemas de una incógnita', html:`
+      <p>No todos los problemas necesitan un sistema. Si puedes escribir todo con una sola letra, es más rápido:</p>
+      <p class="ej">Una camiseta y un pantalón cuestan 45 €. El pantalón cuesta el doble que la camiseta.<br>Camiseta: x; pantalón: 2x → x + 2x = 45 → 3x = 45 → x = 15. <b>Camiseta 15 €, pantalón 30 €.</b></p>
+      <p class="ej">Porcentajes con ecuaciones: tras una rebaja del 20 % pago 40 €. ¿Cuánto costaba? 0,8·x = 40 → x = 40 : 0,8 = <b>50 €</b></p>
+      <details><summary>Practica: el perímetro de un rectángulo es 36 cm y el largo mide 4 cm más que el ancho. ¿Cuánto mide cada lado?</summary><p>Ancho x, largo x + 4 → 2x + 2(x + 4) = 36 → 4x + 8 = 36 → x = 7. <b>Ancho 7 cm y largo 11 cm.</b></p></details>`}
+  ],
+  juego:'mat-algebra-2'
+};
+TEMAS['mat-algebra-2'].ficha = { ejercicios:[
+  {e:'Comprueba si x = 3, y = 2 es solución de cada sistema:', items:['a) x + y = 5 ; x − y = 1','b) 2x + y = 9 ; x + 2y = 6','c) x + y = 5 ; 3x − y = 8'], lineas:3, sol:'a) Sí (5 y 1) · b) No: 2·3 + 2 = 8, no 9 · c) No: 9 − 2 = 7, no 8'},
+  {e:'Resuelve por el método que prefieras:', items:['a) x + y = 12 ; x − y = 4','b) y = x + 3 ; x + y = 11','c) 2x + y = 10 ; x + y = 7','d) x + 2y = 8 ; x − y = 2'], lineas:5, sol:'a) x = 8, y = 4 · b) x = 4, y = 7 · c) x = 3, y = 4 · d) x = 4, y = 2'},
+  {e:'Por 3 cafés y 2 tostadas pagamos 7,50 €; por 1 café y 1 tostada, 3 €. ¿Cuánto cuesta cada cosa?', items:[], lineas:5, sol:'3x + 2y = 7,5 ; x + y = 3 → y = 3 − x → 3x + 6 − 2x = 7,5 → x = 1,5. Café 1,50 € y tostada 1,50 €.'},
+  {e:'En una granja hay gallinas y conejos: 15 cabezas y 44 patas. ¿Cuántos hay de cada?', items:[], lineas:5, sol:'x + y = 15 ; 2x + 4y = 44 → x = 15 − y → 30 − 2y + 4y = 44 → y = 7. 8 gallinas y 7 conejos.'}
+]};
+
+TEMAS['cie-materiales-agua'] = { ambito:'cientifico', area:'Ciencias', clase:11, titulo:'Los materiales y el agua',
+  intro:'Todo lo que usamos está hecho de materiales: ¿de dónde salen, qué propiedades tienen y cómo los reciclamos? Y el agua, la sustancia más importante para la vida: su composición, sus propiedades y por qué hay que cuidarla en Andalucía.',
+  apartados:[
+    {h:'1. Materias primas y materiales', html:`
+      <p>Una <b>materia prima</b> es lo que sacamos directamente de la naturaleza (madera, petróleo, arcilla, minerales). Al transformarla obtenemos <b>materiales</b> con los que fabricamos objetos.</p>
+      <div class="tabla"><table>
+        <tr><th>Material</th><th>Origen</th><th>Ejemplos de uso</th></tr>
+        <tr><td>Madera y papel</td><td>Árboles</td><td>Muebles, cajas, libros</td></tr>
+        <tr><td>Metales (hierro, acero, aluminio, cobre)</td><td>Minerales</td><td>Estructuras, latas, cables</td></tr>
+        <tr><td>Plásticos</td><td>Petróleo</td><td>Envases, juguetes, tuberías</td></tr>
+        <tr><td>Cerámica y vidrio</td><td>Arcilla y arena</td><td>Ladrillos, platos, botellas</td></tr>
+        <tr><td>Textiles</td><td>Algodón, lana (naturales) o petróleo (sintéticos)</td><td>Ropa</td></tr>
+      </table></div>
+      <p class="ej">Andalucía es tierra de olivos, pero también de canteras: el mármol de Macael (Almería) se usa en suelos y fachadas de todo el mundo.</p>`},
+    {h:'2. Propiedades de los materiales', html:`
+      <ul>
+        <li><b>Dureza:</b> resistencia a ser rayado (el diamante es el más duro).</li>
+        <li><b>Fragilidad:</b> se rompe fácilmente al golpearlo (el vidrio). Lo contrario es <b>tenacidad</b>.</li>
+        <li><b>Elasticidad:</b> recupera su forma (una goma). <b>Plasticidad:</b> se deforma y no la recupera (la plastilina).</li>
+        <li><b>Conductividad:</b> deja pasar el calor o la electricidad. Los metales son buenos conductores; el plástico y la madera son <b>aislantes</b>.</li>
+        <li><b>Densidad:</b> masa por volumen (d = m/V). El corcho flota porque es menos denso que el agua.</li>
+      </ul>
+      <p class="ojo">Por eso los cables son de cobre (conduce) y van forrados de plástico (aísla).</p>`},
+    {h:'3. Reducir, reutilizar y reciclar', html:`
+      <p>Fabricar materiales gasta energía y recursos, y los residuos contaminan. Por eso seguimos la regla de las <b>tres erres</b>: <b>reducir</b> (comprar y tirar menos), <b>reutilizar</b> (dar otro uso) y <b>reciclar</b> (convertir el residuo en material nuevo).</p>
+      <div class="tabla"><table>
+        <tr><th>Contenedor</th><th>Qué va</th></tr>
+        <tr><td>Amarillo</td><td>Envases de plástico, latas y briks</td></tr>
+        <tr><td>Azul</td><td>Papel y cartón</td></tr>
+        <tr><td>Verde</td><td>Vidrio (botellas y tarros, sin tapón)</td></tr>
+        <tr><td>Marrón</td><td>Restos orgánicos (comida)</td></tr>
+        <tr><td>Gris</td><td>Resto</td></tr>
+      </table></div>`},
+    {h:'4. El agua: composición y propiedades', html:`
+      <p>El agua es un <b>compuesto</b>: cada molécula tiene <b>dos átomos de hidrógeno y uno de oxígeno</b> (<b>H₂O</b>).</p>
+      <ul>
+        <li>Es el único compuesto que en la Tierra se encuentra de forma natural en los <b>tres estados</b>: hielo, agua líquida y vapor.</li>
+        <li>Hierve a <b>100 °C</b> y se congela a <b>0 °C</b> (a nivel del mar).</li>
+        <li>El hielo es <b>menos denso</b> que el agua líquida: por eso flota y los lagos se congelan solo por arriba.</li>
+        <li>Es el <b>disolvente universal</b>: disuelve muchísimas sustancias (sales, azúcar, gases).</li>
+        <li>Tarda en calentarse y en enfriarse: por eso en la costa (Málaga, Cádiz) el clima es más suave que en el interior.</li>
+      </ul>`},
+    {h:'5. El ciclo del agua y su cuidado', html:`
+      <p>El agua se mueve sin parar: se <b>evapora</b> del mar y los ríos, se <b>condensa</b> formando nubes, cae como <b>precipitación</b> (lluvia, nieve), corre por ríos o se <b>infiltra</b> en el suelo (aguas subterráneas, acuíferos) y vuelve al mar.</p>
+      <p>Casi toda el agua de la Tierra es salada (unos 97 %). Del agua dulce, la mayor parte está helada: el agua que podemos usar es muy poca.</p>
+      <p class="ej">En Andalucía las sequías son frecuentes y los embalses bajan mucho. La mayor parte del agua se usa en la agricultura (regadíos). Cerrar el grifo al lavarse los dientes, ducharse en vez de bañarse o reparar las fugas ayuda.</p>
+      <p><b>Potabilización y depuración:</b> el agua que bebemos se trata en una potabilizadora (ETAP) para quitarle suciedad y microbios; el agua sucia de casa se limpia en una depuradora (EDAR) antes de devolverla al río o al mar.</p>`}
+  ],
+  juego:'cie-materiales-agua'
+};
+
+JUEGOS['mat-algebra-2'] = { ambito:'cientifico', titulo:'Álgebra II: sistemas de ecuaciones', preguntas:[
+  {q:'Un sistema de ecuaciones 2×2 tiene…', op:['Dos ecuaciones y dos incógnitas','Una ecuación y dos incógnitas','Dos ecuaciones y una incógnita','Tres ecuaciones'], ok:0, ex:'Por ejemplo x e y con dos ecuaciones.'},
+  {q:'¿Es x = 6, y = 4 solución de x + y = 10 ; x − y = 2?', op:['Sí','No, solo de la primera','No, solo de la segunda','No de ninguna'], ok:0, ex:'6 + 4 = 10 y 6 − 4 = 2.'},
+  {q:'Resuelve: x + y = 10 ; x − y = 2', op:['x = 6, y = 4','x = 4, y = 6','x = 5, y = 5','x = 8, y = 2'], ok:0, ex:'Sumando: 2x = 12.'},
+  {q:'Resuelve: x + y = 7 ; x − y = 1', op:['x = 4, y = 3','x = 3, y = 4','x = 5, y = 2','x = 6, y = 1'], ok:0, ex:'2x = 8 → x = 4.'},
+  {q:'En el método de sustitución, primero…', op:['Despejas una letra en una ecuación','Sumas las ecuaciones','Igualas las dos ecuaciones','Multiplicas por 10'], ok:0, ex:'Luego la sustituyes en la otra.'},
+  {q:'En el método de reducción…', op:['Sumas o restas las ecuaciones para eliminar una letra','Despejas la misma letra en las dos','Dibujas una gráfica','Pruebas números al azar'], ok:0, ex:'Así queda una sola incógnita.'},
+  {q:'En el método de igualación…', op:['Despejas la misma letra en las dos y las igualas','Sumas las ecuaciones','Multiplicas las ecuaciones','Eliminas los paréntesis'], ok:0, ex:'Por ejemplo y = … = …'},
+  {q:'Resuelve: y = 2x + 1 ; y = x + 4', op:['x = 3, y = 7','x = 1, y = 3','x = 4, y = 9','x = 2, y = 5'], ok:0, ex:'2x + 1 = x + 4 → x = 3.'},
+  {q:'Resuelve: 2x + y = 8 ; x + y = 5', op:['x = 3, y = 2','x = 2, y = 3','x = 4, y = 0','x = 1, y = 4'], ok:0, ex:'Restando: x = 3.'},
+  {q:'Si y = 10 − x y 2x − y = 5, al sustituir queda…', op:['2x − (10 − x) = 5','2x − 10 − x = 5','2(10 − x) = 5','x − 10 = 5'], ok:0, ex:'Cuidado con el paréntesis y el signo menos.'},
+  {q:'2x − (10 − x) = 5 →', op:['3x − 10 = 5','x − 10 = 5','3x + 10 = 5','x + 10 = 5'], ok:0, ex:'−(10 − x) = −10 + x.'},
+  {q:'Dos números suman 30 y se diferencian en 6. ¿Cuál es el mayor?', op:['18','12','24','15'], ok:0, ex:'2x = 36 → 18.'},
+  {q:'2 entradas de adulto y 1 de niño: 20 €. 1 de adulto y 1 de niño: 13 €. ¿Adulto?', op:['7 €','6 €','10 €','13 €'], ok:0, ex:'Restando ecuaciones: x = 7.'},
+  {q:'20 vehículos entre coches y motos con 64 ruedas. ¿Cuántos coches?', op:['12','8','16','10'], ok:0, ex:'4x + 2(20 − x) = 64 → x = 12.'},
+  {q:'Gallinas y conejos: 15 cabezas y 44 patas. ¿Cuántos conejos?', op:['7','8','11','4'], ok:0, ex:'2(15 − y) + 4y = 44 → y = 7.'},
+  {q:'«El pantalón cuesta el doble que la camiseta (x)». El pantalón es…', op:['2x','x + 2','x/2','x²'], ok:0, ex:'Doble = 2x.'},
+  {q:'Camiseta x y pantalón 2x cuestan 45 €. ¿Camiseta?', op:['15 €','22,5 €','30 €','9 €'], ok:0, ex:'3x = 45.'},
+  {q:'Tras una rebaja del 20 % pago 40 €. ¿Precio inicial?', op:['50 €','48 €','60 €','32 €'], ok:0, ex:'0,8x = 40 → x = 50.'},
+  {q:'Perímetro 36 cm; el largo mide 4 cm más que el ancho. ¿Ancho?', op:['7 cm','9 cm','11 cm','8 cm'], ok:0, ex:'2x + 2(x + 4) = 36 → x = 7.'},
+  {q:'Para comprobar la solución de un sistema…', op:['Sustituyes en las dos ecuaciones','Basta con una ecuación','Sumas x e y','No se puede comprobar'], ok:0, ex:'Tiene que cumplir las dos.'}
+]};
+
+JUEGOS['cie-materiales-agua'] = { ambito:'cientifico', titulo:'Los materiales y el agua', preguntas:[
+  {q:'Una materia prima es…', op:['Lo que se saca directamente de la naturaleza','Un objeto ya fabricado','Un residuo','Un tipo de plástico'], ok:0, ex:'Madera, petróleo, arcilla…'},
+  {q:'Los plásticos se obtienen sobre todo del…', op:['Petróleo','Algodón','Hierro','Agua'], ok:0, ex:'Son derivados del petróleo.'},
+  {q:'El vidrio se fabrica a partir de…', op:['Arena','Madera','Petróleo','Lana'], ok:0, ex:'Arena (sílice) fundida.'},
+  {q:'El mármol de Macael está en…', op:['Almería','Sevilla','Huelva','Jaén'], ok:0, ex:'Una de las canteras más famosas.'},
+  {q:'Un material que se rompe fácilmente al golpearlo es…', op:['Frágil','Tenaz','Elástico','Dúctil'], ok:0, ex:'Como el vidrio.'},
+  {q:'Un material que recupera su forma es…', op:['Elástico','Plástico','Frágil','Duro'], ok:0, ex:'Como una goma.'},
+  {q:'¿Qué material es buen conductor de la electricidad?', op:['Cobre','Plástico','Madera','Vidrio'], ok:0, ex:'Los metales conducen.'},
+  {q:'¿Por qué los cables van forrados de plástico?', op:['Porque el plástico es aislante','Porque conduce mejor','Por el color','Para que pesen más'], ok:0, ex:'Evita descargas.'},
+  {q:'El corcho flota en el agua porque…', op:['Es menos denso que el agua','Es más denso','Es un metal','Es elástico'], ok:0, ex:'Menor densidad.'},
+  {q:'Las latas y los envases de plástico van al contenedor…', op:['Amarillo','Azul','Verde','Marrón'], ok:0, ex:'Envases ligeros.'},
+  {q:'El papel y el cartón van al contenedor…', op:['Azul','Amarillo','Verde','Gris'], ok:0, ex:'Azul.'},
+  {q:'Las botellas de vidrio van al contenedor…', op:['Verde','Amarillo','Azul','Marrón'], ok:0, ex:'Sin el tapón.'},
+  {q:'Las tres erres son…', op:['Reducir, reutilizar y reciclar','Romper, reparar, recoger','Regar, recoger, reciclar','Reducir, rellenar, repetir'], ok:0, ex:'En ese orden de importancia.'},
+  {q:'La fórmula del agua es…', op:['H₂O','CO₂','O₂','NaCl'], ok:0, ex:'Dos hidrógenos y un oxígeno.'},
+  {q:'El agua es…', op:['Un compuesto','Un elemento','Una mezcla','Un metal'], ok:0, ex:'Formada por H y O.'},
+  {q:'¿Por qué flota el hielo?', op:['Es menos denso que el agua líquida','Es más denso','Tiene aire dentro siempre','Por la sal'], ok:0, ex:'Una propiedad rara y muy importante.'},
+  {q:'Al agua se le llama disolvente universal porque…', op:['Disuelve muchísimas sustancias','Está en todo el universo','Es transparente','No tiene sabor'], ok:0, ex:'Sales, azúcar, gases…'},
+  {q:'En el ciclo del agua, la formación de nubes se debe a la…', op:['Condensación','Evaporación','Infiltración','Fusión'], ok:0, ex:'El vapor se enfría y se condensa.'},
+  {q:'Aproximadamente, ¿qué parte del agua de la Tierra es salada?', op:['97 %','50 %','10 %','75 %'], ok:0, ex:'Casi toda.'},
+  {q:'En Andalucía, la mayor parte del agua se usa en…', op:['La agricultura','Las casas','Las piscinas','Los coches'], ok:0, ex:'Sobre todo regadíos.'},
+  {q:'El agua sucia de las casas se limpia en una…', op:['Depuradora (EDAR)','Potabilizadora','Desaladora de casa','Fuente'], ok:0, ex:'Antes de volver al río o al mar.'}
 ]};

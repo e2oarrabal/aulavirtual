@@ -26,7 +26,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:11, s:'2026-12-14', ta:'mat-algebra-2', tb:'cie-materiales-agua', a:'Bloque 5 · Tema 3 Álgebra básica II: sistemas y problemas', b:'Bloque 4 · Tema 4 Materiales y Bloque 5 · Tema 1 El agua: composición y propiedades'},
         {n:12, s:'2027-01-11', ta:'mat-geometria-1', tb:'cie-agua-ecosistemas', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
         {n:13, s:'2027-01-18', ta:'mat-geometria-2', tb:'cie-recursos-impacto', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
-        {n:14, s:'2027-01-25', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
+        {n:14, s:'2027-01-25', ta:'mat-estadistica-1', tb:'cie-sostenibilidad-alimentacion', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
         {n:15, s:'2027-02-01', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
         {n:16, s:'2027-02-08', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
         {n:17, s:'2027-02-15', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
@@ -1674,4 +1674,110 @@ JUEGOS['cie-recursos-impacto'] = { ambito:'cientifico', titulo:'Recursos natural
   {q:'El desarrollo sostenible es…', op:['Cubrir nuestras necesidades sin perjudicar a las generaciones futuras','Producir lo máximo posible','No usar recursos','Construir más'], ok:0, ex:'Definición.'},
   {q:'La sobreexplotación de acuíferos amenaza a…', op:['Doñana','Sierra Nevada','Tabernas','El Torcal'], ok:0, ex:'Por los regadíos.'},
   {q:'Un recurso renovable se puede agotar si…', op:['Se sobreexplota','Llueve','Hace sol','Se recicla'], ok:0, ex:'Pesca excesiva, por ejemplo.'}
+]};
+
+/* ===================== CLASE 14 ===================== */
+TEMAS['mat-estadistica-1'] = { ambito:'cientifico', area:'Matemáticas', clase:14, titulo:'Estadística I: tablas de frecuencias y gráficos',
+  intro:'La estadística organiza datos para entenderlos: encuestas, resultados, precios. Aprendemos a hacer tablas de frecuencias y a leer y construir gráficos.',
+  apartados:[
+    {h:'1. Conceptos básicos', html:`
+      <ul><li><b>Población</b>: todo el grupo que se estudia (todos los jóvenes de Málaga).</li>
+      <li><b>Muestra</b>: la parte de la población que se pregunta (200 jóvenes).</li>
+      <li><b>Variable</b>: lo que se estudia. <b>Cualitativa</b> si son cualidades (color favorito, deporte) y <b>cuantitativa</b> si son números (edad, número de hermanos, altura).</li></ul>
+      <p class="ej">En una encuesta a 30 alumnos sobre cómo vienen a clase (andando, bus, moto…), la variable es <b>cualitativa</b>.</p>`},
+    {h:'2. Tablas de frecuencias', html:`
+      <ul><li><b>Frecuencia absoluta (f)</b>: cuántas veces aparece cada dato.</li>
+      <li><b>Frecuencia relativa</b>: f dividido entre el total (n). Multiplicada por 100 da el <b>porcentaje</b>.</li></ul>
+      <div class="tabla"><table><tr><th>Transporte</th><th>f</th><th>Frec. relativa</th><th>%</th></tr>
+      <tr><td>Andando</td><td>12</td><td>12/30 = 0,4</td><td>40 %</td></tr>
+      <tr><td>Bus</td><td>9</td><td>0,3</td><td>30 %</td></tr>
+      <tr><td>Moto</td><td>6</td><td>0,2</td><td>20 %</td></tr>
+      <tr><td>Coche</td><td>3</td><td>0,1</td><td>10 %</td></tr>
+      <tr><td><b>Total</b></td><td><b>30</b></td><td><b>1</b></td><td><b>100 %</b></td></tr></table></div>
+      <p class="ojo">La suma de las frecuencias absolutas es el total; la de las relativas, 1; la de los porcentajes, 100.</p>`},
+    {h:'3. Diagrama de barras', html:`
+      <p>Cada dato tiene una barra cuya altura es su frecuencia. Sirve para comparar.</p>
+      <ul><li>En el eje horizontal, los datos (andando, bus…).</li><li>En el eje vertical, la frecuencia.</li></ul>
+      <p>Cuando los datos cambian con el tiempo (temperaturas de cada mes, paro cada año) se usa un <b>gráfico de líneas</b>, que muestra si algo sube o baja.</p>`},
+    {h:'4. Diagrama de sectores', html:`
+      <p>Un círculo dividido en partes («quesitos»). Cada sector es proporcional a su porcentaje. Sirve para ver el reparto de un total.</p>
+      <p>Grados de cada sector = porcentaje · 3,6 (porque el círculo tiene 360°).</p>
+      <p class="ej">Andando, 40 % → 40 · 3,6 = <b>144°</b>. Bus, 30 % → <b>108°</b>.</p>`},
+    {h:'5. Leer gráficos con sentido crítico', html:`
+      <ul><li>Lee el <b>título</b>, los <b>ejes</b> y las <b>unidades</b> antes de nada.</li>
+      <li>Fíjate si el eje vertical empieza en 0: si no, las diferencias parecen más grandes de lo que son.</li>
+      <li>Comprueba de dónde salen los datos (fuente) y cuántas personas se preguntaron.</li></ul>
+      <p class="ej">En la prueba suelen pedir: «¿Qué mes llovió más?», «¿Qué porcentaje de alumnos viene en bus?», «Construye el diagrama de barras con esta tabla».</p>`}
+  ], juego:'mat-estadistica-1' };
+TEMAS['mat-estadistica-1'].ficha = { ejercicios:[
+  {e:'Di si la variable es cualitativa o cuantitativa:', items:['a) Color de ojos','b) Número de hermanos','c) Peso','d) Equipo favorito'], lineas:2, sol:'a) Cualitativa · b) Cuantitativa · c) Cuantitativa · d) Cualitativa'},
+  {e:'Se preguntó a 20 personas su fruta favorita: naranja 8, plátano 5, manzana 4, fresa 3. Haz la tabla con frecuencia absoluta, relativa y porcentaje.', items:[], lineas:6, sol:'Naranja 8 · 0,4 · 40 %; Plátano 5 · 0,25 · 25 %; Manzana 4 · 0,2 · 20 %; Fresa 3 · 0,15 · 15 %. Total 20 · 1 · 100 %'},
+  {e:'Con los datos anteriores, ¿cuántos grados tendría el sector de la naranja en un diagrama de sectores?', items:[], lineas:2, sol:'40 · 3,6 = 144°'}
+]};
+
+TEMAS['cie-sostenibilidad-alimentacion'] = { ambito:'cientifico', area:'Ciencias', clase:14, titulo:'Contaminación y desarrollo sostenible · ¿Somos lo que comemos?',
+  intro:'Primero, los tipos de contaminación y cómo reducirlos. Después empezamos con la nutrición: qué son los nutrientes y qué alimentos los aportan.',
+  apartados:[
+    {h:'1. La contaminación', html:`
+      <ul><li><b>Del aire</b>: humos de coches, calefacciones e industrias. Provoca problemas respiratorios, <b>lluvia ácida</b> y el aumento del efecto invernadero. El <b>agujero de la capa de ozono</b> lo causaron gases como los CFC (ya prohibidos).</li>
+      <li><b>Del agua</b>: vertidos, fertilizantes, plásticos (microplásticos en el mar).</li>
+      <li><b>Del suelo</b>: basura, pesticidas, residuos tóxicos.</li>
+      <li><b>Acústica</b> (ruido) y <b>lumínica</b> (exceso de luz por la noche).</li></ul>`},
+    {h:'2. El desarrollo sostenible y la Agenda 2030', html:`
+      <p>El <b>desarrollo sostenible</b> busca el equilibrio entre la economía, la sociedad y el medio ambiente.</p>
+      <p>La ONU aprobó la <b>Agenda 2030</b> con 17 <b>Objetivos de Desarrollo Sostenible (ODS)</b>: fin de la pobreza, hambre cero, salud, educación de calidad, igualdad de género, agua limpia, energía asequible y no contaminante, acción por el clima, vida submarina, vida de ecosistemas terrestres…</p>
+      <p class="ej">Gestos sostenibles: reciclar, usar transporte público, no desperdiciar comida, comprar de cercanía, reparar en lugar de tirar.</p>`},
+    {h:'3. Alimentación y nutrición', html:`
+      <ul><li><b>Alimentación</b>: elegir y comer los alimentos. Es <b>voluntaria</b> y se puede educar.</li>
+      <li><b>Nutrición</b>: lo que hace el cuerpo con los alimentos para obtener energía y materiales. Es <b>involuntaria</b>.</li>
+      <li>Los <b>nutrientes</b> son las sustancias de los alimentos que el cuerpo usa.</li></ul>`},
+    {h:'4. Los nutrientes', html:`
+      <div class="tabla"><table><tr><th>Nutriente</th><th>Función</th><th>Alimentos</th></tr>
+      <tr><td><b>Hidratos de carbono</b> (glúcidos)</td><td>Energía rápida</td><td>Pan, pasta, arroz, patatas, legumbres, fruta</td></tr>
+      <tr><td><b>Grasas</b> (lípidos)</td><td>Energía de reserva</td><td>Aceite de oliva, mantequilla, frutos secos</td></tr>
+      <tr><td><b>Proteínas</b></td><td>Construir y reparar el cuerpo (músculos)</td><td>Carne, pescado, huevos, legumbres, lácteos</td></tr>
+      <tr><td><b>Vitaminas y minerales</b></td><td>Regulan el funcionamiento del cuerpo</td><td>Frutas, verduras, lácteos (calcio)</td></tr>
+      <tr><td><b>Agua</b></td><td>Transporte y temperatura</td><td>Agua, frutas, verduras</td></tr>
+      <tr><td><b>Fibra</b></td><td>Ayuda al intestino</td><td>Verduras, fruta, cereales integrales</td></tr></table></div>`},
+    {h:'5. La dieta mediterránea', html:`
+      <p>Una <b>dieta equilibrada</b> aporta todos los nutrientes en la cantidad adecuada. La <b>dieta mediterránea</b> es un buen modelo:</p>
+      <ul><li>Mucha fruta, verdura, legumbres y cereales.</li><li><b>Aceite de oliva</b> como grasa principal.</li><li>Pescado varias veces por semana; poca carne roja.</li><li>Agua como bebida; pocos dulces y ultraprocesados.</li><li>Y actividad física diaria.</li></ul>
+      <p class="ojo">La <b>pirámide de los alimentos</b> pone en la base lo que hay que comer más (cereales, frutas, verduras) y arriba lo que hay que comer poco (dulces, bollería).</p>`}
+  ], juego:'cie-sostenibilidad-alimentacion' };
+
+JUEGOS['mat-estadistica-1'] = { ambito:'cientifico', titulo:'Estadística I: tablas y gráficos', preguntas:[
+  {q:'El grupo completo que se estudia es la…', op:['Población','Muestra','Variable','Frecuencia'], ok:0, ex:'Población.'},
+  {q:'La parte de la población a la que se pregunta es la…', op:['Muestra','Variable','Media','Tabla'], ok:0, ex:'Muestra.'},
+  {q:'«Color favorito» es una variable…', op:['Cualitativa','Cuantitativa','Numérica','Continua'], ok:0, ex:'No es un número.'},
+  {q:'«Número de hermanos» es una variable…', op:['Cuantitativa','Cualitativa','Nominal','Gráfica'], ok:0, ex:'Es un número.'},
+  {q:'Las veces que se repite un dato es su…', op:['Frecuencia absoluta','Porcentaje','Media','Moda'], ok:0, ex:'f.'},
+  {q:'Frecuencia relativa de un dato que aparece 12 veces de 30:', op:['0,4','12','0,12','2,5'], ok:0, ex:'12 / 30.'},
+  {q:'0,3 en porcentaje es…', op:['30 %','3 %','0,3 %','300 %'], ok:0, ex:'× 100.'},
+  {q:'La suma de los porcentajes de una tabla es…', op:['100 %','1 %','El total de personas','50 %'], ok:0, ex:'100 %.'},
+  {q:'La suma de las frecuencias relativas es…', op:['1','100','0','El total'], ok:0, ex:'1.'},
+  {q:'Para ver cómo cambia algo con el tiempo se usa un gráfico de…', op:['Líneas','Sectores','Tarta','Pictograma'], ok:0, ex:'Muestra subidas y bajadas.'},
+  {q:'Para ver el reparto de un total se usa un diagrama de…', op:['Sectores','Líneas','Dispersión','Barras apiladas'], ok:0, ex:'«Quesitos».'},
+  {q:'Un sector del 25 % mide…', op:['90°','25°','45°','180°'], ok:0, ex:'25 · 3,6.'},
+  {q:'Un sector del 50 % mide…', op:['180°','50°','90°','360°'], ok:0, ex:'Medio círculo.'},
+  {q:'En un diagrama de barras, la altura de cada barra es…', op:['La frecuencia','El dato','El porcentaje siempre','El total'], ok:0, ex:'Frecuencia.'},
+  {q:'Antes de leer un gráfico hay que mirar…', op:['Título, ejes y unidades','Solo los colores','Solo la barra más alta','Nada'], ok:0, ex:'Lectura crítica.'},
+  {q:'Si 8 de 20 personas prefieren naranja, el porcentaje es…', op:['40 %','8 %','20 %','80 %'], ok:0, ex:'8/20 = 0,4.'}
+]};
+JUEGOS['cie-sostenibilidad-alimentacion'] = { ambito:'cientifico', titulo:'Contaminación, sostenibilidad y nutrientes', preguntas:[
+  {q:'La lluvia ácida se debe a la contaminación del…', op:['Aire','Suelo','Ruido','Luz'], ok:0, ex:'Gases de industrias y coches.'},
+  {q:'El agujero de la capa de ozono lo causaron gases…', op:['CFC','Oxígeno','Vapor de agua','Nitrógeno'], ok:0, ex:'Ya prohibidos.'},
+  {q:'El exceso de ruido es contaminación…', op:['Acústica','Lumínica','Química','Radiactiva'], ok:0, ex:'Acústica.'},
+  {q:'La Agenda 2030 tiene…', op:['17 ODS','10 ODS','5 ODS','30 ODS'], ok:0, ex:'Objetivos de Desarrollo Sostenible.'},
+  {q:'¿Qué gesto es sostenible?', op:['Usar transporte público','Tirar comida','Dejar el grifo abierto','Usar bolsas de un solo uso'], ok:0, ex:'Menos emisiones.'},
+  {q:'La nutrición es un proceso…', op:['Involuntario','Voluntario','Opcional','Solo de las plantas'], ok:0, ex:'Lo hace el cuerpo solo.'},
+  {q:'La alimentación es un acto…', op:['Voluntario','Involuntario','Automático','Inconsciente'], ok:0, ex:'Elegimos qué comer.'},
+  {q:'Los hidratos de carbono aportan sobre todo…', op:['Energía rápida','Calcio','Músculo','Vitaminas'], ok:0, ex:'Pan, pasta, arroz.'},
+  {q:'Las proteínas sirven para…', op:['Construir y reparar el cuerpo','Dar solo energía','Nada','Regular la temperatura'], ok:0, ex:'Músculos, tejidos.'},
+  {q:'¿Qué alimento es rico en proteínas?', op:['Huevos','Azúcar','Aceite','Lechuga'], ok:0, ex:'Y carne, pescado, legumbres.'},
+  {q:'El aceite de oliva es rico en…', op:['Grasas','Proteínas','Fibra','Hidratos'], ok:0, ex:'Lípidos saludables.'},
+  {q:'La fibra ayuda al…', op:['Intestino','Cerebro','Pelo','Corazón solamente'], ok:0, ex:'Tránsito intestinal.'},
+  {q:'Los lácteos aportan mucho…', op:['Calcio','Hierro','Vitamina C','Fibra'], ok:0, ex:'Para los huesos.'},
+  {q:'En la base de la pirámide de los alimentos están…', op:['Cereales, frutas y verduras','Dulces','Carnes rojas','Refrescos'], ok:0, ex:'Lo que más hay que comer.'},
+  {q:'La grasa principal de la dieta mediterránea es…', op:['El aceite de oliva','La mantequilla','La manteca','El aceite de palma'], ok:0, ex:'Aceite de oliva.'},
+  {q:'Una dieta equilibrada…', op:['Aporta todos los nutrientes en su justa medida','Solo tiene proteínas','Elimina las grasas','Es solo de frutas'], ok:0, ex:'Variedad y medida.'}
 ]};

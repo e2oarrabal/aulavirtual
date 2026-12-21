@@ -667,7 +667,7 @@ const AMBITOS = [
         {n:11, s:'2026-12-14', ta:'lengua-ortografia-2', tb:'ingles-repaso-trimestre', a:'Ortografía II: b/v, g/j, h, ll/y y puntuación; repaso del trimestre', b:'Repaso del trimestre'},
         {n:12, s:'2027-01-11', ta:'lengua-textos-2', tb:'ingles-comparatives', a:'Tipos de texto II: exposición y argumentación; la noticia y el artículo de opinión', b:'Comparativos y superlativos'},
         {n:13, s:'2027-01-18', ta:'lengua-oracion-1', tb:'ingles-futuro', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
-        {n:14, s:'2027-01-25', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
+        {n:14, s:'2027-01-25', ta:'lengua-literatura-2', tb:'ingles-food-quantity', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
         {n:15, s:'2027-02-01', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
         {n:16, s:'2027-02-08', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
         {n:17, s:'2027-02-15', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
@@ -707,7 +707,7 @@ const AMBITOS = [
         {n:10, s:'2026-12-14', tt:'social-edad-antigua', t:'Historia', a:'Edad Antigua: Egipto, Grecia, Roma; Tartessos e Hispania romana; el arte griego y romano'},
         {n:11, s:'2027-01-11', tt:'social-edad-media', t:'Historia', a:'Edad Media: feudalismo, Al-Ándalus, reinos cristianos, románico, gótico y arte andalusí'},
         {n:12, s:'2027-01-18', tt:'social-edad-moderna', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
-        {n:13, s:'2027-01-25', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
+        {n:13, s:'2027-01-25', tt:'social-ilustracion', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
         {n:14, s:'2027-02-01', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
         {n:15, s:'2027-02-08', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
         {n:16, s:'2027-02-15', t:'Historia', a:'España: Segunda República y Guerra Civil'},
@@ -3897,6 +3897,166 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 14 ===================== */
+TEMAS['lengua-literatura-2'] = { ambito:'comunicacion', area:'Lengua', clase:14, titulo:'Literatura II: la Edad Media y el Renacimiento',
+  intro:'Un viaje por los primeros textos en castellano: juglares, el Cantar de mio Cid, La Celestina, la poesía de Garcilaso y el Lazarillo.',
+  apartados:[
+    {h:'1. La literatura medieval (s. XII-XV)', html:`
+      <p>En la Edad Media la mayoría de la gente no sabía leer: la literatura se transmitía de forma <b>oral</b>, recitada o cantada.</p>
+      <ul><li><b>Las jarchas</b> (s. XI): breves poemas en mozárabe al final de poemas árabes o hebreos de Al-Ándalus. Son de las primeras muestras de lírica en la Península.</li>
+      <li><b>Mester de juglaría</b>: los <b>juglares</b> recitaban por las plazas cantares de gesta. El más famoso: el <b>Cantar de mio Cid</b> (s. XII), sobre Rodrigo Díaz de Vivar.</li>
+      <li><b>Mester de clerecía</b>: escrito por clérigos (personas cultas), con temas religiosos y estrofas regulares. <b>Gonzalo de Berceo</b>, <i>Milagros de Nuestra Señora</i>. El <b>Arcipreste de Hita</b>, <i>Libro de buen amor</i>.</li></ul>`},
+    {h:'2. La prosa medieval y el final de la Edad Media', html:`
+      <ul><li><b>Alfonso X el Sabio</b> (s. XIII) impulsó la prosa en castellano.</li>
+      <li><b>Don Juan Manuel</b>, <i>El conde Lucanor</i>: cuentos con moraleja (enseñanza).</li>
+      <li><b>Jorge Manrique</b>, <i>Coplas por la muerte de su padre</i> (s. XV): sobre la muerte y el paso del tiempo («Nuestras vidas son los ríos / que van a dar en la mar…»).</li>
+      <li>El <b>Romancero</b>: romances, poemas populares de versos de 8 sílabas con rima en los pares.</li>
+      <li><b>La Celestina</b> (1499), de Fernando de Rojas: la historia de amor trágico de Calisto y Melibea, con la alcahueta Celestina. Marca el paso al Renacimiento.</li></ul>`},
+    {h:'3. El Renacimiento (s. XVI): la poesía', html:`
+      <p>Llegan de Italia nuevas formas: el verso de <b>11 sílabas</b> (endecasílabo) y el <b>soneto</b> (14 versos: dos cuartetos y dos tercetos).</p>
+      <ul><li><b>Garcilaso de la Vega</b>: poesía amorosa y de la naturaleza idealizada.</li>
+      <li><b>Fray Luis de León</b>: el deseo de una vida retirada y tranquila.</li>
+      <li><b>Santa Teresa de Jesús</b> y <b>San Juan de la Cruz</b>: poesía mística (la unión del alma con Dios).</li></ul>
+      <p class="ojo">Temas del Renacimiento: el amor, la naturaleza bella y ordenada, el <i>carpe diem</i> (disfruta del momento) y la mitología.</p>`},
+    {h:'4. El Renacimiento: la prosa', html:`
+      <ul><li><b>Lazarillo de Tormes</b> (1554, anónimo): la primera <b>novela picaresca</b>. Lázaro, un niño pobre, cuenta en primera persona cómo sobrevive sirviendo a varios amos (un ciego, un clérigo, un escudero…). Critica la sociedad de su tiempo.</li>
+      <li>La novela de caballerías (<i>Amadís de Gaula</i>), que después parodiará Cervantes en el <i>Quijote</i>.</li></ul>
+      <p class="ej">Rasgos de la picaresca: protagonista antihéroe, narración en primera persona, estructura de viaje de amo en amo, crítica social y humor.</p>`},
+    {h:'5. Repaso de géneros y métrica', html:`
+      <div class="tabla"><table><tr><th>Obra</th><th>Género</th><th>Época</th></tr>
+      <tr><td>Cantar de mio Cid</td><td>Épica (cantar de gesta)</td><td>Edad Media</td></tr>
+      <tr><td>El conde Lucanor</td><td>Narrativa (cuentos)</td><td>Edad Media</td></tr>
+      <tr><td>Coplas de Jorge Manrique</td><td>Lírica</td><td>Edad Media (s. XV)</td></tr>
+      <tr><td>La Celestina</td><td>Teatro (para leer)</td><td>Fin s. XV</td></tr>
+      <tr><td>Sonetos de Garcilaso</td><td>Lírica</td><td>Renacimiento</td></tr>
+      <tr><td>Lazarillo de Tormes</td><td>Narrativa (novela picaresca)</td><td>Renacimiento</td></tr></table></div>`}
+  ], juego:'lengua-literatura-2' };
+
+TEMAS['ingles-food-quantity'] = { ambito:'comunicacion', area:'Inglés', clase:14, titulo:'Countable and uncountable · much, many, a lot of · food',
+  intro:'Vocabulario de comida y cómo hablar de cantidades: some, any, much, many, a lot of, how much / how many.',
+  apartados:[
+    {h:'1. Food vocabulary', html:`
+      <div class="tabla"><table><tr><th>Inglés</th><th>Español</th><th>Inglés</th><th>Español</th></tr>
+      <tr><td>bread</td><td>pan</td><td>apple</td><td>manzana</td></tr>
+      <tr><td>milk</td><td>leche</td><td>orange</td><td>naranja</td></tr>
+      <tr><td>water</td><td>agua</td><td>egg</td><td>huevo</td></tr>
+      <tr><td>rice</td><td>arroz</td><td>tomato</td><td>tomate</td></tr>
+      <tr><td>meat</td><td>carne</td><td>potato</td><td>patata</td></tr>
+      <tr><td>fish</td><td>pescado</td><td>sandwich</td><td>bocadillo</td></tr>
+      <tr><td>cheese</td><td>queso</td><td>biscuit</td><td>galleta</td></tr>
+      <tr><td>olive oil</td><td>aceite de oliva</td><td>vegetables</td><td>verduras</td></tr></table></div>`},
+    {h:'2. Countable and uncountable', html:`
+      <ul><li><b>Countable</b> (contables): se pueden contar y tienen plural: <i>an apple, two apples, an egg, three eggs</i>.</li>
+      <li><b>Uncountable</b> (incontables): no se cuentan, no tienen plural ni llevan a/an: <i>water, milk, bread, rice, money, information</i>.</li></ul>
+      <p>Para contar incontables usamos envases o medidas: <i>a bottle of water, a glass of milk, a loaf of bread, a kilo of rice, a piece of cheese</i>.</p>`},
+    {h:'3. Some and any', html:`
+      <ul><li><b>some</b>: frases <b>afirmativas</b> (y ofrecimientos): <i>There is <b>some</b> milk. I've got <b>some</b> apples. Would you like <b>some</b> coffee?</i></li>
+      <li><b>any</b>: <b>negativas</b> y <b>preguntas</b>: <i>There isn't <b>any</b> bread. Are there <b>any</b> eggs?</i></li></ul>`},
+    {h:'4. Much, many, a lot of', html:`
+      <div class="tabla"><table><tr><th></th><th>Contables</th><th>Incontables</th></tr>
+      <tr><td>Mucho/s (negativas y preguntas)</td><td><b>many</b>: <i>There aren't many tomatoes.</i></td><td><b>much</b>: <i>I don't drink much water.</i></td></tr>
+      <tr><td>Mucho/s (afirmativas, con los dos)</td><td colspan="2"><b>a lot of</b>: <i>She eats a lot of fruit. There are a lot of people.</i></td></tr>
+      <tr><td>¿Cuánto/s?</td><td><b>How many</b> apples?</td><td><b>How much</b> water? · How much is it? (precio)</td></tr></table></div>
+      <details><summary>Practica: «How ___ eggs do you need?» / «How ___ sugar?»</summary><p>How <b>many</b> eggs (contable) · How <b>much</b> sugar (incontable)</p></details>`},
+    {h:'5. At the restaurant / shopping', html:`
+      <p class="ej">— Can I have <b>a bottle of water</b> and <b>a sandwich</b>, please?<br>— Would you like <b>some</b> chips?<br>— No, thanks. <b>How much is it</b>?<br>— It's 6 euros.</p>
+      <p class="ej">Shopping list: <b>a loaf of</b> bread, <b>a kilo of</b> oranges, <b>some</b> olive oil, <b>six</b> eggs. We haven't got <b>any</b> milk.</p>`}
+  ], juego:'ingles-food-quantity' };
+
+JUEGOS['lengua-literatura-2'] = { ambito:'comunicacion', titulo:'Literatura II: Edad Media y Renacimiento', preguntas:[
+  {q:'En la Edad Media la literatura se transmitía sobre todo de forma…', op:['Oral','Escrita en libros impresos','Digital','Teatral'], ok:0, ex:'Pocos sabían leer.'},
+  {q:'Los juglares…', op:['Recitaban cantares por las plazas','Eran clérigos cultos','Escribían novelas','Pintaban'], ok:0, ex:'Mester de juglaría.'},
+  {q:'El Cantar de mio Cid es un…', op:['Cantar de gesta','Soneto','Romance moderno','Novela picaresca'], ok:0, ex:'Épica medieval.'},
+  {q:'El protagonista del Cantar de mio Cid es…', op:['Rodrigo Díaz de Vivar','Lázaro','Calisto','Don Quijote'], ok:0, ex:'El Cid.'},
+  {q:'Gonzalo de Berceo pertenece al…', op:['Mester de clerecía','Mester de juglaría','Renacimiento','Barroco'], ok:0, ex:'Clérigos cultos.'},
+  {q:'Las jarchas son…', op:['Breves poemas en mozárabe','Novelas','Obras de teatro','Cantares de gesta'], ok:0, ex:'De Al-Ándalus.'},
+  {q:'El conde Lucanor es una colección de…', op:['Cuentos con moraleja','Sonetos','Romances','Obras de teatro'], ok:0, ex:'Don Juan Manuel.'},
+  {q:'«Nuestras vidas son los ríos / que van a dar en la mar» es de…', op:['Jorge Manrique','Garcilaso','Berceo','Lope de Vega'], ok:0, ex:'Coplas.'},
+  {q:'La Celestina cuenta el amor de…', op:['Calisto y Melibea','Romeo y Julieta','Don Juan e Inés','El Cid y Jimena'], ok:0, ex:'Fernando de Rojas.'},
+  {q:'El soneto tiene…', op:['14 versos','8 versos','10 versos','12 versos'], ok:0, ex:'2 cuartetos y 2 tercetos.'},
+  {q:'El verso de 11 sílabas se llama…', op:['Endecasílabo','Octosílabo','Alejandrino','Heptasílabo'], ok:0, ex:'Llega de Italia.'},
+  {q:'Garcilaso de la Vega es un poeta del…', op:['Renacimiento','Barroco','Romanticismo','Siglo XX'], ok:0, ex:'S. XVI.'},
+  {q:'La poesía mística la escribieron…', op:['Santa Teresa y San Juan de la Cruz','Garcilaso y Boscán','Lope y Quevedo','Bécquer y Espronceda'], ok:0, ex:'Unión con Dios.'},
+  {q:'El Lazarillo de Tormes es la primera…', op:['Novela picaresca','Novela de caballerías','Obra de teatro','Colección de cuentos'], ok:0, ex:'1554, anónimo.'},
+  {q:'El Lazarillo está narrado en…', op:['Primera persona','Tercera persona','Segunda persona','Verso'], ok:0, ex:'Lázaro cuenta su vida.'},
+  {q:'«Carpe diem» significa…', op:['Disfruta el momento','Ama a Dios','Vuelve a casa','Cuidado con la muerte'], ok:0, ex:'Tema renacentista.'},
+  {q:'El romance tiene versos de…', op:['8 sílabas','11 sílabas','14 sílabas','5 sílabas'], ok:0, ex:'Octosílabos con rima en los pares.'}
+]};
+JUEGOS['ingles-food-quantity'] = { ambito:'comunicacion', titulo:'Food and quantities', preguntas:[
+  {q:'«Pan» en inglés:', op:['bread','break','brain','bed'], ok:0, ex:'Bread.'},
+  {q:'«Huevo» en inglés:', op:['egg','eye','age','ham'], ok:0, ex:'Egg.'},
+  {q:'«Pescado» en inglés:', op:['fish','fresh','fist','fig'], ok:0, ex:'Fish.'},
+  {q:'¿Cuál es incontable?', op:['water','apple','egg','sandwich'], ok:0, ex:'No se cuenta.'},
+  {q:'¿Cuál es contable?', op:['orange','milk','rice','bread'], ok:0, ex:'An orange, two oranges.'},
+  {q:'«Una botella de agua»:', op:['a bottle of water','a water','a bottle water','water bottle of'], ok:0, ex:'Envase + of.'},
+  {q:'There is ___ milk in the fridge.', op:['some','any','many','a'], ok:0, ex:'Afirmativa: some.'},
+  {q:"There isn't ___ bread.", op:['any','some','many','a'], ok:0, ex:'Negativa: any.'},
+  {q:'Are there ___ eggs?', op:['any','some','much','a'], ok:0, ex:'Pregunta: any.'},
+  {q:'How ___ apples do you want?', op:['many','much','lot','some'], ok:0, ex:'Contable: many.'},
+  {q:'How ___ water do you drink?', op:['much','many','lot','any'], ok:0, ex:'Incontable: much.'},
+  {q:"I don't eat ___ meat.", op:['much','many','a lot','some'], ok:0, ex:'Incontable en negativa: much.'},
+  {q:"There aren't ___ tomatoes.", op:['many','much','a lot','some'], ok:0, ex:'Contable en negativa: many.'},
+  {q:'She eats ___ fruit. (afirmativa)', op:['a lot of','many','much','any'], ok:0, ex:'Afirmativa: a lot of.'},
+  {q:'¿Cómo preguntas el precio?', op:['How much is it?','How many is it?','What much?','How cost?'], ok:0, ex:'How much.'},
+  {q:'Would you like ___ coffee? (ofrecimiento)', op:['some','any','many','a'], ok:0, ex:'Ofrecimientos: some.'}
+]};
+
+/* ===================== SOCIAL · CLASE 13 ===================== */
+TEMAS['social-ilustracion'] = { ambito:'social', area:'Historia', clase:13, titulo:'El Antiguo Régimen, la Ilustración y la Revolución francesa; la Constitución de 1812 y Goya',
+  intro:'El siglo XVIII y comienzos del XIX: el poder absoluto de los reyes, las ideas de la Ilustración, la Revolución francesa y, en España, la Guerra de la Independencia y la Constitución de Cádiz.',
+  apartados:[
+    {h:'1. El Antiguo Régimen', html:`
+      <p>Así se llama a la forma de organizarse Europa hasta finales del s. XVIII:</p>
+      <ul><li><b>Monarquía absoluta</b>: el rey tenía todo el poder (hacía las leyes, gobernaba y juzgaba) y decía que lo recibía de Dios. «El Estado soy yo» (Luis XIV de Francia).</li>
+      <li><b>Sociedad estamental</b>: nobleza y clero (privilegiados, sin impuestos) y el tercer estado (campesinos y burguesía, que pagaban todo).</li>
+      <li><b>Economía agraria</b>: la mayoría eran campesinos; hambrunas frecuentes.</li></ul>`},
+    {h:'2. La Ilustración', html:`
+      <p>Movimiento de ideas del <b>s. XVIII</b> que confiaba en la <b>razón</b> y la ciencia para mejorar la sociedad.</p>
+      <ul><li><b>Montesquieu</b>: <b>división de poderes</b>: legislativo (hacer leyes), ejecutivo (gobernar) y judicial (juzgar), en manos distintas.</li>
+      <li><b>Rousseau</b>: la <b>soberanía nacional</b>: el poder reside en el pueblo.</li>
+      <li><b>Voltaire</b>: tolerancia religiosa y libertad de expresión.</li>
+      <li>La <b>Enciclopedia</b> reunió todo el saber de la época.</li></ul>
+      <p>El <b>despotismo ilustrado</b>: algunos reyes absolutos hicieron reformas pero sin dar poder al pueblo: «Todo para el pueblo, pero sin el pueblo». En España, <b>Carlos III</b>.</p>`},
+    {h:'3. La Revolución francesa (1789)', html:`
+      <ul><li>Causas: crisis económica, hambre, impuestos injustos y las ideas ilustradas.</li>
+      <li>El <b>14 de julio de 1789</b> el pueblo de París tomó la <b>Bastilla</b> (una cárcel): comienza la Revolución.</li>
+      <li>Se aprobó la <b>Declaración de los Derechos del Hombre y del Ciudadano</b>: libertad, igualdad ante la ley y propiedad.</li>
+      <li>Se abolió la monarquía absoluta y el rey Luis XVI fue guillotinado. Después llegó <b>Napoleón</b>, que se proclamó emperador y conquistó gran parte de Europa.</li></ul>
+      <p class="ojo">Lema: «<b>Libertad, igualdad, fraternidad</b>». Es el inicio de la <b>Edad Contemporánea</b>.</p>`},
+    {h:'4. España: la Guerra de la Independencia y la Constitución de 1812', html:`
+      <ul><li>En <b>1808</b> Napoleón invadió España y puso de rey a su hermano José Bonaparte. El pueblo se levantó (2 de mayo en Madrid): <b>Guerra de la Independencia</b> (1808-1814). En Andalucía, la victoria española de <b>Bailén</b> (Jaén, 1808).</li>
+      <li>Mientras, en <b>Cádiz</b>, la única ciudad no ocupada, se reunieron las <b>Cortes</b> y aprobaron la <b>Constitución de 1812</b>, «<b>La Pepa</b>»: la primera de España.</li>
+      <li>Recogía: <b>soberanía nacional</b>, <b>división de poderes</b>, igualdad ante la ley, libertad de imprenta y sufragio masculino indirecto.</li>
+      <li>Al volver, <b>Fernando VII</b> la anuló y restauró el absolutismo.</li></ul>`},
+    {h:'5. Goya', html:`
+      <p><b>Francisco de Goya</b> (1746-1828) vivió todos estos cambios y los pintó:</p>
+      <ul><li>Pintor de la corte: <i>La familia de Carlos IV</i>.</li>
+      <li>Escenas populares en los cartones para tapices.</li>
+      <li>La guerra: <i>El 2 de mayo</i> y <i>Los fusilamientos del 3 de mayo</i>, y los grabados <i>Los desastres de la guerra</i>.</li>
+      <li>Al final de su vida, las <i>Pinturas negras</i>: oscuras y angustiosas.</li></ul>
+      <p class="ej">Goya es un puente entre el arte antiguo y el moderno: muchos le consideran el precursor del arte contemporáneo.</p>`}
+  ], juego:'social-ilustracion' };
+JUEGOS['social-ilustracion'] = { ambito:'social', titulo:'Ilustración, Revolución y Constitución de 1812', preguntas:[
+  {q:'En la monarquía absoluta, el poder lo tenía…', op:['El rey','El pueblo','El parlamento','Los jueces'], ok:0, ex:'Todo el poder.'},
+  {q:'«El Estado soy yo» lo dijo…', op:['Luis XIV','Napoleón','Carlos III','Fernando VII'], ok:0, ex:'Rey de Francia.'},
+  {q:'La Ilustración confiaba en…', op:['La razón y la ciencia','La tradición','La magia','La guerra'], ok:0, ex:'Siglo de las Luces.'},
+  {q:'La división de poderes la propuso…', op:['Montesquieu','Rousseau','Voltaire','Napoleón'], ok:0, ex:'Legislativo, ejecutivo, judicial.'},
+  {q:'El poder que hace las leyes es el…', op:['Legislativo','Ejecutivo','Judicial','Militar'], ok:0, ex:'Legislativo.'},
+  {q:'La soberanía nacional significa que el poder reside en…', op:['El pueblo','El rey','La Iglesia','El ejército'], ok:0, ex:'Rousseau.'},
+  {q:'«Todo para el pueblo, pero sin el pueblo» define al…', op:['Despotismo ilustrado','Liberalismo','Feudalismo','Republicanismo'], ok:0, ex:'Carlos III en España.'},
+  {q:'La Revolución francesa empezó en…', op:['1789','1812','1492','1808'], ok:0, ex:'Toma de la Bastilla.'},
+  {q:'El lema de la Revolución francesa era…', op:['Libertad, igualdad, fraternidad','Dios, patria y rey','Paz, pan y trabajo','Orden y progreso'], ok:0, ex:'Lema republicano.'},
+  {q:'¿Quién se proclamó emperador tras la Revolución?', op:['Napoleón','Luis XVI','Robespierre','Carlos IV'], ok:0, ex:'Napoleón Bonaparte.'},
+  {q:'La Guerra de la Independencia española empezó en…', op:['1808','1789','1812','1898'], ok:0, ex:'Contra Napoleón.'},
+  {q:'La batalla de Bailén fue en…', op:['Jaén','Cádiz','Madrid','Málaga'], ok:0, ex:'Victoria española, 1808.'},
+  {q:'La Constitución de 1812 se aprobó en…', op:['Cádiz','Madrid','Sevilla','Toledo'], ok:0, ex:'Ciudad libre de franceses.'},
+  {q:'A la Constitución de 1812 la llamaban…', op:['La Pepa','La Gloriosa','La Niña','La Isabelina'], ok:0, ex:'Por San José.'},
+  {q:'¿Quién anuló la Constitución de 1812?', op:['Fernando VII','Carlos III','José Bonaparte','Isabel II'], ok:0, ex:'Volvió al absolutismo.'},
+  {q:'Los fusilamientos del 3 de mayo los pintó…', op:['Goya','Velázquez','Murillo','Picasso'], ok:0, ex:'Guerra de la Independencia.'},
+  {q:'Las «Pinturas negras» son de…', op:['Goya','Velázquez','Dalí','Zurbarán'], ok:0, ex:'Etapa final.'},
+  {q:'La Revolución francesa marca el inicio de la…', op:['Edad Contemporánea','Edad Moderna','Edad Media','Prehistoria'], ok:0, ex:'1789.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 13 ===================== */
 TEMAS['lengua-oracion-1'] = { ambito:'comunicacion', area:'Lengua', clase:13, titulo:'La oración I: sujeto y predicado, concordancia y sintagmas',
   intro:'Empezamos con la sintaxis: cómo se organizan las palabras en una oración. Aprendemos a encontrar el sujeto y el predicado y a reconocer los sintagmas.',

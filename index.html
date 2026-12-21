@@ -704,7 +704,7 @@ const AMBITOS = [
         {n:7, s:'2026-11-23', tt:'social-economia', t:'Geografía', a:'Sectores económicos; espacio rural y urbano; turismo en la costa andaluza'},
         {n:8, s:'2026-11-30', tt:'social-texto-opinion', t:'Repaso', a:'Repaso de Geografía jugado. Cómo escribir el texto de 150 palabras sobre un tema actual'},
         {n:9, s:'2026-12-07', tt:'social-prehistoria', t:'Historia', a:'Prehistoria: Paleolítico, Neolítico, Edad de los Metales; Andalucía prehistórica'},
-        {n:10, s:'2026-12-14', t:'Historia', a:'Edad Antigua: Egipto, Grecia, Roma; Tartessos e Hispania romana; el arte griego y romano'},
+        {n:10, s:'2026-12-14', tt:'social-edad-antigua', t:'Historia', a:'Edad Antigua: Egipto, Grecia, Roma; Tartessos e Hispania romana; el arte griego y romano'},
         {n:11, s:'2027-01-11', t:'Historia', a:'Edad Media: feudalismo, Al-Ándalus, reinos cristianos, románico, gótico y arte andalusí'},
         {n:12, s:'2027-01-18', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
         {n:13, s:'2027-01-25', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
@@ -3804,6 +3804,100 @@ JUEGOS['social-prehistoria'] = { ambito:'social', titulo:'La Prehistoria', pregu
   {q:'¿Qué es más antiguo?', op:['3000 a. C.','1000 a. C.','500 d. C.','2000 d. C.'], ok:0, ex:'Antes de Cristo, cuanto mayor el número, más antiguo.'},
   {q:'Con la agricultura aparecieron…', op:['Los excedentes, el comercio y las desigualdades','Los ordenadores','Las cuevas','Los dinosaurios'], ok:0, ex:'Cambió la sociedad.'}
 ]};
+/* ===================== SOCIAL · CLASE 10 ===================== */
+TEMAS['social-edad-antigua'] = { ambito:'social', area:'Historia', clase:10, titulo:'La Edad Antigua: Egipto, Grecia, Roma y la Hispania romana',
+  intro:'Con la escritura empieza la Historia. Viajamos a las primeras civilizaciones, a Grecia y a Roma, y vemos qué dejaron en Andalucía: de Tartessos a Itálica y el teatro romano de Málaga.',
+  apartados:[
+    {h:'1. Las primeras civilizaciones: Mesopotamia y Egipto', html:`
+      <p>La <b>Edad Antigua</b> va desde la invención de la <b>escritura</b> (hacia el <b>3000 a. C.</b>) hasta la caída del Imperio romano de Occidente (<b>476 d. C.</b>).</p>
+      <p>Las primeras civilizaciones nacieron junto a grandes <b>ríos</b>, porque permitían regar y tener buenas cosechas: <b>Mesopotamia</b> (entre el Tigris y el Éufrates) y <b>Egipto</b> (junto al Nilo).</p>
+      <ul>
+        <li><b>Mesopotamia</b>: primeras ciudades, la escritura <b>cuneiforme</b> y el primer código de leyes (el de Hammurabi).</li>
+        <li><b>Egipto</b>: gobernado por el <b>faraón</b>, al que consideraban un dios. Escritura <b>jeroglífica</b>. Creían en la vida después de la muerte: por eso momificaban los cuerpos y construyeron <b>pirámides</b> (Guiza) y templos.</li>
+      </ul>
+      <p class="ojo">Para situar fechas: <b>a. C.</b> = antes de Cristo (se cuentan hacia atrás: el 500 a. C. es anterior al 300 a. C.); <b>d. C.</b> = después de Cristo.</p>`},
+    {h:'2. La antigua Grecia', html:`
+      <ul>
+        <li>Los griegos vivían en <b>polis</b> (ciudades-estado independientes), como <b>Atenas</b> y <b>Esparta</b>.</li>
+        <li>En Atenas nació la <b>democracia</b> (siglo V a. C.): los ciudadanos votaban en la asamblea. Pero no votaban las mujeres, ni los extranjeros, ni los esclavos.</li>
+        <li>Esparta era una sociedad <b>militar</b>.</li>
+        <li>Fueron grandes en la <b>filosofía</b> (Sócrates, Platón, Aristóteles), la ciencia, el teatro y los <b>Juegos Olímpicos</b>.</li>
+        <li>Alejandro Magno extendió la cultura griega hasta Egipto y la India (época <b>helenística</b>).</li>
+      </ul>
+      <p><b>El arte griego</b> buscaba la armonía y la proporción. Templos como el <b>Partenón</b> de Atenas, con columnas de tres estilos o <b>órdenes</b>: <b>dórico</b> (sencillo), <b>jónico</b> (con volutas, espirales) y <b>corintio</b> (con hojas de acanto). Esculturas que representan el cuerpo humano ideal, como el <i>Discóbolo</i>.</p>`},
+    {h:'3. Roma: de la República al Imperio', html:`
+      <div class="tabla"><table>
+        <tr><th>Etapa</th><th>Fechas</th><th>Gobierno</th></tr>
+        <tr><td>Monarquía</td><td>753-509 a. C.</td><td>Reyes</td></tr>
+        <tr><td>República</td><td>509-27 a. C.</td><td>El <b>Senado</b> y los <b>cónsules</b>. Roma conquista todo el Mediterráneo</td></tr>
+        <tr><td>Imperio</td><td>27 a. C.-476 d. C.</td><td>El <b>emperador</b> (el primero, Augusto)</td></tr>
+      </table></div>
+      <ul>
+        <li>La sociedad se dividía en <b>patricios</b> (ricos), <b>plebeyos</b> (pueblo) y <b>esclavos</b>.</li>
+        <li>Los romanos fueron grandes ingenieros: <b>calzadas</b> (carreteras), <b>acueductos</b> (llevar agua), puentes, <b>anfiteatros</b> (Coliseo), <b>teatros</b>, <b>termas</b> (baños) y circos.</li>
+        <li>Nos dejaron el <b>latín</b> (de él viene el castellano), el <b>derecho</b> romano y el <b>cristianismo</b>, que se convirtió en la religión oficial del Imperio.</li>
+        <li>En el 476 d. C. los pueblos <b>germánicos</b> acabaron con el Imperio romano de Occidente: empieza la Edad Media.</li>
+      </ul>`},
+    {h:'4. La Península Ibérica antes de Roma: Tartessos, íberos y colonizadores', html:`
+      <ul>
+        <li><b>Tartessos</b>: un reino rico en metales (plata, cobre) en el bajo Guadalquivir (Huelva, Sevilla, Cádiz). Su tesoro más famoso es el <b>Tesoro del Carambolo</b>.</li>
+        <li><b>Íberos</b> en el sur y el este (la <b>Dama de Baza</b>, Granada) y <b>celtas</b> en el centro y norte.</li>
+        <li><b>Pueblos colonizadores</b> que llegaron por mar a comerciar:
+          <ul>
+            <li><b>Fenicios</b>: fundaron <b>Gadir</b> (Cádiz), una de las ciudades más antiguas de Europa, y <b>Malaka</b> (Málaga).</li>
+            <li><b>Griegos</b>: Ampurias (Girona).</li>
+            <li><b>Cartagineses</b>: Cartago Nova (Cartagena).</li>
+          </ul></li>
+      </ul>`},
+    {h:'5. La Hispania romana y su huella en Andalucía', html:`
+      <p>Los romanos llegaron a la Península en el <b>218 a. C.</b>, durante su guerra contra Cartago, y tardaron unos 200 años en conquistarla. La llamaron <b>Hispania</b>. El sur se llamó <b>Bética</b>, por el río Betis (Guadalquivir), y era una de las provincias más ricas: aceite, vino, trigo y garum (salsa de pescado).</p>
+      <p>La <b>romanización</b> es el proceso por el que los pueblos de Hispania adoptaron la lengua (latín), las leyes, la religión y las costumbres romanas.</p>
+      <p><b>Huella romana en Andalucía:</b></p>
+      <ul>
+        <li><b>Itálica</b> (Santiponce, Sevilla), donde nacieron los emperadores <b>Trajano</b> y <b>Adriano</b>.</li>
+        <li>El <b>Teatro romano de Málaga</b>, junto a la Alcazaba.</li>
+        <li><b>Baelo Claudia</b> (Tarifa, Cádiz), una ciudad romana junto a la playa con fábricas de salazón.</li>
+        <li>Personajes cordobeses como el filósofo <b>Séneca</b>.</li>
+      </ul>
+      <p class="ej">Muchas palabras y carreteras de hoy vienen de Roma: la antigua <b>Vía Augusta</b> recorría el Mediterráneo hasta Cádiz.</p>`}
+  ],
+  juego:'social-edad-antigua'
+};
+TEMAS['social-edad-antigua'].ficha = { ejercicios:[
+  {e:'Ordena de más antiguo a más reciente:', items:['Fundación de Roma (753 a. C.) · Caída del Imperio romano de Occidente (476 d. C.) · Invención de la escritura (3000 a. C.) · Llegada de los romanos a Hispania (218 a. C.)'], lineas:3, sol:'Escritura (3000 a. C.) → Fundación de Roma (753 a. C.) → Llegada a Hispania (218 a. C.) → Caída del Imperio (476 d. C.)'},
+  {e:'Relaciona cada civilización con lo que la caracteriza:', items:['a) Egipto','b) Grecia','c) Roma','d) Mesopotamia','1) Democracia en Atenas · 2) Escritura cuneiforme · 3) Pirámides y faraón · 4) Acueductos, calzadas y latín'], lineas:2, sol:'a-3 · b-1 · c-4 · d-2'},
+  {e:'Explica con tus palabras qué es la romanización y pon dos ejemplos de restos romanos en Andalucía.', items:[], lineas:5, sol:'Proceso por el que los pueblos de Hispania adoptaron la lengua, leyes, religión y costumbres de Roma. Ejemplos: Itálica (Sevilla), Teatro romano de Málaga, Baelo Claudia (Cádiz).'},
+  {e:'¿Qué ciudades fundaron los fenicios en Andalucía? ¿Por qué venían a la Península?', items:[], lineas:3, sol:'Gadir (Cádiz) y Malaka (Málaga). Venían a comerciar, sobre todo por los metales.'}
+]};
+
+JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', preguntas:[
+  {q:'La Edad Antigua empieza con…', op:['La invención de la escritura','La agricultura','El fuego','Los romanos'], ok:0, ex:'Hacia el 3000 a. C.'},
+  {q:'La Edad Antigua termina con…', op:['La caída del Imperio romano de Occidente (476)','El nacimiento de Cristo','La muerte de Alejandro Magno','El descubrimiento de América'], ok:0, ex:'En el 476 d. C.'},
+  {q:'¿Qué fecha es más antigua?', op:['500 a. C.','300 a. C.','100 d. C.','476 d. C.'], ok:0, ex:'Antes de Cristo se cuenta hacia atrás.'},
+  {q:'Egipto se desarrolló junto al río…', op:['Nilo','Tigris','Guadalquivir','Tíber'], ok:0, ex:'El Nilo.'},
+  {q:'El rey de Egipto se llamaba…', op:['Faraón','Emperador','Cónsul','Senador'], ok:0, ex:'Considerado un dios.'},
+  {q:'La escritura de Egipto era…', op:['Jeroglífica','Cuneiforme','Latina','Griega'], ok:0, ex:'Jeroglíficos.'},
+  {q:'La escritura cuneiforme es de…', op:['Mesopotamia','Egipto','Grecia','Roma'], ok:0, ex:'Entre el Tigris y el Éufrates.'},
+  {q:'Las ciudades-estado griegas se llamaban…', op:['Polis','Provincias','Calzadas','Termas'], ok:0, ex:'Atenas, Esparta…'},
+  {q:'¿Dónde nació la democracia?', op:['Atenas','Esparta','Roma','Egipto'], ok:0, ex:'Siglo V a. C.'},
+  {q:'En la democracia ateniense, ¿quién NO votaba?', op:['Las mujeres y los esclavos','Los ciudadanos varones','Los atenienses ricos','Los soldados atenienses'], ok:0, ex:'Era una democracia limitada.'},
+  {q:'El Partenón está en…', op:['Atenas','Roma','Esparta','Cádiz'], ok:0, ex:'Templo griego.'},
+  {q:'El orden de columna con hojas de acanto es el…', op:['Corintio','Dórico','Jónico','Toscano'], ok:0, ex:'El más decorado.'},
+  {q:'El orden de columna con volutas (espirales) es el…', op:['Jónico','Dórico','Corintio','Gótico'], ok:0, ex:'Jónico.'},
+  {q:'¿Quién fue el primer emperador de Roma?', op:['Augusto','Julio César','Trajano','Nerón'], ok:0, ex:'En el 27 a. C.'},
+  {q:'En la República romana gobernaban…', op:['El Senado y los cónsules','El faraón','Un emperador','Los reyes'], ok:0, ex:'509-27 a. C.'},
+  {q:'Un acueducto sirve para…', op:['Llevar agua','Hacer carreras','Representar teatro','Bañarse'], ok:0, ex:'Ingeniería romana.'},
+  {q:'Las termas romanas eran…', op:['Baños públicos','Templos','Carreteras','Teatros'], ok:0, ex:'Baños.'},
+  {q:'El castellano viene del…', op:['Latín','Griego','Árabe','Fenicio'], ok:0, ex:'Lengua de Roma.'},
+  {q:'Tartessos se situaba en…', op:['El bajo Guadalquivir','Galicia','Cataluña','Madrid'], ok:0, ex:'Huelva, Sevilla y Cádiz.'},
+  {q:'Los fenicios fundaron…', op:['Gadir (Cádiz)','Itálica','Ampurias','Cartago Nova'], ok:0, ex:'Y también Malaka (Málaga).'},
+  {q:'Los romanos llegaron a la Península en el…', op:['218 a. C.','476 d. C.','753 a. C.','3000 a. C.'], ok:0, ex:'Guerra contra Cartago.'},
+  {q:'La provincia romana del sur se llamaba…', op:['Bética','Tarraconense','Lusitania','Galia'], ok:0, ex:'Por el Betis (Guadalquivir).'},
+  {q:'La romanización es…', op:['Adoptar la lengua y costumbres de Roma','Conquistar Roma','Construir pirámides','Una guerra'], ok:0, ex:'Latín, leyes, religión…'},
+  {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
+  {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
+]};
+
 
 /* ===== DIBUJOS DE LAS DIAPOSITIVAS ===== */
 const FIGS = {

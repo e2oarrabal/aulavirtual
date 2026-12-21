@@ -30,7 +30,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:15, s:'2027-02-01', ta:'mat-estadistica-2', tb:'cie-nutricion-aparatos', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
         {n:16, s:'2027-02-08', ta:'mat-movimiento', tb:'cie-sistema-nervioso', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
         {n:17, s:'2027-02-15', ta:'mat-mru-mrua', tb:'cie-locomotor-salud', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
-        {n:18, s:'2027-02-22', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
+        {n:18, s:'2027-02-22', ta:'mat-problemas-1', tb:'cie-fuerzas-materia', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
         {n:19, s:'2027-03-01', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
         {n:20, s:'2027-03-08', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
         {n:21, s:'2027-03-15', a:'Repaso de problemas tipo examen', b:'Bloque 11 · Tema 2 Electricidad y electrónica, Tema 3 Telecomunicaciones y robótica y Tema 4 Servicios avanzados de las TIC'},
@@ -1983,7 +1983,8 @@ TEMAS['mat-mru-mrua'] = { ambito:'cientifico', area:'Matemáticas', clase:17, ti
     {h:'1. Movimiento rectilíneo uniforme (MRU)', html:`
       <p>Trayectoria <b>recta</b> y velocidad <b>constante</b> (no acelera ni frena).</p>
       <p style="text-align:center"><b>x = x₀ + v · t</b> (x₀: posición inicial)</p>
-      <p class="ej">Un coche sale del km 10 a 25 m/s. ¿Dónde está a los 20 s? x = 10 + 25 · 20 = <b>510 m</b>... ¡cuidado con las unidades! Si x₀ = 10 km = 10.000 m → x = 10.000 + 500 = <b>10.500 m</b>.</p>
+      <p class="ej">Un coche pasa por el km 10 (x₀ = 10.000 m) a 25 m/s constantes. A los 20 s estará en x = 10.000 + 25 · 20 = <b>10.500 m</b> (km 10,5).</p>
+      <p class="ojo">Pon todas las medidas en las mismas unidades (metros y segundos) antes de sumar.</p>
       <p>Gráfica posición-tiempo: una <b>recta inclinada</b>. Gráfica velocidad-tiempo: una <b>recta horizontal</b>.</p>`},
     {h:'2. La aceleración', html:`
       <p>Es lo que cambia la velocidad en cada segundo.</p>
@@ -2064,4 +2065,105 @@ JUEGOS['cie-locomotor-salud'] = { ambito:'cientifico', titulo:'Aparato locomotor
   {q:'Las vacunas sirven para…', op:['Prevenir enfermedades','Curar catarros','Quitar el dolor','Adelgazar'], ok:0, ex:'Prevención.'},
   {q:'Los antibióticos sirven contra…', op:['Bacterias','Virus','Hongos de la piel siempre','Alergias'], ok:0, ex:'No contra virus.'},
   {q:'¿Cuál es un hábito saludable?', op:['Lavarse las manos','Automedicarse','Fumar','Dormir poco'], ok:0, ex:'Higiene.'}
+]};
+
+/* ===================== CLASE 18 ===================== */
+TEMAS['mat-problemas-1'] = { ambito:'cientifico', area:'Matemáticas', clase:18, titulo:'Problemas tipo examen: unidades, proporcionalidad, porcentajes y geometría',
+  intro:'Repaso práctico con el tipo de problemas que más caen en la prueba: cambios de unidades, reglas de tres, porcentajes, escalas y áreas.',
+  apartados:[
+    {h:'1. Cambios de unidades', html:`
+      <div class="tabla"><table><tr><th>Magnitud</th><th>Escalera</th><th>Cada paso</th></tr>
+      <tr><td>Longitud</td><td>km · hm · dam · m · dm · cm · mm</td><td>× o : 10</td></tr>
+      <tr><td>Masa</td><td>kg · hg · dag · g · dg · cg · mg</td><td>× o : 10</td></tr>
+      <tr><td>Capacidad</td><td>kL · hL · daL · L · dL · cL · mL</td><td>× o : 10</td></tr>
+      <tr><td>Superficie</td><td>km² … m² … cm²</td><td>× o : 100</td></tr>
+      <tr><td>Volumen</td><td>m³ · dm³ · cm³</td><td>× o : 1.000</td></tr></table></div>
+      <p class="ej">2,5 km = 2.500 m · 750 g = 0,75 kg · 3 m² = 30.000 cm² · 1 dm³ = 1 L</p>`},
+    {h:'2. Proporcionalidad: reglas de tres', html:`
+      <ul><li><b>Directa</b> (más → más): 3 kg de naranjas cuestan 4,50 €; 5 kg → 4,50 · 5 / 3 = <b>7,50 €</b>.</li>
+      <li><b>Inversa</b> (más → menos): 4 pintores tardan 6 días; 8 pintores → 4 · 6 / 8 = <b>3 días</b>.</li></ul>
+      <p class="ojo">Pregúntate siempre: si una cantidad aumenta, ¿la otra aumenta (directa) o disminuye (inversa)?</p>`},
+    {h:'3. Porcentajes', html:`
+      <ul><li>Calcular el x %: multiplica por x/100. El 15 % de 80 = 80 · 0,15 = <b>12</b>.</li>
+      <li><b>Descuento</b>: un abrigo de 60 € con un 20 % de descuento → 60 · 0,80 = <b>48 €</b>.</li>
+      <li><b>Aumento / IVA</b>: 100 € + 21 % de IVA → 100 · 1,21 = <b>121 €</b>.</li>
+      <li>¿Qué % es? 9 de 36 → 9 : 36 = 0,25 = <b>25 %</b>.</li></ul>`},
+    {h:'4. Escalas y mapas', html:`
+      <p>Una escala <b>1 : 50.000</b> significa que 1 cm en el mapa son 50.000 cm (500 m) en la realidad.</p>
+      <p class="ej">En un mapa 1 : 200.000, Málaga y Vélez están a 15 cm → 15 · 200.000 = 3.000.000 cm = <b>30 km</b>.</p>`},
+    {h:'5. Problemas mixtos', html:`
+      <p class="ej">Un piso rectangular de 9 m × 7 m. El suelo nuevo cuesta 25 €/m² más un 21 % de IVA. ¿Cuánto cuesta? Área = 63 m² → 63 · 25 = 1.575 € → con IVA: 1.575 · 1,21 = <b>1.905,75 €</b>.</p>
+      <p class="ej">Una receta para 4 personas lleva 300 g de arroz. ¿Y para 10? 300 · 10 / 4 = <b>750 g</b>.</p>
+      <p class="ojo">Pasos: leer, subrayar datos, decidir operaciones, calcular, comprobar que el resultado tiene sentido y poner las unidades.</p>`}
+  ], juego:'mat-problemas-1' };
+TEMAS['mat-problemas-1'].ficha = { ejercicios:[
+  {e:'Expresa en la unidad indicada:', items:['a) 3,2 km en m','b) 450 cL en L','c) 2,5 m² en cm²','d) 4.000 cm³ en L'], lineas:2, sol:'a) 3.200 m · b) 4,5 L · c) 25.000 cm² · d) 4 L'},
+  {e:'5 entradas de cine cuestan 37,50 €. ¿Cuánto cuestan 8?', items:[], lineas:2, sol:'60 €'},
+  {e:'6 grifos llenan un depósito en 10 horas. ¿Cuánto tardarían 4 grifos?', items:[], lineas:2, sol:'15 horas (inversa)'},
+  {e:'Un móvil cuesta 320 € y lo rebajan un 15 %. ¿Cuánto pagamos?', items:[], lineas:2, sol:'320 · 0,85 = 272 €'},
+  {e:'En un plano a escala 1 : 100, una habitación mide 4 cm × 3,5 cm. ¿Cuál es su superficie real?', items:[], lineas:3, sol:'4 m × 3,5 m = 14 m²'}
+]};
+
+TEMAS['cie-fuerzas-materia'] = { ambito:'cientifico', area:'Ciencias', clase:18, titulo:'¿Fuerza? ¿Y eso qué es? · La materia, un componente del Universo',
+  intro:'Qué son las fuerzas y sus efectos (peso, rozamiento, leyes de Newton) y de qué está hecha la materia: átomos, elementos y la tabla periódica, y el Universo.',
+  apartados:[
+    {h:'1. Las fuerzas y sus efectos', html:`
+      <p>Una <b>fuerza</b> es todo lo que puede <b>cambiar el movimiento</b> de un cuerpo (ponerlo en marcha, pararlo, desviarlo) o <b>deformarlo</b>. Es una magnitud vectorial y se mide en <b>newtons (N)</b>.</p>
+      <ul><li>Efectos: deformaciones <b>elásticas</b> (un muelle, vuelve a su forma) o <b>plásticas</b> (la plastilina).</li>
+      <li>Se mide con un <b>dinamómetro</b>.</li></ul>`},
+    {h:'2. Las leyes de Newton', html:`
+      <ol><li><b>Inercia</b>: un cuerpo sigue parado o moviéndose en línea recta a velocidad constante si no actúa ninguna fuerza. (Por eso nos vamos hacia delante cuando el autobús frena: ¡ponte el cinturón!).</li>
+      <li><b>F = m · a</b>: cuanto más fuerza, más aceleración; cuanto más masa, menos aceleración.</li>
+      <li><b>Acción y reacción</b>: si empujas algo, ese algo te empuja a ti con la misma fuerza en sentido contrario (al remar, al saltar).</li></ol>`},
+    {h:'3. Peso y rozamiento', html:`
+      <ul><li>La <b>masa</b> es la cantidad de materia (kg) y no cambia. El <b>peso</b> es la fuerza con que la Tierra la atrae: <b>P = m · g</b> (g = 9,8 m/s²). Una persona de 60 kg pesa 60 · 9,8 = <b>588 N</b>. En la Luna pesaría unas 6 veces menos, pero su masa sería la misma.</li>
+      <li>El <b>rozamiento</b> es la fuerza que se opone al movimiento cuando dos superficies se tocan. Nos permite andar y frenar; en el hielo o con ruedas gastadas hay poco rozamiento.</li></ul>`},
+    {h:'4. La materia: átomos y elementos', html:`
+      <p>Toda la materia está formada por <b>átomos</b>. Un átomo tiene un <b>núcleo</b> con <b>protones</b> (carga +) y <b>neutrones</b> (sin carga), y alrededor <b>electrones</b> (carga −).</p>
+      <ul><li>Un <b>elemento</b> está formado por átomos iguales: oxígeno (O), hidrógeno (H), carbono (C), hierro (Fe), oro (Au)…</li>
+      <li>La <b>tabla periódica</b> ordena los elementos (Mendeléiev). Metales a la izquierda, no metales a la derecha, gases nobles en la última columna.</li>
+      <li>Los átomos se unen formando <b>moléculas</b> y <b>compuestos</b>: H₂O, CO₂, NaCl (sal común).</li></ul>`},
+    {h:'5. El Universo', html:`
+      <ul><li>Según la teoría del <b>Big Bang</b>, el Universo surgió hace unos <b>13.800 millones de años</b> y sigue expandiéndose.</li>
+      <li>Está formado por <b>galaxias</b> (la nuestra es la <b>Vía Láctea</b>), con millones de <b>estrellas</b>.</li>
+      <li>El <b>Sistema Solar</b>: el Sol y 8 planetas (Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno), además de satélites (la Luna), asteroides y cometas.</li>
+      <li>Distancias enormes: se miden en <b>años luz</b> (lo que recorre la luz en un año).</li></ul>
+      <p class="ej">Desde el Observatorio de <b>Calar Alto</b> (Almería) se estudia el Universo gracias a sus cielos limpios.</p>`}
+  ], juego:'cie-fuerzas-materia' };
+
+JUEGOS['mat-problemas-1'] = { ambito:'cientifico', titulo:'Problemas tipo examen I', preguntas:[
+  {q:'2,5 km son…', op:['2.500 m','250 m','25 m','25.000 m'], ok:0, ex:'× 1.000.'},
+  {q:'750 g son…', op:['0,75 kg','7,5 kg','75 kg','0,075 kg'], ok:0, ex:': 1.000.'},
+  {q:'3 m² son…', op:['30.000 cm²','300 cm²','3.000 cm²','30 cm²'], ok:0, ex:'× 10.000.'},
+  {q:'1 dm³ son…', op:['1 L','1 mL','10 L','100 mL'], ok:0, ex:'Equivalencia clave.'},
+  {q:'3 kg cuestan 4,50 €. 5 kg cuestan…', op:['7,50 €','6 €','9 €','2,70 €'], ok:0, ex:'Directa.'},
+  {q:'4 pintores tardan 6 días. 8 pintores tardan…', op:['3 días','12 días','6 días','2 días'], ok:0, ex:'Inversa.'},
+  {q:'Más trabajadores, menos tiempo: proporcionalidad…', op:['Inversa','Directa','Nula','Cuadrática'], ok:0, ex:'Inversa.'},
+  {q:'El 15 % de 80 es…', op:['12','15','8','1,2'], ok:0, ex:'80 · 0,15.'},
+  {q:'60 € con un 20 % de descuento:', op:['48 €','40 €','72 €','12 €'], ok:0, ex:'60 · 0,8.'},
+  {q:'100 € + 21 % de IVA:', op:['121 €','79 €','102,1 €','210 €'], ok:0, ex:'× 1,21.'},
+  {q:'9 de 36 es el…', op:['25 %','9 %','36 %','4 %'], ok:0, ex:'9/36.'},
+  {q:'Escala 1 : 50.000. 1 cm en el mapa son…', op:['500 m','50 m','5 km','50 km'], ok:0, ex:'50.000 cm.'},
+  {q:'Escala 1 : 200.000. 15 cm son…', op:['30 km','3 km','300 km','15 km'], ok:0, ex:'3.000.000 cm.'},
+  {q:'Receta para 4: 300 g de arroz. Para 10:', op:['750 g','1.200 g','600 g','3.000 g'], ok:0, ex:'Directa.'},
+  {q:'Para multiplicar por un aumento del 21 % multiplicas por…', op:['1,21','0,21','0,79','21'], ok:0, ex:'100 % + 21 %.'}
+]};
+JUEGOS['cie-fuerzas-materia'] = { ambito:'cientifico', titulo:'Fuerzas, materia y Universo', preguntas:[
+  {q:'La fuerza se mide en…', op:['Newtons (N)','Kilogramos','Julios','Vatios'], ok:0, ex:'Newton.'},
+  {q:'La fuerza se mide con un…', op:['Dinamómetro','Termómetro','Barómetro','Cronómetro'], ok:0, ex:'Dinamómetro.'},
+  {q:'Un muelle que vuelve a su forma sufre una deformación…', op:['Elástica','Plástica','Permanente','Química'], ok:0, ex:'Elástica.'},
+  {q:'La primera ley de Newton es la ley de la…', op:['Inercia','Gravitación','Acción y reacción','Energía'], ok:0, ex:'Inercia.'},
+  {q:'La segunda ley de Newton:', op:['F = m · a','P = m · g siempre igual a 0','E = m · c²','v = d / t'], ok:0, ex:'F = ma.'},
+  {q:'Al saltar desde una barca, esta se mueve hacia atrás por…', op:['Acción y reacción','Inercia','Rozamiento','Gravedad'], ok:0, ex:'Tercera ley.'},
+  {q:'Una persona de 60 kg pesa en la Tierra unos…', op:['588 N','60 N','6 N','5.880 N'], ok:0, ex:'60 · 9,8.'},
+  {q:'En la Luna, la masa de una persona…', op:['Es la misma','Es 6 veces menor','Es cero','Es mayor'], ok:0, ex:'Cambia el peso, no la masa.'},
+  {q:'La fuerza que se opone al movimiento es el…', op:['Rozamiento','Peso','Empuje','Impulso'], ok:0, ex:'Rozamiento.'},
+  {q:'Las partículas con carga positiva del átomo son los…', op:['Protones','Electrones','Neutrones','Fotones'], ok:0, ex:'En el núcleo.'},
+  {q:'Las partículas con carga negativa son los…', op:['Electrones','Protones','Neutrones','Núcleos'], ok:0, ex:'Alrededor del núcleo.'},
+  {q:'El símbolo del hierro es…', op:['Fe','H','Hi','F'], ok:0, ex:'Ferrum.'},
+  {q:'La tabla periódica la ordenó…', op:['Mendeléiev','Newton','Darwin','Einstein'], ok:0, ex:'S. XIX.'},
+  {q:'NaCl es…', op:['Sal común','Agua','Azúcar','Oxígeno'], ok:0, ex:'Cloruro de sodio.'},
+  {q:'Nuestra galaxia es la…', op:['Vía Láctea','Andrómeda','Osa Mayor','Nebulosa de Orión'], ok:0, ex:'Vía Láctea.'},
+  {q:'¿Cuántos planetas tiene el Sistema Solar?', op:['8','9','7','10'], ok:0, ex:'Plutón ya no cuenta.'},
+  {q:'El Universo tiene unos…', op:['13.800 millones de años','4.500 millones de años','6.000 años','1 millón de años'], ok:0, ex:'Big Bang.'}
 ]};

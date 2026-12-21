@@ -671,7 +671,7 @@ const AMBITOS = [
         {n:15, s:'2027-02-01', ta:'lengua-oracion-2', tb:'ingles-modales', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
         {n:16, s:'2027-02-08', ta:'lengua-redaccion', tb:'ingles-present-perfect', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
         {n:17, s:'2027-02-15', ta:'lengua-literatura-3', tb:'ingles-condicionales', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
-        {n:18, s:'2027-02-22', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
+        {n:18, s:'2027-02-22', ta:'lengua-variedades', tb:'ingles-instrucciones', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
         {n:19, s:'2027-03-01', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
         {n:20, s:'2027-03-08', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
         {n:21, s:'2027-03-15', a:'Repaso: comentario de un texto completo y redacción', b:'Use of English: test intensivo'},
@@ -711,7 +711,7 @@ const AMBITOS = [
         {n:14, s:'2027-02-01', tt:'social-siglo-xix', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
         {n:15, s:'2027-02-08', tt:'social-guerras-mundiales-1', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
         {n:16, s:'2027-02-15', tt:'social-republica-guerra', t:'Historia', a:'España: Segunda República y Guerra Civil'},
-        {n:17, s:'2027-02-22', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
+        {n:17, s:'2027-02-22', tt:'social-guerras-mundiales-2', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
         {n:18, s:'2027-03-01', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
         {n:19, s:'2027-03-08', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
         {n:20, s:'2027-03-15', t:'Ciudadanía', a:'Ciudadanía: derechos humanos, igualdad de género, democracia y participación; globalización, Agenda 2030 y Objetivos de Desarrollo Sostenible'},
@@ -3897,6 +3897,147 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 18 ===================== */
+TEMAS['lengua-variedades'] = { ambito:'comunicacion', area:'Lengua', clase:18, titulo:'Las lenguas de España, las hablas andaluzas, los registros y la publicidad',
+  intro:'En España se hablan varias lenguas, y el castellano tiene muchas formas según dónde, quién y cómo. También aprendemos a analizar un anuncio publicitario.',
+  apartados:[
+    {h:'1. Las lenguas de España', html:`
+      <p>Casi todas vienen del <b>latín</b> (son <b>lenguas romances</b>), menos el euskera, que es anterior a los romanos.</p>
+      <div class="tabla"><table><tr><th>Lengua</th><th>Dónde es cooficial</th></tr>
+      <tr><td><b>Castellano</b> o español</td><td>Oficial en todo el Estado</td></tr>
+      <tr><td><b>Catalán</b> (y valenciano)</td><td>Cataluña, Comunidad Valenciana, Islas Baleares</td></tr>
+      <tr><td><b>Gallego</b></td><td>Galicia</td></tr>
+      <tr><td><b>Euskera</b> (vasco)</td><td>País Vasco y parte de Navarra</td></tr></table></div>
+      <p>La <b>Constitución de 1978</b> reconoce esta riqueza: el castellano es oficial en todo el país y las demás lo son en sus comunidades. Situación de <b>bilingüismo</b>.</p>`},
+    {h:'2. Las variedades de la lengua', html:`
+      <ul><li><b>Geográficas (dialectos)</b>: según la zona: andaluz, canario, extremeño, el español de América…</li>
+      <li><b>Sociales</b>: según el nivel de estudios: <b>culto</b>, <b>medio</b> (estándar) y <b>vulgar</b> (con vulgarismos: «haiga», «dijistes», «la dije»).</li>
+      <li><b>Situacionales (registros)</b>: según la situación: <b>formal</b> (entrevista de trabajo, un examen, una carta al ayuntamiento) e <b>informal o coloquial</b> (con amigos, familia).</li></ul>
+      <p class="ojo">Ninguna variedad es mejor que otra, pero hay que saber <b>adecuarse</b>: en la prueba y en un currículum, registro formal.</p>`},
+    {h:'3. Las hablas andaluzas', html:`
+      <p>El andaluz <b>no es una forma incorrecta</b> del castellano: es una variedad geográfica con rasgos propios, igual de válida.</p>
+      <ul><li><b>Seseo</b> (pronunciar la z y la c como s: «sapato») y <b>ceceo</b> (la s como z: «ceñor»).</li>
+      <li><b>Aspiración</b> o pérdida de la -s final: «loh niñoh».</li>
+      <li><b>Yeísmo</b>: no distinguir ll e y («cabayo»).</li>
+      <li>Pérdida de la d entre vocales: «cansao».</li>
+      <li>Uso de «ustedes» en lugar de «vosotros» en zonas de Andalucía occidental.</li>
+      <li>Vocabulario propio: «chiquillo», «búcaro», «aliquindoi» (Málaga), «chumbo»…</li></ul>
+      <p class="ej">En la escritura seguimos la norma común: aunque digamos «cansao», escribimos «cansado».</p>`},
+    {h:'4. La publicidad', html:`
+      <p>Un anuncio quiere <b>convencernos</b> para que compremos algo o cambiemos una conducta (publicidad institucional: campañas de tráfico, de salud).</p>
+      <ul><li><b>Eslogan</b>: frase corta y fácil de recordar.</li><li><b>Imagen</b>: llama la atención y transmite emociones.</li><li><b>Marca y logotipo</b>.</li></ul>
+      <p><b>Recursos</b>: imperativos («¡Descúbrelo!»), preguntas al lector, juegos de palabras, rimas, exageraciones (hipérbole), famosos que recomiendan el producto, lenguaje positivo y emocional.</p>`},
+    {h:'5. Analizar un anuncio en la prueba', html:`
+      <ol><li>¿Qué anuncia? ¿Es comercial o institucional?</li><li>¿A quién se dirige (público)?</li><li>Eslogan y recursos del lenguaje.</li><li>¿Qué transmite la imagen?</li><li>Tu opinión: ¿es eficaz? ¿Es engañoso?</li></ol>
+      <p class="ej">«<b>Si bebes, no conduzcas.</b>» → Publicidad institucional (DGT). Mensaje breve en imperativo; quiere cambiar una conducta peligrosa.</p>`}
+  ], juego:'lengua-variedades' };
+
+TEMAS['ingles-instrucciones'] = { ambito:'comunicacion', area:'Inglés', clase:18, titulo:'Imperatives, instructions and connectors (and, but, because, so)',
+  intro:'Dar órdenes e instrucciones (recetas, direcciones, normas) y unir frases con los conectores más útiles para el writing.',
+  apartados:[
+    {h:'1. The imperative', html:`
+      <p>Se usa el verbo en infinitivo sin «to» y sin sujeto. Negativa con <b>Don\'t</b>.</p>
+      <p class="ej"><b>Open</b> the door. <b>Sit</b> down, please. <b>Don\'t</b> touch! <b>Let\'s</b> go! (vamos a…)</p>`},
+    {h:'2. Recipes and instructions', html:`
+      <p class="ej"><b>How to make gazpacho</b>: First, <b>wash</b> the tomatoes, the pepper and the cucumber. Then, <b>cut</b> them into pieces. Next, <b>put</b> everything in a blender with olive oil, vinegar, salt and a little bread. After that, <b>blend</b> it. Finally, <b>put</b> it in the fridge and <b>serve</b> it cold.</p>
+      <p>Secuenciadores: <b>first, then, next, after that, finally</b>.</p>`},
+    {h:'3. Giving directions', html:`
+      <p class="ej">Go straight on. Turn left / right. Take the second street on the left. It\'s next to the bank / opposite the church / between the bar and the pharmacy.</p>`},
+    {h:'4. Connectors: and, but, because, so', html:`
+      <div class="tabla"><table><tr><th>Conector</th><th>Para</th><th>Ejemplo</th></tr>
+      <tr><td><b>and</b></td><td>Añadir (y)</td><td>I like pizza <b>and</b> pasta.</td></tr>
+      <tr><td><b>but</b></td><td>Contrastar (pero)</td><td>It\'s cheap <b>but</b> it\'s far.</td></tr>
+      <tr><td><b>because</b></td><td>Causa (porque)</td><td>I\'m tired <b>because</b> I worked a lot.</td></tr>
+      <tr><td><b>so</b></td><td>Consecuencia (así que)</td><td>It was raining, <b>so</b> I took a taxi.</td></tr>
+      <tr><td><b>or</b></td><td>Opción (o)</td><td>Tea <b>or</b> coffee?</td></tr>
+      <tr><td><b>also / too</b></td><td>También</td><td>I <b>also</b> speak French. / I speak French <b>too</b>.</td></tr></table></div>`},
+    {h:'5. Mejora tu writing', html:`
+      <p>Une frases cortas con conectores para que el texto sea más fluido:</p>
+      <p class="ej">✗ I live in Málaga. I like it. It is expensive.<br>✓ I live in Málaga <b>and</b> I like it, <b>but</b> it is expensive, <b>so</b> I share a flat with two friends.</p>`}
+  ], juego:'ingles-instrucciones' };
+
+JUEGOS['lengua-variedades'] = { ambito:'comunicacion', titulo:'Lenguas de España, andaluz y publicidad', preguntas:[
+  {q:'¿Qué lengua de España NO viene del latín?', op:['Euskera','Catalán','Gallego','Castellano'], ok:0, ex:'Es anterior a Roma.'},
+  {q:'El gallego es cooficial en…', op:['Galicia','Asturias','Cataluña','Andalucía'], ok:0, ex:'Galicia.'},
+  {q:'Las lenguas que vienen del latín se llaman…', op:['Romances','Germánicas','Eslavas','Árabes'], ok:0, ex:'Románicas o romances.'},
+  {q:'Las variedades según la zona se llaman…', op:['Dialectos (geográficas)','Registros','Jergas','Niveles sociales'], ok:0, ex:'Geográficas.'},
+  {q:'«Haiga» y «dijistes» son…', op:['Vulgarismos','Andalucismos correctos','Cultismos','Tecnicismos'], ok:0, ex:'Nivel vulgar.'},
+  {q:'En una entrevista de trabajo usamos un registro…', op:['Formal','Coloquial','Vulgar','Jergal'], ok:0, ex:'Adecuación.'},
+  {q:'Pronunciar «sapato» por «zapato» es…', op:['Seseo','Ceceo','Yeísmo','Aspiración'], ok:0, ex:'Seseo.'},
+  {q:'Pronunciar «ceñor» por «señor» es…', op:['Ceceo','Seseo','Yeísmo','Leísmo'], ok:0, ex:'Ceceo.'},
+  {q:'No distinguir ll e y es…', op:['Yeísmo','Seseo','Ceceo','Laísmo'], ok:0, ex:'Yeísmo.'},
+  {q:'El andaluz es…', op:['Una variedad del castellano igual de válida','Un castellano mal hablado','Otra lengua oficial','Un idioma extranjero'], ok:0, ex:'Variedad geográfica.'},
+  {q:'Aunque digamos «cansao», escribimos…', op:['cansado','cansao','cansaho','kansado'], ok:0, ex:'Norma escrita común.'},
+  {q:'La frase corta y fácil de recordar de un anuncio es el…', op:['Eslogan','Logotipo','Titular','Lema jurídico'], ok:0, ex:'Eslogan.'},
+  {q:'«Si bebes, no conduzcas» es publicidad…', op:['Institucional','Comercial','Engañosa','Política'], ok:0, ex:'Campaña de la DGT.'},
+  {q:'El imperativo en un anuncio sirve para…', op:['Animar a actuar','Describir','Narrar','Informar objetivamente'], ok:0, ex:'«¡Descúbrelo!».'},
+  {q:'La Constitución que reconoce las lenguas cooficiales es la de…', op:['1978','1812','1931','1876'], ok:0, ex:'1978.'}
+]};
+JUEGOS['ingles-instrucciones'] = { ambito:'comunicacion', titulo:'Imperatives and connectors', preguntas:[
+  {q:'Imperativo de «sit down»:', op:['Sit down!','You sit down!','Sitting down!','To sit down!'], ok:0, ex:'Sin sujeto.'},
+  {q:'«¡No toques!»', op:["Don't touch!","Not touch!","No touching you!","Doesn't touch!"], ok:0, ex:'Don’t + verbo.'},
+  {q:'«¡Vamos!»', op:["Let's go!","We go!","Go us!","Going!"], ok:0, ex:'Let’s.'},
+  {q:'Para empezar una receta usamos…', op:['First','Finally','Because','But'], ok:0, ex:'Secuenciador.'},
+  {q:'Para terminar una lista de pasos usamos…', op:['Finally','First','Then','Next'], ok:0, ex:'Finally.'},
+  {q:'«Gira a la izquierda»:', op:['Turn left','Turn right','Go left on','Straight left'], ok:0, ex:'Turn left.'},
+  {q:'«Sigue recto»:', op:['Go straight on','Turn back','Go around','Take left'], ok:0, ex:'Straight on.'},
+  {q:'«Enfrente de»:', op:['opposite','next to','between','behind'], ok:0, ex:'Opposite.'},
+  {q:"It's cheap ___ it's far.", op:['but','and','so','because'], ok:0, ex:'Contraste.'},
+  {q:"I'm tired ___ I worked a lot.", op:['because','so','but','or'], ok:0, ex:'Causa.'},
+  {q:'It was raining, ___ I took a taxi.', op:['so','because','but','or'], ok:0, ex:'Consecuencia.'},
+  {q:'I like pizza ___ pasta.', op:['and','but','so','because'], ok:0, ex:'Añadir.'},
+  {q:'Tea ___ coffee?', op:['or','and','so','but'], ok:0, ex:'Opción.'},
+  {q:'I speak French ___. (también, al final)', op:['too','also','so','and'], ok:0, ex:'Too al final.'}
+]};
+
+/* ===================== SOCIAL · CLASE 17 ===================== */
+TEMAS['social-guerras-mundiales-2'] = { ambito:'social', area:'Historia', clase:17, titulo:'La Segunda Guerra Mundial, la Guerra Fría y la descolonización',
+  intro:'La guerra más destructiva de la historia, el Holocausto, la creación de la ONU y un mundo dividido en dos bloques durante más de 40 años.',
+  apartados:[
+    {h:'1. La Segunda Guerra Mundial (1939-1945)', html:`
+      <ul><li><b>Causas</b>: el expansionismo de la Alemania nazi, Italia y Japón, y el resentimiento por el Tratado de Versalles.</li>
+      <li>Empezó cuando Alemania invadió <b>Polonia</b> (1 de septiembre de 1939).</li>
+      <li><b>Bandos</b>: <b>Eje</b> (Alemania, Italia, Japón) contra los <b>Aliados</b> (Reino Unido, Francia, y desde 1941 la URSS y EE. UU.).</li>
+      <li>Momentos clave: <b>Pearl Harbor</b> (1941, entra EE. UU.), <b>Stalingrado</b> (1943), el desembarco de <b>Normandía</b> (1944).</li>
+      <li>Fin: Alemania se rindió en mayo de 1945; Japón, en agosto, tras las <b>bombas atómicas</b> de Hiroshima y Nagasaki.</li></ul>
+      <p class="ojo">Unos 60 millones de muertos, la mayoría civiles. España, recién salida de su guerra, no participó oficialmente.</p>`},
+    {h:'2. El Holocausto', html:`
+      <p>Los nazis organizaron el exterminio sistemático de unos <b>6 millones de judíos</b> en <b>campos de concentración y exterminio</b> (Auschwitz). También persiguieron y asesinaron a gitanos, personas con discapacidad, homosexuales y opositores políticos.</p>
+      <p>Miles de republicanos españoles exiliados murieron en el campo de <b>Mauthausen</b>.</p>`},
+    {h:'3. Después de la guerra: la ONU', html:`
+      <ul><li>En <b>1945</b> se creó la <b>ONU</b> (Organización de las Naciones Unidas) para mantener la paz.</li>
+      <li>En <b>1948</b> aprobó la <b>Declaración Universal de los Derechos Humanos</b>.</li>
+      <li>Europa occidental se reconstruyó con la ayuda de EE. UU. (<b>Plan Marshall</b>) y comenzó a unirse (origen de la Unión Europea).</li></ul>`},
+    {h:'4. La Guerra Fría (1947-1991)', html:`
+      <p>El mundo se dividió en dos bloques enfrentados, sin guerra directa entre ellos pero con amenaza nuclear:</p>
+      <div class="tabla"><table><tr><th>Bloque occidental</th><th>Bloque oriental</th></tr>
+      <tr><td><b>EE. UU.</b>, capitalismo y democracia liberal; alianza militar <b>OTAN</b></td><td><b>URSS</b>, comunismo y partido único; <b>Pacto de Varsovia</b></td></tr></table></div>
+      <ul><li>Símbolo: el <b>Muro de Berlín</b> (1961), que dividía la ciudad.</li>
+      <li>Conflictos indirectos: Corea, Vietnam, la crisis de los misiles de Cuba (1962), la carrera espacial.</li>
+      <li>Fin: caída del Muro de Berlín (<b>1989</b>) y desaparición de la URSS (<b>1991</b>).</li></ul>`},
+    {h:'5. La descolonización', html:`
+      <p>Tras 1945, las colonias de Asia y África consiguieron su <b>independencia</b>: la <b>India</b> (1947, con Gandhi y la resistencia no violenta), la mayoría de países africanos en los años 50 y 60 (Marruecos en 1956).</p>
+      <p>Muchos nuevos países heredaron pobreza, fronteras artificiales y conflictos: es parte del origen del <b>Tercer Mundo</b> y de la desigualdad Norte-Sur actual.</p>`}
+  ], juego:'social-guerras-mundiales-2' };
+JUEGOS['social-guerras-mundiales-2'] = { ambito:'social', titulo:'Segunda Guerra Mundial y Guerra Fría', preguntas:[
+  {q:'La Segunda Guerra Mundial duró de…', op:['1939 a 1945','1914 a 1918','1936 a 1939','1945 a 1991'], ok:0, ex:'Seis años.'},
+  {q:'Empezó con la invasión alemana de…', op:['Polonia','Francia','Rusia','España'], ok:0, ex:'1 de septiembre de 1939.'},
+  {q:'Los países del Eje eran…', op:['Alemania, Italia y Japón','EE. UU., URSS y Reino Unido','España y Portugal','Francia y China'], ok:0, ex:'Eje.'},
+  {q:'EE. UU. entró en la guerra tras el ataque a…', op:['Pearl Harbor','Normandía','Stalingrado','Londres'], ok:0, ex:'1941.'},
+  {q:'El desembarco de Normandía fue en…', op:['1944','1939','1941','1945'], ok:0, ex:'Día D.'},
+  {q:'Las bombas atómicas cayeron en…', op:['Hiroshima y Nagasaki','Tokio y Kioto','Berlín y Dresde','Pearl Harbor'], ok:0, ex:'Agosto de 1945.'},
+  {q:'El exterminio de los judíos por los nazis se llama…', op:['Holocausto','Guerra Fría','Plan Marshall','Descolonización'], ok:0, ex:'Unos 6 millones.'},
+  {q:'Auschwitz era un…', op:['Campo de exterminio','Puerto','Tratado','Partido'], ok:0, ex:'Polonia.'},
+  {q:'La ONU se creó en…', op:['1945','1918','1989','1975'], ok:0, ex:'Tras la guerra.'},
+  {q:'La Declaración Universal de los Derechos Humanos es de…', op:['1948','1789','1978','1931'], ok:0, ex:'ONU.'},
+  {q:'La Guerra Fría enfrentó a…', op:['EE. UU. y la URSS','Alemania y Francia','España e Inglaterra','China y Japón'], ok:0, ex:'Dos bloques.'},
+  {q:'La alianza militar occidental es la…', op:['OTAN','ONU','URSS','UE'], ok:0, ex:'OTAN.'},
+  {q:'El Muro de Berlín cayó en…', op:['1989','1961','1991','1945'], ok:0, ex:'Noviembre de 1989.'},
+  {q:'La URSS desapareció en…', op:['1991','1989','1975','2000'], ok:0, ex:'Fin de la Guerra Fría.'},
+  {q:'La India se independizó en 1947 con el liderazgo de…', op:['Gandhi','Churchill','Lenin','Mandela'], ok:0, ex:'No violencia.'},
+  {q:'El Plan Marshall era ayuda de EE. UU. para…', op:['Reconstruir Europa','Conquistar Asia','La URSS','España en 1940'], ok:0, ex:'Europa occidental.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 17 ===================== */
 TEMAS['lengua-literatura-3'] = { ambito:'comunicacion', area:'Lengua', clase:17, titulo:'Literatura III: el Siglo de Oro (Cervantes y el Barroco), el Romanticismo y el Realismo',
   intro:'Del Quijote a Bécquer y Galdós: los grandes autores de los siglos XVII al XIX, con especial atención a los andaluces.',

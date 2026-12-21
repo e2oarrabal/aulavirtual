@@ -29,7 +29,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:14, s:'2027-01-25', ta:'mat-estadistica-1', tb:'cie-sostenibilidad-alimentacion', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
         {n:15, s:'2027-02-01', ta:'mat-estadistica-2', tb:'cie-nutricion-aparatos', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
         {n:16, s:'2027-02-08', ta:'mat-movimiento', tb:'cie-sistema-nervioso', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
-        {n:17, s:'2027-02-15', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
+        {n:17, s:'2027-02-15', ta:'mat-mru-mrua', tb:'cie-locomotor-salud', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
         {n:18, s:'2027-02-22', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
         {n:19, s:'2027-03-01', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
         {n:20, s:'2027-03-08', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
@@ -1974,4 +1974,94 @@ JUEGOS['cie-sistema-nervioso'] = { ambito:'cientifico', titulo:'Sentidos, sistem
   {q:'La adrenalina actúa ante…', op:['El peligro','El sueño','La digestión','El frío solo'], ok:0, ex:'Lucha o huida.'},
   {q:'La glándula que controla a las demás es la…', op:['Hipófisis','Tiroides','Suprarrenal','Páncreas'], ok:0, ex:'Hipófisis.'},
   {q:'¿Qué ayuda a cuidar el sistema nervioso?', op:['Dormir bien','Beber alcohol','Ir en moto sin casco','Dormir 3 horas'], ok:0, ex:'Descanso.'}
+]};
+
+/* ===================== CLASE 17 ===================== */
+TEMAS['mat-mru-mrua'] = { ambito:'cientifico', area:'Matemáticas', clase:17, titulo:'Los movimientos más fáciles: MRU y MRUA',
+  intro:'Dos movimientos que aparecen en la prueba: el que va siempre a la misma velocidad (MRU) y el que acelera o frena de forma constante (MRUA).',
+  apartados:[
+    {h:'1. Movimiento rectilíneo uniforme (MRU)', html:`
+      <p>Trayectoria <b>recta</b> y velocidad <b>constante</b> (no acelera ni frena).</p>
+      <p style="text-align:center"><b>x = x₀ + v · t</b> (x₀: posición inicial)</p>
+      <p class="ej">Un coche sale del km 10 a 25 m/s. ¿Dónde está a los 20 s? x = 10 + 25 · 20 = <b>510 m</b>... ¡cuidado con las unidades! Si x₀ = 10 km = 10.000 m → x = 10.000 + 500 = <b>10.500 m</b>.</p>
+      <p>Gráfica posición-tiempo: una <b>recta inclinada</b>. Gráfica velocidad-tiempo: una <b>recta horizontal</b>.</p>`},
+    {h:'2. La aceleración', html:`
+      <p>Es lo que cambia la velocidad en cada segundo.</p>
+      <p style="text-align:center"><b>a = (v − v₀) / t</b> · unidad: <b>m/s²</b></p>
+      <ul><li>Si la velocidad aumenta, a es <b>positiva</b>.</li><li>Si frena, a es <b>negativa</b> (deceleración).</li></ul>
+      <p class="ej">Una moto pasa de 0 a 20 m/s en 5 s: a = (20 − 0) : 5 = <b>4 m/s²</b>.</p>`},
+    {h:'3. Movimiento rectilíneo uniformemente acelerado (MRUA)', html:`
+      <p>Trayectoria recta y aceleración constante.</p>
+      <p style="text-align:center"><b>v = v₀ + a · t</b><br><b>x = x₀ + v₀ · t + ½ · a · t²</b></p>
+      <p class="ej">Un coche parte del reposo (v₀ = 0) con a = 2 m/s². A los 10 s: v = 0 + 2 · 10 = <b>20 m/s</b>; ha recorrido x = ½ · 2 · 100 = <b>100 m</b>.</p>`},
+    {h:'4. La caída libre', html:`
+      <p>Un cuerpo que cae sin rozamiento acelera con la <b>gravedad</b>: <b>g ≈ 9,8 m/s²</b> (a veces se redondea a 10).</p>
+      <p class="ej">Se deja caer una piedra desde un puente. A los 2 s: v = 9,8 · 2 = <b>19,6 m/s</b>; ha caído ½ · 9,8 · 4 = <b>19,6 m</b>.</p>
+      <p class="ojo">Sin aire, una pluma y una piedra caen a la vez. Con aire, la pluma tarda más por el rozamiento.</p>`},
+    {h:'5. Pasos para resolver problemas', html:`
+      <ol><li>Identifica el tipo: ¿velocidad constante (MRU) o cambia (MRUA)?</li><li>Escribe los datos con sus <b>unidades</b> y pásalas al SI (m, s, m/s).</li><li>Elige la fórmula y sustituye.</li><li>Pon la unidad en el resultado.</li></ol>
+      <details><summary>Practica: un tren frena de 30 m/s a 0 en 15 s. ¿Cuál es su aceleración?</summary><p>a = (0 − 30) : 15 = <b>−2 m/s²</b></p></details>`}
+  ], juego:'mat-mru-mrua' };
+TEMAS['mat-mru-mrua'].ficha = { ejercicios:[
+  {e:'Un ciclista va a 6 m/s constantes. ¿Cuántos metros recorre en 5 minutos?', items:[], lineas:3, sol:'5 min = 300 s → 6 · 300 = 1.800 m'},
+  {e:'Un coche pasa de 10 m/s a 30 m/s en 4 s. Calcula su aceleración.', items:[], lineas:2, sol:'(30 − 10) : 4 = 5 m/s²'},
+  {e:'Una moto parte del reposo con a = 3 m/s². ¿Qué velocidad tiene a los 8 s? ¿Cuánto ha recorrido?', items:[], lineas:4, sol:'v = 24 m/s; x = ½ · 3 · 64 = 96 m'}
+]};
+
+TEMAS['cie-locomotor-salud'] = { ambito:'cientifico', area:'Ciencias', clase:17, titulo:'Nos movemos: el aparato locomotor · Más vale prevenir: la salud y la enfermedad',
+  intro:'Huesos y músculos nos permiten movernos: cómo cuidarlos. Y la salud: tipos de enfermedades, cómo nos defendemos y la importancia de las vacunas.',
+  apartados:[
+    {h:'1. El esqueleto', html:`
+      <p>Unos <b>206 huesos</b>. Funciones: sostener el cuerpo, proteger órganos (el cráneo protege el encéfalo, las costillas el corazón y los pulmones) y fabricar células de la sangre (médula ósea).</p>
+      <p>Los huesos se unen por <b>articulaciones</b>: móviles (rodilla, codo), semimóviles (vértebras) e inmóviles (cráneo). Los <b>ligamentos</b> unen hueso con hueso.</p>`},
+    {h:'2. Los músculos', html:`
+      <ul><li>Más de 600 músculos. Se unen a los huesos mediante <b>tendones</b>.</li>
+      <li>Funcionan por parejas: cuando uno se contrae, el otro se relaja (bíceps y tríceps).</li>
+      <li>Tipos: <b>esqueléticos</b> (voluntarios), <b>liso</b> (involuntario: estómago, intestino) y <b>cardíaco</b> (el corazón).</li></ul>
+      <p class="ojo">Para cuidarlos: ejercicio regular, calentar y estirar, buena postura (al sentarte, al coger pesos con las piernas flexionadas), calcio y vitamina D.</p>`},
+    {h:'3. Salud y enfermedad', html:`
+      <p>Según la OMS, la <b>salud</b> es el completo bienestar <b>físico, mental y social</b>, no solo no estar enfermo.</p>
+      <div class="tabla"><table><tr><th>Enfermedades</th><th>Ejemplos</th></tr>
+      <tr><td><b>Infecciosas</b>: las causan microbios (bacterias, virus, hongos) y se pueden contagiar</td><td>Gripe, COVID-19, tuberculosis, sarampión</td></tr>
+      <tr><td><b>No infecciosas</b>: no se contagian; influyen los genes y los hábitos</td><td>Diabetes, cáncer, enfermedades del corazón, obesidad</td></tr></table></div>`},
+    {h:'4. Las defensas: el sistema inmunitario', html:`
+      <ul><li><b>Barreras</b>: la piel, las mucosas, las lágrimas, la saliva.</li>
+      <li><b>Glóbulos blancos</b>: atacan a los microbios. Algunos fabrican <b>anticuerpos</b> y «recuerdan» al microbio para la próxima vez (memoria inmunitaria).</li></ul>
+      <p><b>Vacunas</b>: contienen el microbio muerto, debilitado o una parte de él; el cuerpo aprende a defenderse sin enfermar. Previenen. Los <b>antibióticos</b> curan infecciones por <b>bacterias</b> (no sirven contra virus como la gripe o el catarro).</p>`},
+    {h:'5. Hábitos saludables y prevención', html:`
+      <ul><li>Alimentación equilibrada, ejercicio, dormir bien.</li><li>Lavarse las manos, higiene, vacunarse.</li><li>No fumar, evitar el alcohol y las drogas.</li><li>Sexo seguro (preservativo) para prevenir infecciones de transmisión sexual.</li><li>Revisiones médicas y no automedicarse.</li></ul>`}
+  ], juego:'cie-locomotor-salud' };
+
+JUEGOS['mat-mru-mrua'] = { ambito:'cientifico', titulo:'MRU y MRUA', preguntas:[
+  {q:'En el MRU la velocidad es…', op:['Constante','Cada vez mayor','Cada vez menor','Cero'], ok:0, ex:'Uniforme.'},
+  {q:'En el MRUA lo constante es…', op:['La aceleración','La velocidad','La posición','El tiempo'], ok:0, ex:'Acelera igual cada segundo.'},
+  {q:'Fórmula del MRU:', op:['x = x₀ + v · t','v = v₀ + a · t','a = v / t²','x = a · t'], ok:0, ex:'Posición.'},
+  {q:'Unidad de aceleración:', op:['m/s²','m/s','m','km/h'], ok:0, ex:'m/s².'},
+  {q:'De 0 a 20 m/s en 5 s. Aceleración:', op:['4 m/s²','100 m/s²','25 m/s²','0,25 m/s²'], ok:0, ex:'20 : 5.'},
+  {q:'Un tren frena de 30 a 0 m/s en 15 s. a =', op:['−2 m/s²','2 m/s²','−450 m/s²','15 m/s²'], ok:0, ex:'Negativa: frena.'},
+  {q:'Si un cuerpo frena, su aceleración es…', op:['Negativa','Positiva','Cero','Infinita'], ok:0, ex:'Deceleración.'},
+  {q:'Parte del reposo con a = 2 m/s². Velocidad a los 10 s:', op:['20 m/s','12 m/s','5 m/s','200 m/s'], ok:0, ex:'2 · 10.'},
+  {q:'La aceleración de la gravedad es aproximadamente…', op:['9,8 m/s²','98 m/s²','1 m/s²','0,98 m/s²'], ok:0, ex:'g.'},
+  {q:'A 6 m/s durante 300 s recorres…', op:['1.800 m','50 m','306 m','18 m'], ok:0, ex:'6 · 300.'},
+  {q:'En el MRU, la gráfica velocidad-tiempo es…', op:['Una recta horizontal','Una recta inclinada','Una curva','Un punto'], ok:0, ex:'v no cambia.'},
+  {q:'Sin aire, una pluma y una piedra…', op:['Caen a la vez','La piedra cae antes','La pluma no cae','La pluma cae antes'], ok:0, ex:'Sin rozamiento.'},
+  {q:'Antes de aplicar las fórmulas hay que…', op:['Pasar las unidades al SI','Redondear','Sumar los datos','Dividir entre 3,6 siempre'], ok:0, ex:'m, s, m/s.'},
+  {q:'Fórmula de la velocidad en el MRUA:', op:['v = v₀ + a · t','v = d · t','v = x₀ + t','v = a / t'], ok:0, ex:'Velocidad final.'}
+]};
+JUEGOS['cie-locomotor-salud'] = { ambito:'cientifico', titulo:'Aparato locomotor y salud', preguntas:[
+  {q:'El esqueleto humano adulto tiene unos…', op:['206 huesos','50 huesos','1.000 huesos','600 huesos'], ok:0, ex:'206.'},
+  {q:'El cráneo protege el…', op:['Encéfalo','Corazón','Estómago','Hígado'], ok:0, ex:'Encéfalo.'},
+  {q:'Los músculos se unen a los huesos con…', op:['Tendones','Ligamentos','Nervios','Venas'], ok:0, ex:'Tendones.'},
+  {q:'Los ligamentos unen…', op:['Hueso con hueso','Músculo con hueso','Nervio con músculo','Piel con hueso'], ok:0, ex:'En las articulaciones.'},
+  {q:'La rodilla es una articulación…', op:['Móvil','Inmóvil','Semimóvil','Fija'], ok:0, ex:'Se mueve mucho.'},
+  {q:'Bíceps y tríceps trabajan…', op:['Por parejas opuestas','A la vez contraídos','Sin conexión','Solo de noche'], ok:0, ex:'Uno se contrae, el otro se relaja.'},
+  {q:'El músculo del corazón es…', op:['Cardíaco','Liso','Esquelético','Voluntario'], ok:0, ex:'Cardíaco.'},
+  {q:'Para coger peso del suelo hay que…', op:['Flexionar las piernas','Doblar la espalda','Estirar las piernas','Girar el cuello'], ok:0, ex:'Proteger la espalda.'},
+  {q:'Según la OMS, la salud es bienestar…', op:['Físico, mental y social','Solo físico','Solo no estar enfermo','Económico'], ok:0, ex:'Definición OMS.'},
+  {q:'La gripe es una enfermedad…', op:['Infecciosa','No infecciosa','Genética','Mental'], ok:0, ex:'La causa un virus.'},
+  {q:'La diabetes es una enfermedad…', op:['No infecciosa','Infecciosa','Contagiosa','Vírica'], ok:0, ex:'No se contagia.'},
+  {q:'Los anticuerpos los fabrican los…', op:['Glóbulos blancos','Glóbulos rojos','Huesos','Músculos'], ok:0, ex:'Defensa.'},
+  {q:'Las vacunas sirven para…', op:['Prevenir enfermedades','Curar catarros','Quitar el dolor','Adelgazar'], ok:0, ex:'Prevención.'},
+  {q:'Los antibióticos sirven contra…', op:['Bacterias','Virus','Hongos de la piel siempre','Alergias'], ok:0, ex:'No contra virus.'},
+  {q:'¿Cuál es un hábito saludable?', op:['Lavarse las manos','Automedicarse','Fumar','Dormir poco'], ok:0, ex:'Higiene.'}
 ]};

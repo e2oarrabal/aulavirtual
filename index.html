@@ -670,7 +670,7 @@ const AMBITOS = [
         {n:14, s:'2027-01-25', ta:'lengua-literatura-2', tb:'ingles-food-quantity', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
         {n:15, s:'2027-02-01', ta:'lengua-oracion-2', tb:'ingles-modales', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
         {n:16, s:'2027-02-08', ta:'lengua-redaccion', tb:'ingles-present-perfect', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
-        {n:17, s:'2027-02-15', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
+        {n:17, s:'2027-02-15', ta:'lengua-literatura-3', tb:'ingles-condicionales', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
         {n:18, s:'2027-02-22', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
         {n:19, s:'2027-03-01', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
         {n:20, s:'2027-03-08', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
@@ -710,7 +710,7 @@ const AMBITOS = [
         {n:13, s:'2027-01-25', tt:'social-ilustracion', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
         {n:14, s:'2027-02-01', tt:'social-siglo-xix', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
         {n:15, s:'2027-02-08', tt:'social-guerras-mundiales-1', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
-        {n:16, s:'2027-02-15', t:'Historia', a:'España: Segunda República y Guerra Civil'},
+        {n:16, s:'2027-02-15', tt:'social-republica-guerra', t:'Historia', a:'España: Segunda República y Guerra Civil'},
         {n:17, s:'2027-02-22', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
         {n:18, s:'2027-03-01', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
         {n:19, s:'2027-03-08', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
@@ -3897,6 +3897,143 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 17 ===================== */
+TEMAS['lengua-literatura-3'] = { ambito:'comunicacion', area:'Lengua', clase:17, titulo:'Literatura III: el Siglo de Oro (Cervantes y el Barroco), el Romanticismo y el Realismo',
+  intro:'Del Quijote a Bécquer y Galdós: los grandes autores de los siglos XVII al XIX, con especial atención a los andaluces.',
+  apartados:[
+    {h:'1. Cervantes y el Quijote', html:`
+      <p><b>Miguel de Cervantes</b> (1547-1616) escribió <b>Don Quijote de la Mancha</b> (1605 y 1615), considerada la primera <b>novela moderna</b>.</p>
+      <ul><li>Un hidalgo enloquece leyendo libros de caballerías y sale a buscar aventuras con su escudero <b>Sancho Panza</b>.</li>
+      <li>Es una <b>parodia</b> de las novelas de caballerías, pero también una reflexión sobre la realidad y la imaginación.</li>
+      <li>Cervantes también escribió las <i>Novelas ejemplares</i>. Vivió en Sevilla y estuvo preso allí.</li></ul>`},
+    {h:'2. El Barroco (s. XVII)', html:`
+      <p>Época de crisis: pesimismo, desengaño, el paso del tiempo y la muerte. Estilo complicado y lleno de figuras.</p>
+      <ul><li><b>Luis de Góngora</b> (Córdoba): <b>culteranismo</b>, poesía difícil, con muchas metáforas y cultismos (<i>Soledades</i>).</li>
+      <li><b>Francisco de Quevedo</b>: <b>conceptismo</b>, juegos de ingenio y sátira; <i>El Buscón</i> (picaresca).</li>
+      <li><b>Lope de Vega</b>: creó la <b>comedia nueva</b> (teatro para el pueblo, en tres actos, mezclando lo trágico y lo cómico). <i>Fuenteovejuna</i>.</li>
+      <li><b>Calderón de la Barca</b>: <i>La vida es sueño</i>.</li></ul>`},
+    {h:'3. El Romanticismo (primera mitad del s. XIX)', html:`
+      <p>Libertad, sentimientos, rebeldía, amores imposibles, paisajes nocturnos y misteriosos, lo medieval y lo exótico.</p>
+      <ul><li><b>Gustavo Adolfo Bécquer</b> (Sevilla): <i>Rimas</i> (poemas breves de amor) y <i>Leyendas</i>.</li>
+      <li><b>José de Espronceda</b>: <i>La canción del pirata</i>.</li>
+      <li><b>José Zorrilla</b>: <i>Don Juan Tenorio</i> (teatro).</li>
+      <li><b>Mariano José de Larra</b>: artículos periodísticos críticos.</li></ul>
+      <p class="ej">Andalucía fue un escenario favorito de los viajeros románticos (la Alhambra, Ronda, los bandoleros de Sierra Morena).</p>`},
+    {h:'4. El Realismo (segunda mitad del s. XIX)', html:`
+      <p>Reflejar la realidad de forma <b>objetiva</b>, sobre todo la vida de la burguesía, con descripciones detalladas. El género principal es la <b>novela</b>.</p>
+      <ul><li><b>Benito Pérez Galdós</b>: <i>Fortunata y Jacinta</i>, <i>Episodios nacionales</i>.</li>
+      <li><b>Leopoldo Alas «Clarín»</b>: <i>La Regenta</i>.</li>
+      <li><b>Emilia Pardo Bazán</b>: <i>Los pazos de Ulloa</i> (naturalismo).</li>
+      <li><b>Juan Valera</b> (Cabra, Córdoba): <i>Pepita Jiménez</i>.</li></ul>`},
+    {h:'5. Cuadro resumen', html:`
+      <div class="tabla"><table><tr><th>Movimiento</th><th>Época</th><th>Rasgos</th><th>Autores</th></tr>
+      <tr><td>Barroco</td><td>s. XVII</td><td>Pesimismo, estilo complicado</td><td>Góngora, Quevedo, Lope, Calderón</td></tr>
+      <tr><td>Romanticismo</td><td>1ª mitad s. XIX</td><td>Sentimientos, libertad, misterio</td><td>Bécquer, Espronceda, Zorrilla</td></tr>
+      <tr><td>Realismo</td><td>2ª mitad s. XIX</td><td>Realidad objetiva, novela</td><td>Galdós, Clarín, Pardo Bazán</td></tr></table></div>`}
+  ], juego:'lengua-literatura-3' };
+
+TEMAS['ingles-condicionales'] = { ambito:'comunicacion', area:'Inglés', clase:17, titulo:'Conditionals: zero and first conditional',
+  intro:'Las oraciones con «if» (si): verdades generales (zero conditional) y situaciones posibles en el futuro (first conditional).',
+  apartados:[
+    {h:'1. Zero conditional', html:`
+      <p><b>If + present simple, present simple</b>: cosas que siempre pasan, verdades generales.</p>
+      <p class="ej">If you heat water to 100 °C, it <b>boils</b>. If I <b>drink</b> coffee at night, I <b>can't</b> sleep.</p>`},
+    {h:'2. First conditional', html:`
+      <p><b>If + present simple, will + verbo</b>: situaciones posibles o probables en el futuro.</p>
+      <p class="ej">If it <b>rains</b> tomorrow, we <b>will stay</b> at home. If you <b>study</b>, you <b>will pass</b> the exam.</p>
+      <p class="ojo">Después de <b>if</b> nunca va «will»: ✗ If it will rain… ✓ If it rains…</p>`},
+    {h:'3. El orden de la frase', html:`
+      <p>La parte con if puede ir delante (con coma) o detrás (sin coma):</p>
+      <p class="ej"><b>If</b> I find a job, I'll buy a car. = I'll buy a car <b>if</b> I find a job.</p>
+      <p>También se usa <b>unless</b> (a menos que): <i>You won't pass <b>unless</b> you study.</i></p>`},
+    {h:'4. Negativas y preguntas', html:`
+      <p class="ej">If you <b>don't</b> hurry, you'll <b>miss</b> the bus.<br>What <b>will</b> you do if you <b>don't</b> pass?<br>If she <b>doesn't</b> call, I <b>won't</b> wait.</p>`},
+    {h:'5. Úsalo en el email', html:`
+      <p class="ej">If I pass the exam in April, I will start a course in the summer. If I get a job, I will save money to travel. What will you do if you have free time?</p>`}
+  ], juego:'ingles-condicionales' };
+
+JUEGOS['lengua-literatura-3'] = { ambito:'comunicacion', titulo:'Literatura III', preguntas:[
+  {q:'El Quijote lo escribió…', op:['Cervantes','Lope de Vega','Quevedo','Galdós'], ok:0, ex:'1605 y 1615.'},
+  {q:'El escudero de don Quijote es…', op:['Sancho Panza','Lázaro','Calisto','Segismundo'], ok:0, ex:'Sancho.'},
+  {q:'El Quijote es una parodia de las novelas…', op:['De caballerías','Picarescas','Realistas','Policíacas'], ok:0, ex:'Caballerías.'},
+  {q:'El Barroco se caracteriza por…', op:['El pesimismo y el estilo complicado','La alegría y la sencillez','La objetividad','Los amores imposibles nocturnos'], ok:0, ex:'Crisis del s. XVII.'},
+  {q:'Góngora era de…', op:['Córdoba','Sevilla','Madrid','Málaga'], ok:0, ex:'Culteranismo.'},
+  {q:'El conceptismo es el estilo de…', op:['Quevedo','Góngora','Bécquer','Zorrilla'], ok:0, ex:'Juegos de ingenio.'},
+  {q:'Creó la comedia nueva…', op:['Lope de Vega','Calderón','Cervantes','Clarín'], ok:0, ex:'Teatro del Siglo de Oro.'},
+  {q:'«La vida es sueño» es de…', op:['Calderón de la Barca','Lope de Vega','Zorrilla','Galdós'], ok:0, ex:'Calderón.'},
+  {q:'El Romanticismo valora sobre todo…', op:['Los sentimientos y la libertad','La razón','La objetividad','El orden'], ok:0, ex:'Romanticismo.'},
+  {q:'Bécquer escribió…', op:['Rimas y Leyendas','Fortunata y Jacinta','El Buscón','La Regenta'], ok:0, ex:'Sevillano.'},
+  {q:'«Don Juan Tenorio» es de…', op:['Zorrilla','Espronceda','Bécquer','Larra'], ok:0, ex:'Teatro romántico.'},
+  {q:'El Realismo busca…', op:['Reflejar la realidad de forma objetiva','Lo misterioso','Lo fantástico','Los sueños'], ok:0, ex:'Realismo.'},
+  {q:'El género principal del Realismo es la…', op:['Novela','Poesía','Lírica','Épica'], ok:0, ex:'Novela.'},
+  {q:'«La Regenta» la escribió…', op:['Clarín','Galdós','Pardo Bazán','Valera'], ok:0, ex:'Leopoldo Alas.'},
+  {q:'«Fortunata y Jacinta» es de…', op:['Galdós','Clarín','Bécquer','Quevedo'], ok:0, ex:'Pérez Galdós.'},
+  {q:'Emilia Pardo Bazán escribió…', op:['Los pazos de Ulloa','La Celestina','Rimas','El Quijote'], ok:0, ex:'Naturalismo.'}
+]};
+JUEGOS['ingles-condicionales'] = { ambito:'comunicacion', titulo:'Zero and first conditional', preguntas:[
+  {q:'If you heat ice, it ___.', op:['melts','will melts','melted','melt'], ok:0, ex:'Zero: present + present.'},
+  {q:'If it ___ tomorrow, we will stay at home.', op:['rains','will rain','rained','rain'], ok:0, ex:'Después de if: present.'},
+  {q:'If you study, you ___ pass.', op:['will','would','did','are'], ok:0, ex:'First: will.'},
+  {q:'Después de «if» en el first conditional va…', op:['Present simple','Will','Past simple','Going to siempre'], ok:0, ex:'Nunca will tras if.'},
+  {q:'If I ___ a job, I will buy a car.', op:['find','will find','found','finding'], ok:0, ex:'Present.'},
+  {q:'If she ___ call, I won\'t wait.', op:["doesn't","won't","don't","isn't"], ok:0, ex:'She doesn’t.'},
+  {q:'If you don\'t hurry, you ___ the bus.', op:["'ll miss","miss will","missed","missing"], ok:0, ex:'Will miss.'},
+  {q:'«Unless» significa…', op:['A menos que','Porque','Cuando','Aunque'], ok:0, ex:'If… not.'},
+  {q:'You won\'t pass ___ you study.', op:['unless','if','because','so'], ok:0, ex:'Unless.'},
+  {q:'If I drink coffee at night, I ___ sleep. (siempre)', op:["can't","won't can","couldn't","not"], ok:0, ex:'Zero conditional.'},
+  {q:'What will you do if you ___ the exam?', op:['pass','will pass','passed','passing'], ok:0, ex:'Present tras if.'},
+  {q:'Cuando la parte con if va primero, se pone…', op:['Coma','Punto','Nada','Dos puntos'], ok:0, ex:'If…, …'},
+  {q:'Water ___ at 100 °C.', op:['boils','will boil','boiled','boiling'], ok:0, ex:'Verdad general.'},
+  {q:'If he ___ late again, he will lose his job.', op:['is','will be','was','be'], ok:0, ex:'Present.'}
+]};
+
+/* ===================== SOCIAL · CLASE 16 ===================== */
+TEMAS['social-republica-guerra'] = { ambito:'social', area:'Historia', clase:16, titulo:'España: la Segunda República y la Guerra Civil (1931-1939)',
+  intro:'De la ilusión de la República de 1931 a la tragedia de la Guerra Civil. Una etapa clave para entender la España de hoy, también en Andalucía y Málaga.',
+  apartados:[
+    {h:'1. El final de la monarquía', html:`
+      <p>Tras la Restauración, España vivió la dictadura de <b>Miguel Primo de Rivera</b> (1923-1930), apoyada por el rey Alfonso XIII. Cuando cayó, en las <b>elecciones municipales del 12 de abril de 1931</b> ganaron los republicanos en las ciudades. El <b>14 de abril de 1931</b> se proclamó la <b>Segunda República</b> y el rey se fue al exilio.</p>`},
+    {h:'2. La Segunda República (1931-1936)', html:`
+      <p>La <b>Constitución de 1931</b> era muy democrática:</p>
+      <ul><li><b>Sufragio universal</b>: por primera vez votaron las <b>mujeres</b> (1933), gracias a la lucha de <b>Clara Campoamor</b>.</li>
+      <li>Estado <b>laico</b> (separación Iglesia-Estado), divorcio, derechos y libertades.</li>
+      <li>Posibilidad de <b>autonomías</b> (Cataluña, País Vasco; en Andalucía, Blas Infante trabajó por un Estatuto que no llegó a aprobarse por la guerra).</li></ul>
+      <div class="tabla"><table><tr><th>Etapa</th><th>Qué pasó</th></tr>
+      <tr><td><b>Bienio reformista</b> (1931-1933)</td><td>Gobierno de izquierdas (Azaña): <b>reforma agraria</b> (repartir tierras a los jornaleros), reformas en la educación (miles de escuelas), el ejército y la Iglesia.</td></tr>
+      <tr><td><b>Bienio conservador</b> (1933-1936)</td><td>Gobierno de derechas: frenó las reformas. Revolución de Asturias (1934).</td></tr>
+      <tr><td><b>Frente Popular</b> (1936)</td><td>Ganan las izquierdas. Mucha tensión y violencia política.</td></tr></table></div>`},
+    {h:'3. La Guerra Civil (1936-1939)', html:`
+      <ul><li>El <b>18 de julio de 1936</b> parte del ejército, con el general <b>Franco</b> entre sus líderes, dio un <b>golpe de Estado</b> contra la República. Fracasó en parte del país y empezó la guerra.</li>
+      <li><b>Bando republicano</b>: el gobierno legal, apoyado por partidos de izquierda, sindicatos; ayuda de la URSS y las Brigadas Internacionales.</li>
+      <li><b>Bando sublevado («nacional»)</b>: militares, derechas, la Iglesia; ayuda de la Alemania nazi y la Italia fascista.</li>
+      <li>El 1 de abril de 1939 Franco declaró el final de la guerra. Unos 500.000 muertos, cientos de miles de exiliados y una dura represión.</li></ul>`},
+    {h:'4. La guerra en Andalucía y en Málaga', html:`
+      <ul><li>Sevilla, Cádiz, Córdoba y Granada quedaron pronto en manos de los sublevados. Málaga, Jaén y Almería, de la República.</li>
+      <li>En febrero de <b>1937</b> cayó <b>Málaga</b>. Miles de civiles huyeron a pie hacia Almería por la carretera de la costa y fueron atacados desde el mar y el aire: es la tragedia conocida como <b>«La Desbandá»</b>.</li>
+      <li>En Granada fue asesinado el poeta <b>Federico García Lorca</b> (1936).</li></ul>`},
+    {h:'5. El Guernica', html:`
+      <p>En abril de 1937 la aviación alemana bombardeó la villa vasca de <b>Guernica</b>. Picasso, que estaba en París, pintó el <b>Guernica</b> para la Exposición Internacional: un enorme cuadro en blanco, negro y grises que denuncia el horror de la guerra.</p>
+      <p class="ej">Hoy está en el Museo Reina Sofía de Madrid. Fíjate en la madre con su hijo muerto, el caballo herido, el toro y la bombilla.</p>`}
+  ], juego:'social-republica-guerra' };
+JUEGOS['social-republica-guerra'] = { ambito:'social', titulo:'Segunda República y Guerra Civil', preguntas:[
+  {q:'La Segunda República se proclamó el…', op:['14 de abril de 1931','18 de julio de 1936','1 de abril de 1939','20 de noviembre de 1975'], ok:0, ex:'Tras las municipales.'},
+  {q:'La dictadura anterior a la República fue la de…', op:['Primo de Rivera','Franco','Fernando VII','Espartero'], ok:0, ex:'1923-1930.'},
+  {q:'¿Quién defendió el voto de las mujeres?', op:['Clara Campoamor','Emilia Pardo Bazán','Isabel II','Rosalía de Castro'], ok:0, ex:'Constitución de 1931.'},
+  {q:'Las mujeres votaron por primera vez en España en…', op:['1933','1977','1812','1900'], ok:0, ex:'Elecciones de 1933.'},
+  {q:'La Constitución de 1931 declaró un Estado…', op:['Laico','Confesional católico','Monárquico','Federal soviético'], ok:0, ex:'Separación Iglesia-Estado.'},
+  {q:'La reforma agraria quería…', op:['Repartir tierras a los jornaleros','Vender las fábricas','Cerrar escuelas','Crear colonias'], ok:0, ex:'Bienio reformista.'},
+  {q:'El presidente del gobierno del bienio reformista fue…', op:['Azaña','Franco','Primo de Rivera','Cánovas'], ok:0, ex:'Manuel Azaña.'},
+  {q:'El golpe de Estado que inició la guerra fue el…', op:['18 de julio de 1936','14 de abril de 1931','23 de febrero de 1981','2 de mayo de 1808'], ok:0, ex:'1936.'},
+  {q:'Al bando sublevado lo ayudaron…', op:['Alemania e Italia','La URSS','Las Brigadas Internacionales','Francia'], ok:0, ex:'Nazis y fascistas.'},
+  {q:'Al bando republicano lo ayudaron…', op:['La URSS y las Brigadas Internacionales','Alemania','Italia','Portugal'], ok:0, ex:'Ayuda internacional.'},
+  {q:'La guerra terminó en…', op:['1939','1936','1945','1975'], ok:0, ex:'1 de abril de 1939.'},
+  {q:'«La Desbandá» fue la huida de civiles de…', op:['Málaga a Almería (1937)','Madrid a Valencia','Sevilla a Huelva','Granada a Jaén'], ok:0, ex:'Febrero de 1937.'},
+  {q:'Federico García Lorca fue asesinado en…', op:['Granada','Málaga','Madrid','Sevilla'], ok:0, ex:'1936.'},
+  {q:'El Guernica lo pintó…', op:['Picasso','Dalí','Goya','Miró'], ok:0, ex:'1937.'},
+  {q:'El Guernica está hoy en…', op:['El Museo Reina Sofía','El Prado','El Museo Picasso de Málaga','El Louvre'], ok:0, ex:'Madrid.'},
+  {q:'Los colores del Guernica son…', op:['Blanco, negro y grises','Rojo y amarillo','Muy vivos','Azules'], ok:0, ex:'Sin color: drama.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 16 ===================== */
 TEMAS['lengua-redaccion'] = { ambito:'comunicacion', area:'Lengua', clase:16, titulo:'La redacción de 200 palabras: carta de reclamación, solicitud y texto de opinión',
   intro:'En la prueba hay que escribir un texto de unas 200 palabras. Aprendemos a planificarlo y a cumplir las propiedades de un buen texto: adecuación, coherencia y cohesión.',

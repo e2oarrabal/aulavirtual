@@ -664,7 +664,7 @@ const AMBITOS = [
         {n:8, s:'2026-11-23', ta:'lengua-literatura-1', tb:'ingles-past-simple', a:'Literatura I: géneros literarios y figuras retóricas; verso y rima', b:'Past simple de to be (was / were) y verbos regulares; preposiciones de tiempo (in, on, at)'},
         {n:9, s:'2026-11-30', ta:'lengua-textos-practicos', tb:'ingles-past-irregular', a:'Textos de la vida práctica: oferta de empleo, CV, carta de presentación, correo formal, solicitud y reclamación', b:'Past simple: verbos irregulares; past continuous; expresiones de tiempo'},
         {n:10, s:'2026-12-07', ta:'lengua-lexico', tb:'ingles-email-informal', a:'Léxico: formación de palabras; sinónimos, antónimos, polisemia, campo semántico', b:'El email informal de 50-70 palabras'},
-        {n:11, s:'2026-12-14', a:'Ortografía II: b/v, g/j, h, ll/y y puntuación; repaso del trimestre', b:'Repaso del trimestre'},
+        {n:11, s:'2026-12-14', ta:'lengua-ortografia-2', tb:'ingles-repaso-trimestre', a:'Ortografía II: b/v, g/j, h, ll/y y puntuación; repaso del trimestre', b:'Repaso del trimestre'},
         {n:12, s:'2027-01-11', a:'Tipos de texto II: exposición y argumentación; la noticia y el artículo de opinión', b:'Comparativos y superlativos'},
         {n:13, s:'2027-01-18', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
         {n:14, s:'2027-01-25', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
@@ -3541,6 +3541,190 @@ JUEGOS['ingles-email-informal'] = { ambito:'comunicacion', titulo:'The informal 
   {q:'Before you finish you should…', op:['Count the words and check the task','Add 100 more words','Remove the greeting','Write in Spanish'], ok:0, ex:'Checklist.'},
   {q:'«There ___ two bedrooms in my flat.»', op:['are','is','be','has'], ok:0, ex:'There are + plural.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 11 ===================== */
+TEMAS['lengua-ortografia-2'] = { ambito:'comunicacion', area:'Lengua', clase:11, titulo:'Ortografía II: b/v, g/j, h, ll/y y signos de puntuación',
+  intro:'En la prueba se quitan puntos por las faltas de ortografía. Repasamos las reglas más útiles de las letras que más se confunden y cómo usar bien los signos de puntuación.',
+  apartados:[
+    {h:'1. B y V', html:`
+      <p><b>Se escriben con B:</b></p>
+      <ul>
+        <li>Los verbos acabados en <b>-bir</b> (escribir, recibir, subir). Excepto: hervir, servir, vivir.</li>
+        <li>El pasado en <b>-aba, -abas, -ábamos</b> de los verbos en -ar: cantaba, trabajábamos, estaba.</li>
+        <li>Delante de otra consonante: <b>bl, br</b> y <b>b</b> + consonante: blanco, abrazo, obtener, subrayar.</li>
+        <li>Las palabras que empiezan por <b>bu-, bur-, bus-</b>: buscar, burla, bueno.</li>
+        <li>Después de <b>m</b>: también, cambio, hombre.</li>
+      </ul>
+      <p><b>Se escriben con V:</b></p>
+      <ul>
+        <li>Después de <b>n</b>: enviar, invierno, convenio.</li>
+        <li>Los adjetivos acabados en <b>-avo, -ave, -evo, -eve, -ivo, -iva</b>: octavo, suave, nuevo, breve, activo. Excepto: árabe y los compuestos de sílaba (monosílabo).</li>
+        <li>Las formas de <b>ir, estar, andar, tener</b> que llevan ese sonido: voy, estuve, anduvo, tuvimos.</li>
+        <li>Detrás de <b>ad-, sub-, ob-</b>: adverbio, subvención, obvio.</li>
+      </ul>
+      <p class="ojo">Truco: «-aba» siempre con b (cantaba), pero «iba» también con b porque viene del verbo ir.</p>`},
+    {h:'2. G y J', html:`
+      <ul>
+        <li>Delante de <b>a, o, u</b> la g suena suave: gato, gol, gusano. Para que suene suave delante de <b>e, i</b> escribimos <b>gue, gui</b>: guerra, guitarra. Si la u suena, lleva diéresis: <b>pingüino, cigüeña</b>.</li>
+        <li>Se escriben con <b>G</b> los verbos acabados en <b>-ger, -gir</b>: coger, elegir, proteger, dirigir. Excepto: tejer, crujir.</li>
+        <li>Con <b>G</b> las palabras con <b>gen</b>: gente, origen, imagen, urgente. Excepto: ajeno, comején.</li>
+        <li>Con <b>G</b> las terminaciones <b>-gía, -gio, -gión, -gional, -gioso</b>: biología, colegio, religión, regional.</li>
+        <li>Con <b>J</b> las palabras acabadas en <b>-aje, -eje</b>: garaje, viaje, mensaje, hereje.</li>
+        <li>Con <b>J</b> el pasado de <b>decir, traer</b> y los acabados en <b>-ducir</b>: dije, trajeron, conduje, tradujimos.</li>
+      </ul>
+      <details><summary>Practica: ¿«eligió» o «elijió»?, ¿«condució» o «condujo»?</summary><p><b>Eligió</b> (elegir lleva g) y <b>condujo</b> (los -ducir hacen el pasado con j).</p></details>`},
+    {h:'3. La H', html:`
+      <ul>
+        <li>Llevan <b>h</b> las palabras que empiezan por <b>hie-, hue-, hui-</b>: hielo, hueso, huida, huevo.</li>
+        <li>Las que empiezan por <b>hum-</b> + vocal: humo, humano, húmedo.</li>
+        <li>Las que empiezan por <b>hidr-, hiper-, hipo-, hosp-</b>: hidratar, hipermercado, hospital.</li>
+        <li>Todas las formas de los verbos <b>haber, hacer, hablar, habitar, hallar</b>: hubo, hice, hablamos.</li>
+      </ul>
+      <div class="tabla"><table>
+        <tr><th>Con h</th><th>Sin h</th></tr>
+        <tr><td><b>ha</b> (verbo haber): «Ha llegado»</td><td><b>a</b> (preposición): «Voy a casa»</td></tr>
+        <tr><td><b>hecho</b> (de hacer): «Lo he hecho»</td><td><b>echo</b> (de echar): «Echo sal»</td></tr>
+        <tr><td><b>hay</b> (de haber): «Hay pan»</td><td><b>ahí</b> (lugar) / <b>¡ay!</b> (queja)</td></tr>
+        <tr><td><b>haber</b>: «Puede haber clase»</td><td><b>a ver</b>: «Vamos a ver la peli»</td></tr>
+      </table></div>
+      <p class="ojo">Truco para «ha / a»: si puedes cambiarlo por «había», es <b>ha</b> con h.</p>`},
+    {h:'4. LL e Y', html:`
+      <ul>
+        <li>Se escriben con <b>ll</b> las palabras acabadas en <b>-illo, -illa</b>: bocadillo, mantequilla, sencillo.</li>
+        <li>La mayoría de verbos acabados en <b>-llir, -llar</b>: bullir, callar, fallar.</li>
+        <li>Se escribe <b>y</b> al final de palabra cuando no lleva tilde: rey, hoy, muy, ley. (Pero: «ahí», «leí»).</li>
+        <li>Con <b>y</b> las formas verbales que no tienen ll ni y en el infinitivo: <b>oyó</b> (oír), <b>cayó</b> (caer), <b>leyendo</b> (leer), <b>huyo</b> (huir).</li>
+      </ul>
+      <div class="tabla"><table>
+        <tr><th>Con y</th><th>Con ll</th></tr>
+        <tr><td><b>cayó</b> (de caer): «Se cayó al suelo»</td><td><b>calló</b> (de callar): «Se calló de golpe»</td></tr>
+        <tr><td><b>haya</b> (de haber): «Que no haya ruido»</td><td><b>halla</b> (de hallar, encontrar) · <b>allá</b> (lugar)</td></tr>
+        <tr><td><b>vaya</b> (de ir): «¡Vaya día!»</td><td><b>valla</b> (cerca) · <b>baya</b> (fruto)</td></tr>
+      </table></div>`},
+    {h:'5. Signos de puntuación', html:`
+      <ul>
+        <li><b>Punto (.)</b>: cierra una oración. El <b>punto y aparte</b> cambia de idea; el <b>punto final</b> termina el texto. Después de punto, mayúscula.</li>
+        <li><b>Coma (,)</b>: separa los elementos de una enumeración (pan, leche y huevos), el nombre de la persona a quien hablamos (<i>Laura, ven</i>) y las aclaraciones (<i>Málaga, mi ciudad, está en la costa</i>). Va antes de <b>pero, aunque, sino</b>.</li>
+        <li class="ojo">Nunca pongas coma entre el sujeto y el verbo: ✗ «Mis amigos, vienen hoy».</li>
+        <li><b>Punto y coma (;)</b>: separa oraciones relacionadas o enumeraciones largas.</li>
+        <li><b>Dos puntos (:)</b>: antes de una enumeración, después del saludo en cartas y correos (<i>Estimada señora:</i>) y antes de citar palabras.</li>
+        <li><b>¿? ¡!</b>: en español se abren y se cierran siempre: <i>¿Vienes? ¡Qué bien!</i></li>
+      </ul>
+      <p class="ej">Corrige: «Hola Laura mañana no hay clase porque es festivo te espero el miércoles»<br>→ «Hola, Laura: mañana no hay clase porque es festivo. Te espero el miércoles.»</p>`}
+  ],
+  juego:'lengua-ortografia-2'
+};
+TEMAS['lengua-ortografia-2'].ficha = { ejercicios:[
+  {e:'Completa con b o v:', items:['a) escri_ir','b) cant_a','c) en_iar','d) nue_o','e) tam_ién','f) estu_e'], lineas:2, sol:'a) escribir · b) cantaba · c) enviar · d) nuevo · e) también · f) estuve'},
+  {e:'Completa con g o j:', items:['a) ele_ir','b) gara_e','c) condu_o','d) ima_en','e) di_eron','f) prote_er'], lineas:2, sol:'a) elegir · b) garaje · c) condujo · d) imagen · e) dijeron · f) proteger'},
+  {e:'Elige la forma correcta:', items:['a) (Ha / A) llegado tarde.','b) Lo he (echo / hecho) yo.','c) (Hay / Ahí / Ay) mucha gente.','d) Se (calló / cayó) por la escalera.','e) Vamos (haber / a ver) qué pasa.'], lineas:2, sol:'a) Ha · b) hecho · c) Hay · d) cayó · e) a ver'},
+  {e:'Pon los signos de puntuación y las mayúsculas que faltan:', items:['hola pedro mañana vamos al cine vienes','necesito comprar pan leche huevos y fruta','estimado señor le escribo para solicitar información'], lineas:4, sol:'Hola, Pedro: mañana vamos al cine. ¿Vienes? · Necesito comprar pan, leche, huevos y fruta. · Estimado señor: le escribo para solicitar información.'}
+]};
+
+TEMAS['ingles-repaso-trimestre'] = { ambito:'comunicacion', area:'Inglés', clase:11, titulo:'Review: first term (to be, present, past and the email)',
+  intro:'Repasamos todo lo del trimestre: to be y have got, present simple y continuous, past simple (regulares e irregulares), there is / there are, can y cómo escribir el email de la prueba.',
+  apartados:[
+    {h:'1. To be, have got y there is / there are', html:`
+      <div class="tabla"><table>
+        <tr><th></th><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr>
+        <tr><td>To be</td><td>I <b>am</b> · he <b>is</b> · they <b>are</b></td><td>I'm not · he isn't · they aren't</td><td><b>Are</b> you…? <b>Is</b> she…?</td></tr>
+        <tr><td>Have got</td><td>I <b>have got</b> · she <b>has got</b></td><td>haven't got · hasn't got</td><td><b>Have</b> you got…? <b>Has</b> he got…?</td></tr>
+        <tr><td>There is / are</td><td><b>There is</b> a bar · <b>There are</b> two shops</td><td>There isn't / aren't any…</td><td><b>Is there</b>…? <b>Are there</b> any…?</td></tr>
+      </table></div>
+      <p class="ej">My sister <b>is</b> 20. She <b>has got</b> long hair. <b>There are</b> three beaches near her house.</p>`},
+    {h:'2. Present simple y present continuous', html:`
+      <ul>
+        <li><b>Present simple</b>: rutinas y cosas que siempre son así. <i>I <b>work</b> every day. She <b>works</b> in a shop.</i> (3.ª persona: <b>-s</b>). Negativa con <b>don't / doesn't</b>, pregunta con <b>do / does</b>.</li>
+        <li><b>Present continuous</b>: lo que está pasando ahora. <i>I <b>am studying</b> now. They <b>are playing</b> football.</i> (am/is/are + verbo-<b>ing</b>).</li>
+      </ul>
+      <p class="ojo">Pistas: <i>every day, usually, always, never</i> → present simple. <i>now, at the moment, look!</i> → present continuous.</p>
+      <details><summary>Practica: «She ___ (watch) TV now» / «He ___ (play) football on Sundays»</summary><p>She <b>is watching</b> TV now. He <b>plays</b> football on Sundays.</p></details>`},
+    {h:'3. Past simple: regulares e irregulares', html:`
+      <ul>
+        <li><b>Was / were</b>: I/he/she/it <b>was</b>; you/we/they <b>were</b>.</li>
+        <li><b>Regulares</b>: + <b>-ed</b>: work → work<b>ed</b>, play → play<b>ed</b>, study → stud<b>ied</b>.</li>
+        <li><b>Irregulares</b> (hay que aprenderlos): go → <b>went</b>, have → <b>had</b>, see → <b>saw</b>, eat → <b>ate</b>, buy → <b>bought</b>, make → <b>made</b>, get → <b>got</b>, come → <b>came</b>.</li>
+        <li>Negativa y pregunta con <b>didn't / did</b> + verbo en infinitivo: <i>I <b>didn't go</b>. <b>Did</b> you <b>see</b> it?</i></li>
+      </ul>
+      <p class="ej">Last weekend I <b>went</b> to Torremolinos. We <b>had</b> lunch on the beach and we <b>played</b> volleyball. It <b>was</b> great!</p>`},
+    {h:'4. Can y preguntas con wh-', html:`
+      <p><b>Can</b> (poder / saber): igual para todas las personas, sin «to»: <i>I <b>can</b> swim. She <b>can't</b> drive. <b>Can</b> you cook?</i></p>
+      <div class="tabla"><table>
+        <tr><th>Pregunta</th><th>Significa</th><th>Ejemplo</th></tr>
+        <tr><td>What</td><td>Qué</td><td>What do you do?</td></tr>
+        <tr><td>Where</td><td>Dónde</td><td>Where do you live?</td></tr>
+        <tr><td>When</td><td>Cuándo</td><td>When is your birthday?</td></tr>
+        <tr><td>Who</td><td>Quién</td><td>Who is your best friend?</td></tr>
+        <tr><td>Why</td><td>Por qué</td><td>Why are you happy?</td></tr>
+        <tr><td>How old / How much</td><td>Qué edad / Cuánto cuesta</td><td>How old are you? How much is it?</td></tr>
+      </table></div>`},
+    {h:'5. El email informal de la prueba (50-70 palabras)', html:`
+      <ol>
+        <li><b>Saludo</b>: Hi Ana, / Dear Tom,</li>
+        <li><b>Inicio</b>: How are you? I hope you're well.</li>
+        <li><b>Cuerpo</b>: responde a lo que te piden (qué hiciste, cómo es tu ciudad, tus planes…), usando los tiempos que conoces y conectores: <i>and, but, because, then</i>.</li>
+        <li><b>Despedida</b>: Write soon! / See you soon! / Love, / Best wishes,</li>
+        <li><b>Firma</b>: tu nombre.</li>
+      </ol>
+      <p class="ej">Hi Sara,<br>How are you? Last weekend I went to Málaga with my friends. We visited the Alcazaba and we ate fish in El Palo. It was sunny and very hot! Now I am studying English because I have an exam in April. What about you? Write soon!<br>Love,<br>Carlos <i>(60 palabras)</i></p>
+      <p class="ojo">Cuenta las palabras y repasa: mayúscula en I y en los nombres, -s en la 3.ª persona, y el pasado de los irregulares.</p>`}
+  ],
+  juego:'ingles-repaso-trimestre'
+};
+
+JUEGOS['lengua-ortografia-2'] = { ambito:'comunicacion', titulo:'Ortografía II', preguntas:[
+  {q:'¿Cuál está bien escrita?', op:['escribir','escrivir','eskribir','escrivír'], ok:0, ex:'Los verbos en -bir llevan b.'},
+  {q:'¿Cuál está bien escrita?', op:['cantaba','cantava','cantába','kantaba'], ok:0, ex:'-aba siempre con b.'},
+  {q:'¿Cuál está bien escrita?', op:['enviar','embiar','enbiar','emviar'], ok:0, ex:'Después de n, v.'},
+  {q:'¿Cuál está bien escrita?', op:['también','tanbién','tamvién','tanvién'], ok:0, ex:'Después de m, b.'},
+  {q:'¿Cuál está bien escrita?', op:['nuevo','nuebo','nuego','nuévo'], ok:0, ex:'Adjetivos en -evo con v.'},
+  {q:'¿Cuál está bien escrita?', op:['estuve','estube','estuvé','estuv'], ok:0, ex:'Formas de estar con v.'},
+  {q:'¿Cuál está bien escrita?', op:['elegir','elejir','elegír','elehir'], ok:0, ex:'Verbos en -gir con g (excepto crujir).'},
+  {q:'¿Cuál está bien escrita?', op:['garaje','garage','garaxe','garahe'], ok:0, ex:'-aje con j.'},
+  {q:'¿Cuál está bien escrita?', op:['dijeron','digeron','dijieron','dixeron'], ok:0, ex:'Pasado de decir con j.'},
+  {q:'¿Cuál está bien escrita?', op:['condujo','condució','conduguió','condugo'], ok:0, ex:'Los -ducir: conduje, condujo.'},
+  {q:'¿Cuál está bien escrita?', op:['pingüino','pinguino','pingüíno','pinjuino'], ok:0, ex:'La u suena: diéresis.'},
+  {q:'«___ llegado tarde» (verbo haber)', op:['Ha','A','Ah','Há'], ok:0, ex:'Se puede cambiar por «había».'},
+  {q:'«Voy ___ casa»', op:['a','ha','ah','há'], ok:0, ex:'Preposición, sin h.'},
+  {q:'«Lo he ___ yo» (de hacer)', op:['hecho','echo','ecbo','heco'], ok:0, ex:'Hecho, de hacer, con h.'},
+  {q:'«___ mucha gente en la playa»', op:['Hay','Ahí','Ay','Ai'], ok:0, ex:'Hay, del verbo haber.'},
+  {q:'«Vamos ___ qué pasa»', op:['a ver','haber','aver','ha ver'], ok:0, ex:'Ir a ver.'},
+  {q:'¿Cuál está bien escrita?', op:['hueso','gueso','ueso','weso'], ok:0, ex:'hue- con h.'},
+  {q:'«Se ___ por la escalera» (de caer)', op:['cayó','calló','callo','cayo'], ok:0, ex:'Caer → cayó.'},
+  {q:'«¡___ día más bueno!»', op:['Vaya','Valla','Baya','Balla'], ok:0, ex:'Del verbo ir.'},
+  {q:'¿Cuál está bien escrita?', op:['bocadillo','bocadiyo','bocadilo','vocadillo'], ok:0, ex:'-illo con ll.'},
+  {q:'¿Dónde va la coma? «Laura ven aquí»', op:['Laura, ven aquí','Laura ven, aquí','Laura ven aquí,','No lleva'], ok:0, ex:'Coma tras el nombre de a quien hablamos.'},
+  {q:'«Mis amigos, vienen hoy» ¿Está bien?', op:['No: no hay coma entre sujeto y verbo','Sí','Sí, pero con punto','No: falta otra coma'], ok:0, ex:'Nunca coma entre sujeto y verbo.'},
+  {q:'Después del saludo de un correo formal se ponen…', op:['Dos puntos','Coma','Punto y coma','Puntos suspensivos'], ok:0, ex:'Estimada señora:'},
+  {q:'En español, las preguntas…', op:['Se abren y se cierran: ¿…?','Solo se cierran: …?','Solo se abren: ¿…','No llevan signos'], ok:0, ex:'Siempre los dos signos.'}
+]};
+
+JUEGOS['ingles-repaso-trimestre'] = { ambito:'comunicacion', titulo:'Review: first term', preguntas:[
+  {q:'She ___ 20 years old.', op:['is','are','am','has'], ok:0, ex:'Edad con to be: she is.'},
+  {q:'They ___ students.', op:['are','is','am','be'], ok:0, ex:'They are.'},
+  {q:'He ___ got a car.', op:['has','have','is','does'], ok:0, ex:'3.ª persona: has got.'},
+  {q:'___ two supermarkets in my street.', op:['There are','There is','It is','They are'], ok:0, ex:'Plural: there are.'},
+  {q:'___ there a bank near here?', op:['Is','Are','Do','Has'], ok:0, ex:'Singular: Is there…?'},
+  {q:'She ___ in a shop every day.', op:['works','work','is work','working'], ok:0, ex:'Present simple, 3.ª persona con -s.'},
+  {q:'I ___ like fish.', op:["don't","doesn't","isn't","not"], ok:0, ex:'I don’t.'},
+  {q:'___ he live in Málaga?', op:['Does','Do','Is','Has'], ok:0, ex:'Does + he + verbo.'},
+  {q:'Look! They ___ football.', op:['are playing','play','plays','played'], ok:0, ex:'Ahora mismo: present continuous.'},
+  {q:'I ___ studying at the moment.', op:['am','is','are','do'], ok:0, ex:'I am + -ing.'},
+  {q:'Yesterday I ___ at home.', op:['was','were','am','is'], ok:0, ex:'I was.'},
+  {q:'We ___ tired last night.', op:['were','was','are','did'], ok:0, ex:'We were.'},
+  {q:'Past simple de «work»:', op:['worked','workt','working','works'], ok:0, ex:'Regular: -ed.'},
+  {q:'Past simple de «go»:', op:['went','goed','gone','goes'], ok:0, ex:'Irregular.'},
+  {q:'Past simple de «buy»:', op:['bought','buyed','bougth','brought'], ok:0, ex:'Buy → bought.'},
+  {q:'Past simple de «eat»:', op:['ate','eated','eaten','eat'], ok:0, ex:'Eat → ate.'},
+  {q:'I ___ go to the party.', op:["didn't","don't went","didn't went","not go"], ok:0, ex:'Didn’t + infinitivo.'},
+  {q:'___ you see the film?', op:['Did','Do','Were','Was'], ok:0, ex:'Pregunta en pasado: Did…?'},
+  {q:'She ___ swim very well.', op:['can','cans','can to','is can'], ok:0, ex:'Can no lleva -s ni to.'},
+  {q:'___ do you live? — In Granada.', op:['Where','What','When','Who'], ok:0, ex:'Lugar: where.'},
+  {q:'___ old are you?', op:['How','What','Which','Who'], ok:0, ex:'How old…?'},
+  {q:'¿Cuántas palabras debe tener el email de la prueba?', op:['50-70','10-20','150-200','300'], ok:0, ex:'Entre 50 y 70.'},
+  {q:'¿Cuál es una buena despedida para un email informal?', op:['Write soon!','Dear Sir','Yours faithfully','To whom it may concern'], ok:0, ex:'Informal y cercana.'},
+  {q:'«Hi Ana» va en la parte del email llamada…', op:['Saludo','Despedida','Firma','Cuerpo'], ok:0, ex:'Es el saludo.'}
+]};
+
 
 TEMAS['social-prehistoria'] = { ambito:'social', area:'Historia', clase:9, titulo:'La Prehistoria: Paleolítico, Neolítico y Edad de los Metales',
   intro:'Empezamos la Historia por el principio: cómo vivían los primeros seres humanos y qué huellas dejaron en Andalucía, desde la Cueva de Nerja hasta los Dólmenes de Antequera.',

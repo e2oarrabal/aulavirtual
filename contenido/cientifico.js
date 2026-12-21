@@ -31,7 +31,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:16, s:'2027-02-08', ta:'mat-movimiento', tb:'cie-sistema-nervioso', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
         {n:17, s:'2027-02-15', ta:'mat-mru-mrua', tb:'cie-locomotor-salud', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
         {n:18, s:'2027-02-22', ta:'mat-problemas-1', tb:'cie-fuerzas-materia', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
-        {n:19, s:'2027-03-01', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
+        {n:19, s:'2027-03-01', ta:'mat-vivienda-energia', tb:'cie-reacciones-energia', a:'Bloque 12 · Tema 1 Instalaciones en la vivienda y Tema 2 Eficiencia energética', b:'Bloque 10 · Tema 2 La materia se transforma y Tema 3 La energía'},
         {n:20, s:'2027-03-08', a:'Bloque 12 · Tema 3 Gestión de gastos y planificación y Tema 4 Productos financieros', b:'Bloque 10 · Tema 4 La energía se transforma y Bloque 11 · Tema 1 Circuitos neumáticos e hidráulicos'},
         {n:21, s:'2027-03-15', a:'Repaso de problemas tipo examen', b:'Bloque 11 · Tema 2 Electricidad y electrónica, Tema 3 Telecomunicaciones y robótica y Tema 4 Servicios avanzados de las TIC'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas) con un examen oficial', b:''},
@@ -2166,4 +2166,112 @@ JUEGOS['cie-fuerzas-materia'] = { ambito:'cientifico', titulo:'Fuerzas, materia 
   {q:'Nuestra galaxia es la…', op:['Vía Láctea','Andrómeda','Osa Mayor','Nebulosa de Orión'], ok:0, ex:'Vía Láctea.'},
   {q:'¿Cuántos planetas tiene el Sistema Solar?', op:['8','9','7','10'], ok:0, ex:'Plutón ya no cuenta.'},
   {q:'El Universo tiene unos…', op:['13.800 millones de años','4.500 millones de años','6.000 años','1 millón de años'], ok:0, ex:'Big Bang.'}
+]};
+
+/* ===================== CLASE 19 ===================== */
+TEMAS['mat-vivienda-energia'] = { ambito:'cientifico', area:'Matemáticas', clase:19, titulo:'Instalaciones en la vivienda y eficiencia energética',
+  intro:'Las instalaciones de una casa (luz, agua, gas, telecomunicaciones) y cómo calcular y reducir el consumo de energía: potencia, kWh y la factura de la luz.',
+  apartados:[
+    {h:'1. Las instalaciones de una vivienda', html:`
+      <ul><li><b>Eléctrica</b>: contador, <b>cuadro general</b> (interruptor general, <b>diferencial</b> que protege a las personas de descargas, y los <b>PIA</b> o magnetotérmicos que protegen cada circuito), enchufes y puntos de luz.</li>
+      <li><b>Agua</b>: agua fría y caliente (termo o caldera), y <b>desagüe</b> con sifones para que no suban los olores.</li>
+      <li><b>Gas</b>: natural o butano; necesita ventilación y revisiones.</li>
+      <li><b>Telecomunicaciones</b>: fibra, antena de TV, wifi. <b>Climatización</b>: aire acondicionado, bomba de calor.</li></ul>`},
+    {h:'2. Potencia y energía', html:`
+      <ul><li>La <b>potencia</b> (P) es la energía que consume un aparato cada segundo. Se mide en <b>vatios (W)</b> o <b>kilovatios (kW)</b>. 1 kW = 1.000 W.</li>
+      <li>La <b>energía consumida</b>: <b>E = P · t</b>. En la factura se mide en <b>kilovatios hora (kWh)</b>.</li></ul>
+      <p class="ej">Un horno de 2.000 W (2 kW) encendido 1,5 h: E = 2 · 1,5 = <b>3 kWh</b>. Si el kWh cuesta 0,15 €: 3 · 0,15 = <b>0,45 €</b>.</p>`},
+    {h:'3. Calcular el consumo de casa', html:`
+      <div class="tabla"><table><tr><th>Aparato</th><th>Potencia</th><th>Horas/día</th><th>kWh/día</th></tr>
+      <tr><td>Bombilla LED</td><td>10 W</td><td>5</td><td>0,05</td></tr>
+      <tr><td>Televisión</td><td>100 W</td><td>4</td><td>0,4</td></tr>
+      <tr><td>Aire acondicionado</td><td>1.500 W</td><td>3</td><td>4,5</td></tr>
+      <tr><td>Frigorífico</td><td>150 W</td><td>24 (a ratos, ~8 h reales)</td><td>1,2</td></tr></table></div>
+      <p class="ej">Total diario ≈ 6,15 kWh → al mes (30 días) ≈ 184,5 kWh → a 0,15 €/kWh ≈ <b>27,7 €</b> de energía (sin contar la potencia contratada ni impuestos).</p>`},
+    {h:'4. La factura de la luz', html:`
+      <ul><li><b>Término de potencia</b>: lo que pagas por tener contratados unos kW (aunque no gastes).</li>
+      <li><b>Término de energía</b>: los kWh consumidos × precio.</li>
+      <li>Impuesto eléctrico, alquiler del contador e <b>IVA</b>.</li>
+      <li>Tarifas con <b>horas</b> más baratas (valle: noche y fines de semana) y más caras (punta).</li></ul>
+      <p class="ojo">Poner la lavadora o el lavavajillas en horas valle ahorra dinero.</p>`},
+    {h:'5. Eficiencia energética', html:`
+      <ul><li><b>Etiqueta energética</b>: de A (más eficiente, verde) a G (menos, rojo).</li>
+      <li>Bombillas <b>LED</b>: gastan hasta un 80 % menos que las antiguas.</li>
+      <li>Aislar ventanas, usar toldos y persianas, el aire acondicionado a <b>26 °C</b> en verano.</li>
+      <li>No dejar aparatos en espera (stand-by), usar regletas con interruptor.</li>
+      <li><b>Placas solares</b> para autoconsumo: muy rentables en Andalucía.</li></ul>`}
+  ], juego:'mat-vivienda-energia' };
+TEMAS['mat-vivienda-energia'].ficha = { ejercicios:[
+  {e:'Una plancha de 2.200 W funciona 30 minutos. ¿Cuántos kWh consume? ¿Cuánto cuesta si el kWh vale 0,14 €?', items:[], lineas:3, sol:'2,2 kW · 0,5 h = 1,1 kWh → 0,154 € ≈ 0,15 €'},
+  {e:'Cambiamos 8 bombillas de 60 W por LED de 8 W. Están encendidas 4 h al día. ¿Cuántos kWh ahorramos al mes (30 días)?', items:[], lineas:4, sol:'Ahorro por bombilla 52 W → 8 · 52 = 416 W = 0,416 kW · 4 h · 30 = 49,92 kWh'},
+  {e:'¿Qué protege el diferencial del cuadro eléctrico?', items:[], lineas:2, sol:'A las personas de las descargas eléctricas (corta la corriente si hay una fuga).'}
+]};
+
+TEMAS['cie-reacciones-energia'] = { ambito:'cientifico', area:'Ciencias', clase:19, titulo:'La materia se transforma: cambios químicos · La energía',
+  intro:'Diferencia entre cambios físicos y químicos, cómo es una reacción química y qué es la energía: sus formas, sus transformaciones y cómo se conserva.',
+  apartados:[
+    {h:'1. Cambios físicos y cambios químicos', html:`
+      <ul><li><b>Cambio físico</b>: la sustancia sigue siendo la misma (cambia de forma o de estado): el hielo que se derrite, romper un papel, disolver azúcar.</li>
+      <li><b>Cambio químico</b> o <b>reacción química</b>: se forman <b>sustancias nuevas</b>: quemar papel, la oxidación del hierro, cocinar un huevo, la digestión, la fermentación del vino.</li></ul>
+      <p class="ojo">Pistas de un cambio químico: cambio de color, aparecen gases (burbujas), luz o calor, olor nuevo.</p>`},
+    {h:'2. Las reacciones químicas', html:`
+      <p>Unas sustancias iniciales (<b>reactivos</b>) se transforman en otras (<b>productos</b>). Los átomos no desaparecen: se reorganizan.</p>
+      <p style="text-align:center"><b>Reactivos → Productos</b></p>
+      <p class="ej">Combustión del butano: butano + oxígeno → dióxido de carbono + agua + energía.</p>
+      <p><b>Ley de conservación de la masa (Lavoisier)</b>: la masa de los reactivos es igual a la de los productos. «Nada se crea ni se destruye, todo se transforma».</p>`},
+    {h:'3. Reacciones importantes', html:`
+      <ul><li><b>Combustión</b>: un combustible reacciona con oxígeno y desprende calor y luz (gas de la cocina, gasolina, madera).</li>
+      <li><b>Oxidación</b>: el hierro se oxida (óxido) con el oxígeno y la humedad.</li>
+      <li><b>Fotosíntesis</b>: CO₂ + agua + luz → glucosa + oxígeno (en las plantas).</li>
+      <li><b>Respiración celular</b>: glucosa + oxígeno → CO₂ + agua + energía.</li>
+      <li><b>Ácidos y bases</b>: el limón y el vinagre son ácidos; la lejía, una base. Se mide con el <b>pH</b> (menor de 7 ácido, 7 neutro, mayor de 7 básico).</li></ul>`},
+    {h:'4. La energía y sus formas', html:`
+      <p>La <b>energía</b> es la capacidad de producir cambios o realizar un trabajo. Se mide en <b>julios (J)</b> (y en kWh o calorías).</p>
+      <div class="tabla"><table><tr><th>Forma</th><th>Ejemplo</th></tr>
+      <tr><td>Cinética (movimiento)</td><td>Un coche en marcha, el viento</td></tr>
+      <tr><td>Potencial (altura)</td><td>El agua de un embalse</td></tr>
+      <tr><td>Térmica (calor)</td><td>Una estufa</td></tr>
+      <tr><td>Eléctrica</td><td>La corriente de un enchufe</td></tr>
+      <tr><td>Química</td><td>La gasolina, los alimentos, una pila</td></tr>
+      <tr><td>Luminosa / radiante</td><td>La luz del sol</td></tr>
+      <tr><td>Nuclear</td><td>El núcleo de los átomos (uranio)</td></tr></table></div>`},
+    {h:'5. La energía se transforma y se conserva', html:`
+      <p><b>Principio de conservación de la energía</b>: la energía no se crea ni se destruye, solo se <b>transforma</b> de una forma en otra.</p>
+      <p class="ej">En un embalse: energía potencial del agua → cinética al caer → eléctrica en la turbina → luz y calor en tu casa.</p>
+      <p>Pero en cada transformación una parte se «pierde» como calor que no aprovechamos: por eso hablamos de <b>rendimiento</b> y <b>eficiencia</b>.</p>`}
+  ], juego:'cie-reacciones-energia' };
+
+JUEGOS['mat-vivienda-energia'] = { ambito:'cientifico', titulo:'Vivienda y eficiencia energética', preguntas:[
+  {q:'La potencia se mide en…', op:['Vatios (W)','Kilovatios hora','Voltios','Litros'], ok:0, ex:'W o kW.'},
+  {q:'La energía de la factura se mide en…', op:['kWh','kW','W','julios por segundo'], ok:0, ex:'kWh.'},
+  {q:'1 kW son…', op:['1.000 W','100 W','10 W','10.000 W'], ok:0, ex:'Kilo = 1.000.'},
+  {q:'Fórmula de la energía consumida:', op:['E = P · t','E = P / t','E = t / P','E = P + t'], ok:0, ex:'Potencia por tiempo.'},
+  {q:'Un horno de 2 kW durante 1,5 h consume…', op:['3 kWh','1,33 kWh','0,75 kWh','30 kWh'], ok:0, ex:'2 · 1,5.'},
+  {q:'3 kWh a 0,15 €/kWh cuestan…', op:['0,45 €','4,5 €','0,05 €','45 €'], ok:0, ex:'3 · 0,15.'},
+  {q:'El elemento que protege a las personas de descargas es el…', op:['Diferencial','Contador','Enchufe','Termo'], ok:0, ex:'Corta si hay fuga.'},
+  {q:'Los PIA (magnetotérmicos) protegen…', op:['Cada circuito de sobrecargas','A las personas del agua','El gas','La fibra óptica'], ok:0, ex:'Saltan si hay demasiado consumo.'},
+  {q:'La etiqueta energética más eficiente es la…', op:['A','G','D','F'], ok:0, ex:'Verde.'},
+  {q:'Las bombillas LED gastan…', op:['Mucho menos que las antiguas','Más','Lo mismo','Solo de día'], ok:0, ex:'Hasta un 80 % menos.'},
+  {q:'Temperatura recomendada del aire acondicionado en verano:', op:['26 °C','18 °C','16 °C','30 °C'], ok:0, ex:'Ahorro.'},
+  {q:'Las horas más baratas de la luz se llaman…', op:['Valle','Punta','Llano alto','Pico'], ok:0, ex:'Noche y fines de semana.'},
+  {q:'Lo que pagas por tener contratados unos kW es el término de…', op:['Potencia','Energía','IVA','Contador'], ok:0, ex:'Aunque no consumas.'},
+  {q:'El sifón del desagüe sirve para…', op:['Evitar malos olores','Calentar el agua','Ahorrar luz','Medir el agua'], ok:0, ex:'Cierre de agua.'},
+  {q:'Dejar aparatos en stand-by…', op:['Gasta energía','No gasta nada','Ahorra','Los arregla'], ok:0, ex:'Consumo fantasma.'}
+]};
+JUEGOS['cie-reacciones-energia'] = { ambito:'cientifico', titulo:'Cambios químicos y energía', preguntas:[
+  {q:'Derretir hielo es un cambio…', op:['Físico','Químico','Nuclear','Biológico'], ok:0, ex:'Sigue siendo agua.'},
+  {q:'Quemar papel es un cambio…', op:['Químico','Físico','De estado','Mecánico'], ok:0, ex:'Se forman sustancias nuevas.'},
+  {q:'¿Cuál es un cambio químico?', op:['La oxidación del hierro','Romper un vaso','Disolver azúcar','Evaporar agua'], ok:0, ex:'Óxido.'},
+  {q:'Las sustancias iniciales de una reacción son los…', op:['Reactivos','Productos','Catalizadores','Elementos'], ok:0, ex:'Reactivos → productos.'},
+  {q:'«Nada se crea ni se destruye, todo se transforma» es de…', op:['Lavoisier','Newton','Darwin','Mendel'], ok:0, ex:'Conservación de la masa.'},
+  {q:'En la combustión se necesita…', op:['Oxígeno','Nitrógeno','Agua','Sal'], ok:0, ex:'Comburente.'},
+  {q:'La fotosíntesis produce…', op:['Glucosa y oxígeno','CO₂ y agua','Solo agua','Sal'], ok:0, ex:'En las plantas.'},
+  {q:'El vinagre es…', op:['Un ácido','Una base','Neutro','Un metal'], ok:0, ex:'pH menor que 7.'},
+  {q:'Un pH de 7 es…', op:['Neutro','Ácido','Básico','Imposible'], ok:0, ex:'Como el agua pura.'},
+  {q:'La energía se mide en el SI en…', op:['Julios','Vatios','Newtons','Metros'], ok:0, ex:'J.'},
+  {q:'Un coche en marcha tiene energía…', op:['Cinética','Potencial','Nuclear','Luminosa'], ok:0, ex:'Movimiento.'},
+  {q:'El agua de un embalse tiene energía…', op:['Potencial','Cinética','Química','Eléctrica'], ok:0, ex:'Por la altura.'},
+  {q:'Los alimentos y la gasolina tienen energía…', op:['Química','Cinética','Eléctrica','Nuclear'], ok:0, ex:'Química.'},
+  {q:'La energía no se crea ni se destruye, solo se…', op:['Transforma','Pierde','Gasta','Destruye'], ok:0, ex:'Conservación.'},
+  {q:'En una central hidroeléctrica, la energía final es…', op:['Eléctrica','Química','Nuclear','Sonora'], ok:0, ex:'Turbina y generador.'}
 ]};

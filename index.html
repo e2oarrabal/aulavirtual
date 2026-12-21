@@ -672,7 +672,7 @@ const AMBITOS = [
         {n:16, s:'2027-02-08', ta:'lengua-redaccion', tb:'ingles-present-perfect', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
         {n:17, s:'2027-02-15', ta:'lengua-literatura-3', tb:'ingles-condicionales', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
         {n:18, s:'2027-02-22', ta:'lengua-variedades', tb:'ingles-instrucciones', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
-        {n:19, s:'2027-03-01', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
+        {n:19, s:'2027-03-01', ta:'lengua-literatura-4', tb:'ingles-opinion-reading', a:'Literatura IV: siglo XX y actualidad; autoras', b:'Dar opinión por escrito (I think…); estrategias de reading'},
         {n:20, s:'2027-03-08', a:'La oración III: clases de oración simple y nociones de compuesta', b:'Pasiva básica; relativos (who, which, where)'},
         {n:21, s:'2027-03-15', a:'Repaso: comentario de un texto completo y redacción', b:'Use of English: test intensivo'},
         {n:22, s:'2027-03-29', a:'Simulacro completo (2 horas)', b:''},
@@ -712,7 +712,7 @@ const AMBITOS = [
         {n:15, s:'2027-02-08', tt:'social-guerras-mundiales-1', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
         {n:16, s:'2027-02-15', tt:'social-republica-guerra', t:'Historia', a:'España: Segunda República y Guerra Civil'},
         {n:17, s:'2027-02-22', tt:'social-guerras-mundiales-2', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
-        {n:18, s:'2027-03-01', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
+        {n:18, s:'2027-03-01', tt:'social-franquismo-democracia', t:'Historia', a:'Franquismo, Transición, Constitución de 1978, Blas Infante y el Estatuto de Andalucía, Unión Europea'},
         {n:19, s:'2027-03-08', t:'Economía', a:'Economía y mundo laboral: necesidades y recursos, dinero y bancos, inflación, paro e impuestos; el contrato, la nómina y los derechos del trabajador'},
         {n:20, s:'2027-03-15', t:'Ciudadanía', a:'Ciudadanía: derechos humanos, igualdad de género, democracia y participación; globalización, Agenda 2030 y Objetivos de Desarrollo Sostenible'},
         {n:21, s:'2027-03-29', t:'Simulacro', a:'Examen oficial de una convocatoria anterior, en tiempo real'},
@@ -3897,6 +3897,153 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 19 ===================== */
+TEMAS['lengua-literatura-4'] = { ambito:'comunicacion', area:'Lengua', clase:19, titulo:'Literatura IV: el siglo XX y la actualidad; las autoras',
+  intro:'De Machado y Lorca a la literatura de hoy: generaciones, poetas andaluces, novelistas y las escritoras que durante mucho tiempo quedaron en la sombra.',
+  apartados:[
+    {h:'1. Modernismo y Generación del 98', html:`
+      <ul><li><b>Modernismo</b> (finales s. XIX): búsqueda de la belleza, musicalidad, palabras exóticas. <b>Rubén Darío</b> (Nicaragua).</li>
+      <li><b>Generación del 98</b>: preocupación por los problemas de España tras la pérdida de las colonias. <b>Miguel de Unamuno</b> (<i>Niebla</i>), <b>Pío Baroja</b>, <b>Antonio Machado</b> (Sevilla): <i>Campos de Castilla</i>.</li>
+      <li><b>Juan Ramón Jiménez</b> (Moguer, Huelva): <i>Platero y yo</i>; Premio Nobel en 1956.</li></ul>`},
+    {h:'2. La Generación del 27', html:`
+      <p>Un grupo de poetas que unieron la tradición (romances, poesía popular) con las vanguardias. Muchos eran <b>andaluces</b>:</p>
+      <ul><li><b>Federico García Lorca</b> (Granada): <i>Romancero gitano</i>, y teatro: <i>Bodas de sangre</i>, <i>La casa de Bernarda Alba</i>.</li>
+      <li><b>Rafael Alberti</b> (El Puerto de Santa María): <i>Marinero en tierra</i>.</li>
+      <li><b>Vicente Aleixandre</b> (Sevilla, criado en Málaga; Nobel 1977), <b>Luis Cernuda</b> (Sevilla), <b>Manuel Altolaguirre</b> y <b>Emilio Prados</b> (Málaga, revista <i>Litoral</i>).</li>
+      <li>Las «<b>Sinsombrero</b>»: autoras de esta generación olvidadas durante años: <b>María Zambrano</b> (Vélez-Málaga), María Teresa León, Concha Méndez, Rosa Chacel.</li></ul>`},
+    {h:'3. Después de la Guerra Civil', html:`
+      <ul><li>Muchos escritores se exiliaron. En España, una literatura que reflejaba la dureza de la posguerra.</li>
+      <li><b>Camilo José Cela</b>: <i>La familia de Pascual Duarte</i> (Nobel 1989).</li>
+      <li><b>Carmen Laforet</b>: <i>Nada</i> (1944), Premio Nadal.</li>
+      <li><b>Miguel Delibes</b>: <i>Los santos inocentes</i>.</li>
+      <li><b>Ana María Matute</b>, <b>Carmen Martín Gaite</b>.</li>
+      <li>Poesía: <b>Gloria Fuertes</b>, <b>Blas de Otero</b>, <b>Gabriel Celaya</b> («La poesía es un arma cargada de futuro»).</li>
+      <li>Teatro: <b>Antonio Buero Vallejo</b>.</li></ul>`},
+    {h:'4. La literatura actual', html:`
+      <ul><li>Desde 1975, con la democracia, gran variedad: novela histórica, policíaca, intimista.</li>
+      <li><b>Antonio Muñoz Molina</b> (Úbeda), <b>Almudena Grandes</b>, <b>Arturo Pérez-Reverte</b>, <b>Rosa Montero</b>, <b>Elvira Lindo</b>, <b>Javier Marías</b>.</li>
+      <li>Poesía de la experiencia: <b>Luis García Montero</b> (Granada).</li>
+      <li>Literatura hispanoamericana del «boom»: <b>Gabriel García Márquez</b> (<i>Cien años de soledad</i>), Vargas Llosa, Cortázar, Isabel Allende.</li></ul>`},
+    {h:'5. Repaso de toda la literatura', html:`
+      <div class="tabla"><table><tr><th>Época</th><th>Autor y obra clave</th></tr>
+      <tr><td>Edad Media</td><td>Cantar de mio Cid · Jorge Manrique</td></tr>
+      <tr><td>Renacimiento</td><td>Garcilaso · Lazarillo</td></tr>
+      <tr><td>Barroco</td><td>Cervantes (Quijote) · Lope · Góngora · Quevedo</td></tr>
+      <tr><td>Romanticismo</td><td>Bécquer · Zorrilla</td></tr>
+      <tr><td>Realismo</td><td>Galdós · Clarín · Pardo Bazán</td></tr>
+      <tr><td>Siglo XX</td><td>Machado · Lorca · Juan Ramón · Laforet · Delibes</td></tr></table></div>`}
+  ], juego:'lengua-literatura-4' };
+
+TEMAS['ingles-opinion-reading'] = { ambito:'comunicacion', area:'Inglés', clase:19, titulo:'Giving your opinion in writing (I think…) and reading strategies',
+  intro:'Cómo expresar tu opinión en inglés en un texto corto, y trucos para entender el texto de la prueba aunque no conozcas todas las palabras.',
+  apartados:[
+    {h:'1. Expressing opinion', html:`
+      <ul><li><b>I think</b> (that)… / <b>I don\'t think</b>… · <b>In my opinion</b>,… · <b>I believe</b>… · <b>For me</b>,…</li>
+      <li>Agree / disagree: <b>I agree</b> with… · <b>I don\'t agree</b> / <b>I disagree</b> because…</li>
+      <li>Ventajas e inconvenientes: <b>One advantage is</b>… <b>One disadvantage is</b>… <b>On the one hand</b>… <b>On the other hand</b>…</li></ul>`},
+    {h:'2. Un párrafo de opinión', html:`
+      <p class="ej"><b>Is it better to live in a city or in a village?</b><br>In my opinion, it is better to live in a city. First, there are more jobs and shops. Also, public transport is better. On the other hand, cities are noisy and more expensive. But I think the advantages are more important, so I prefer the city.</p>
+      <p class="ojo">Estructura: opinión → 2 razones con conectores (first, also, because) → una idea en contra (but / on the other hand) → conclusión (so / in conclusion).</p>`},
+    {h:'3. Reading strategies (antes de leer)', html:`
+      <ol><li>Lee el <b>título</b> y mira las imágenes: ¿de qué tratará?</li>
+      <li>Lee primero las <b>preguntas</b>: así sabes qué buscar.</li>
+      <li>Haz una lectura rápida para la <b>idea general</b> (skimming).</li></ol>`},
+    {h:'4. Reading strategies (mientras lees)', html:`
+      <ul><li>Busca datos concretos (nombres, números, fechas) sin leer todo (<b>scanning</b>).</li>
+      <li><b>Palabras transparentes</b>: muchas se parecen al español: <i>important, family, restaurant, university, problem</i>.</li>
+      <li>Cuidado con los <b>falsos amigos</b>: <i>actually</i> (en realidad), <i>library</i> (biblioteca), <i>embarrassed</i> (avergonzado), <i>carpet</i> (alfombra).</li>
+      <li>Deduce las palabras desconocidas por el <b>contexto</b>.</li></ul>`},
+    {h:'5. Tipos de preguntas', html:`
+      <ul><li><b>True / False</b>: busca la frase del texto y compara; a veces piden copiar la prueba (justify).</li>
+      <li><b>Answer the questions</b>: responde con frases completas, usando palabras del texto.</li>
+      <li><b>Find words</b> that mean…: busca sinónimos en el párrafo indicado.</li></ul>`}
+  ], juego:'ingles-opinion-reading' };
+
+JUEGOS['lengua-literatura-4'] = { ambito:'comunicacion', titulo:'Literatura IV: siglo XX', preguntas:[
+  {q:'Antonio Machado escribió…', op:['Campos de Castilla','Platero y yo','Romancero gitano','Nada'], ok:0, ex:'Generación del 98.'},
+  {q:'«Platero y yo» es de…', op:['Juan Ramón Jiménez','Lorca','Machado','Alberti'], ok:0, ex:'Moguer, Huelva.'},
+  {q:'La Generación del 98 se preocupó por…', op:['Los problemas de España','El amor cortés','La mitología','La ciencia'], ok:0, ex:'Tras 1898.'},
+  {q:'Lorca nació en…', op:['Granada','Sevilla','Málaga','Cádiz'], ok:0, ex:'Fuente Vaqueros.'},
+  {q:'«La casa de Bernarda Alba» es de…', op:['Lorca','Buero Vallejo','Alberti','Zorrilla'], ok:0, ex:'Teatro.'},
+  {q:'Rafael Alberti era de…', op:['El Puerto de Santa María','Moguer','Úbeda','Córdoba'], ok:0, ex:'Cádiz.'},
+  {q:'Las autoras olvidadas del 27 se conocen como…', op:['Las Sinsombrero','Las Meninas','Las Generosas','Las del 98'], ok:0, ex:'Sinsombrero.'},
+  {q:'María Zambrano nació en…', op:['Vélez-Málaga','Madrid','Barcelona','Ronda'], ok:0, ex:'Filósofa.'},
+  {q:'«Nada» (1944) la escribió…', op:['Carmen Laforet','Ana María Matute','Rosa Montero','Gloria Fuertes'], ok:0, ex:'Premio Nadal.'},
+  {q:'«Los santos inocentes» es de…', op:['Miguel Delibes','Cela','Galdós','Marías'], ok:0, ex:'Delibes.'},
+  {q:'Un Premio Nobel de la Generación del 27 nacido en Sevilla:', op:['Vicente Aleixandre','Cernuda','Alberti','Prados'], ok:0, ex:'1977.'},
+  {q:'«Cien años de soledad» es de…', op:['García Márquez','Vargas Llosa','Cortázar','Borges'], ok:0, ex:'Colombia.'},
+  {q:'Antonio Muñoz Molina es de…', op:['Úbeda','Málaga','Huelva','Cádiz'], ok:0, ex:'Jaén.'},
+  {q:'La revista «Litoral» se publicó en…', op:['Málaga','Madrid','Sevilla','Granada'], ok:0, ex:'Prados y Altolaguirre.'},
+  {q:'Rubén Darío es la gran figura del…', op:['Modernismo','Realismo','Barroco','Romanticismo'], ok:0, ex:'Nicaragua.'}
+]};
+JUEGOS['ingles-opinion-reading'] = { ambito:'comunicacion', titulo:'Opinion and reading', preguntas:[
+  {q:'«En mi opinión»:', op:['In my opinion','On my opinion','For my opinion','At my opinion'], ok:0, ex:'In my opinion.'},
+  {q:'«Estoy de acuerdo»:', op:['I agree','I am agree','I agreed you','I am agreeing'], ok:0, ex:'Sin am.'},
+  {q:'«No creo que…»:', op:["I don't think…","I think not…","I no think…","I am not think…"], ok:0, ex:'I don’t think.'},
+  {q:'Para dar una idea contraria:', op:['On the other hand','First','Also','So'], ok:0, ex:'Contraste.'},
+  {q:'Para concluir:', op:['In conclusion','First of all','Also','Because'], ok:0, ex:'Conclusión.'},
+  {q:'Leer rápido para la idea general es…', op:['Skimming','Scanning','Writing','Listening'], ok:0, ex:'Skimming.'},
+  {q:'Buscar un dato concreto (fecha, nombre) es…', op:['Scanning','Skimming','Speaking','Spelling'], ok:0, ex:'Scanning.'},
+  {q:'Antes de leer el texto conviene leer…', op:['Las preguntas','Solo el final','Nada','El diccionario'], ok:0, ex:'Saber qué buscar.'},
+  {q:'«Library» significa…', op:['Biblioteca','Librería','Libro','Libre'], ok:0, ex:'Falso amigo.'},
+  {q:'«Actually» significa…', op:['En realidad','Actualmente','Activo','Acción'], ok:0, ex:'Falso amigo.'},
+  {q:'«Embarrassed» significa…', op:['Avergonzado','Embarazada','Embarcado','Enfadado'], ok:0, ex:'Falso amigo.'},
+  {q:'«Important» es una palabra…', op:['Transparente','Falso amigo','Irregular','Desconocida'], ok:0, ex:'Se parece al español.'},
+  {q:'Una ventaja es…', op:['One advantage is…','One disadvantage is…','One problem is…','In my opinion…'], ok:0, ex:'Advantage.'}
+]};
+
+/* ===================== SOCIAL · CLASE 18 ===================== */
+TEMAS['social-franquismo-democracia'] = { ambito:'social', area:'Historia', clase:18, titulo:'El franquismo, la Transición, la Constitución de 1978, la autonomía de Andalucía y la Unión Europea',
+  intro:'De la dictadura a la democracia: cómo era la España de Franco, cómo se hizo la Transición, qué dice nuestra Constitución y cómo Andalucía consiguió su autonomía el 4 de diciembre y el 28 de febrero.',
+  apartados:[
+    {h:'1. La dictadura de Franco (1939-1975)', html:`
+      <ul><li><b>Dictadura personal</b>: Franco concentraba todo el poder. Partido único, sin elecciones libres, sin libertad de prensa, reunión ni sindicatos libres.</li>
+      <li>Represión de los vencidos: cárceles, ejecuciones, exilio.</li>
+      <li>La <b>Iglesia</b> y el <b>ejército</b> eran sus apoyos. Las mujeres perdieron derechos conseguidos en la República.</li></ul>
+      <div class="tabla"><table><tr><th>Etapa</th><th>Rasgos</th></tr>
+      <tr><td>Posguerra (1939-1959)</td><td>Hambre, cartillas de racionamiento, <b>autarquía</b> (economía cerrada), aislamiento internacional.</td></tr>
+      <tr><td>Desarrollismo (1959-1975)</td><td>Crecimiento económico, <b>turismo</b> (la Costa del Sol), industria y <b>emigración</b>: muchos andaluces se fueron a Cataluña, Madrid, Alemania, Francia o Suiza.</td></tr></table></div>`},
+    {h:'2. La Transición (1975-1982)', html:`
+      <ul><li>Franco murió el <b>20 de noviembre de 1975</b>. <b>Juan Carlos I</b> fue proclamado rey.</li>
+      <li><b>Adolfo Suárez</b>, presidente del Gobierno, impulsó la <b>Ley para la Reforma Política</b> (1976), la legalización de los partidos (también el PCE) y las primeras <b>elecciones democráticas</b> en <b>1977</b>.</li>
+      <li><b>23 de febrero de 1981</b>: intento de golpe de Estado (Tejero en el Congreso), que fracasó.</li>
+      <li>En <b>1982</b> ganó el PSOE (Felipe González): se considera el final de la Transición.</li></ul>`},
+    {h:'3. La Constitución de 1978', html:`
+      <p>Aprobada en referéndum el <b>6 de diciembre de 1978</b>. Define España como un <b>Estado social y democrático de derecho</b> y una <b>monarquía parlamentaria</b>.</p>
+      <ul><li><b>Derechos y libertades</b>: igualdad, libertad de expresión, de religión, educación, trabajo, vivienda digna…</li>
+      <li><b>División de poderes</b>: legislativo (<b>Cortes Generales</b>: Congreso y Senado), ejecutivo (<b>Gobierno</b>) y judicial (<b>jueces y tribunales</b>).</li>
+      <li>El <b>Estado de las autonomías</b>: 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).</li></ul>`},
+    {h:'4. Andalucía: Blas Infante y el Estatuto', html:`
+      <ul><li><b>Blas Infante</b> (Casares, Málaga, 1885-1936), considerado el <b>Padre de la Patria Andaluza</b>: impulsó el andalucismo, la bandera verdiblanca, el escudo y el himno. Fue fusilado en 1936.</li>
+      <li><b>4 de diciembre de 1977</b>: grandes manifestaciones en toda Andalucía pidiendo autonomía. En Málaga murió el joven <b>Manuel José García Caparrós</b>.</li>
+      <li><b>28 de febrero de 1980</b>: referéndum en el que Andalucía consiguió la autonomía por la vía rápida (artículo 151), la misma que las «históricas». Por eso el <b>28-F es el Día de Andalucía</b>.</li>
+      <li><b>Estatuto de Autonomía</b> de 1981 (reformado en 2007). Instituciones: el <b>Parlamento de Andalucía</b> y la <b>Junta de Andalucía</b> (con su presidente), con sede en Sevilla.</li></ul>`},
+    {h:'5. España en la Unión Europea', html:`
+      <ul><li>España entró en la Comunidad Económica Europea (hoy <b>Unión Europea</b>) en <b>1986</b>.</li>
+      <li>El <b>euro</b> se empezó a usar en 2002.</li>
+      <li>Ventajas: libre circulación de personas y mercancías, fondos europeos (carreteras, AVE, formación), programas como Erasmus+.</li>
+      <li>Instituciones: Parlamento Europeo, Comisión Europea, Consejo.</li></ul>`}
+  ], juego:'social-franquismo-democracia' };
+JUEGOS['social-franquismo-democracia'] = { ambito:'social', titulo:'Franquismo, Transición y autonomía', preguntas:[
+  {q:'La dictadura de Franco duró de…', op:['1939 a 1975','1936 a 1939','1923 a 1930','1975 a 1982'], ok:0, ex:'36 años.'},
+  {q:'La economía cerrada de la posguerra se llama…', op:['Autarquía','Desarrollismo','Capitalismo liberal','Globalización'], ok:0, ex:'Autarquía.'},
+  {q:'En los años 60 muchos andaluces…', op:['Emigraron a otras regiones y países','Se fueron a América solo','No se movieron','Llegaron del extranjero'], ok:0, ex:'Emigración.'},
+  {q:'Franco murió el…', op:['20 de noviembre de 1975','14 de abril de 1931','23 de febrero de 1981','6 de diciembre de 1978'], ok:0, ex:'1975.'},
+  {q:'El presidente que impulsó la Transición fue…', op:['Adolfo Suárez','Felipe González','Azaña','Carrero Blanco'], ok:0, ex:'Suárez.'},
+  {q:'Las primeras elecciones democráticas tras Franco fueron en…', op:['1977','1975','1982','1986'], ok:0, ex:'Junio de 1977.'},
+  {q:'El intento de golpe de Estado del 23-F fue en…', op:['1981','1978','1977','1936'], ok:0, ex:'Tejero.'},
+  {q:'La Constitución se aprobó en referéndum el…', op:['6 de diciembre de 1978','28 de febrero de 1980','4 de diciembre de 1977','12 de octubre'], ok:0, ex:'Día de la Constitución.'},
+  {q:'España es una…', op:['Monarquía parlamentaria','República federal','Monarquía absoluta','Dictadura'], ok:0, ex:'Constitución de 1978.'},
+  {q:'El poder legislativo lo tienen…', op:['Las Cortes Generales','El Gobierno','Los jueces','El rey'], ok:0, ex:'Congreso y Senado.'},
+  {q:'¿Cuántas comunidades autónomas hay?', op:['17','15','19','8'], ok:0, ex:'Y 2 ciudades autónomas.'},
+  {q:'Blas Infante nació en…', op:['Casares (Málaga)','Sevilla','Cádiz','Granada'], ok:0, ex:'Padre de la Patria Andaluza.'},
+  {q:'El Día de Andalucía es el…', op:['28 de febrero','4 de diciembre','6 de diciembre','12 de octubre'], ok:0, ex:'Referéndum de 1980.'},
+  {q:'El 4 de diciembre de 1977…', op:['Hubo grandes manifestaciones por la autonomía','Se aprobó la Constitución','Murió Franco','Hubo elecciones'], ok:0, ex:'Caparrós murió en Málaga.'},
+  {q:'El gobierno de Andalucía es la…', op:['Junta de Andalucía','Generalitat','Xunta','Diputación'], ok:0, ex:'Sede en Sevilla.'},
+  {q:'España entró en la Comunidad Europea en…', op:['1986','1978','2002','1992'], ok:0, ex:'1 de enero de 1986.'},
+  {q:'El euro se empezó a usar en…', op:['2002','1986','1999 en monedas','1992'], ok:0, ex:'Monedas y billetes.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 18 ===================== */
 TEMAS['lengua-variedades'] = { ambito:'comunicacion', area:'Lengua', clase:18, titulo:'Las lenguas de España, las hablas andaluzas, los registros y la publicidad',
   intro:'En España se hablan varias lenguas, y el castellano tiene muchas formas según dónde, quién y cómo. También aprendemos a analizar un anuncio publicitario.',

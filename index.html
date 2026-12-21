@@ -668,7 +668,7 @@ const AMBITOS = [
         {n:12, s:'2027-01-11', ta:'lengua-textos-2', tb:'ingles-comparatives', a:'Tipos de texto II: exposición y argumentación; la noticia y el artículo de opinión', b:'Comparativos y superlativos'},
         {n:13, s:'2027-01-18', ta:'lengua-oracion-1', tb:'ingles-futuro', a:'La oración I: sujeto y predicado, concordancia, sintagmas', b:'Futuro: will y going to'},
         {n:14, s:'2027-01-25', ta:'lengua-literatura-2', tb:'ingles-food-quantity', a:'Literatura II: Edad Media y Renacimiento', b:'Contables e incontables; much, many, a lot of; la comida'},
-        {n:15, s:'2027-02-01', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
+        {n:15, s:'2027-02-01', ta:'lengua-oracion-2', tb:'ingles-modales', a:'La oración II: complementos del verbo (CD, CI, CC, atributo). Inscripción en la prueba', b:'Modales: must, have to, should'},
         {n:16, s:'2027-02-08', a:'La redacción de 200 palabras (carta de reclamación, solicitud y texto de opinión): planificar, adecuación, coherencia y cohesión', b:'Present perfect (ever, never)'},
         {n:17, s:'2027-02-15', a:'Literatura III: Barroco, Romanticismo y Realismo', b:'Condicionales 0 y 1'},
         {n:18, s:'2027-02-22', a:'Las lenguas de España, las hablas andaluzas y los registros; la publicidad', b:'Imperativo, instrucciones y conectores (and, but, because, so)'},
@@ -708,7 +708,7 @@ const AMBITOS = [
         {n:11, s:'2027-01-11', tt:'social-edad-media', t:'Historia', a:'Edad Media: feudalismo, Al-Ándalus, reinos cristianos, románico, gótico y arte andalusí'},
         {n:12, s:'2027-01-18', tt:'social-edad-moderna', t:'Historia', a:'Edad Moderna: Renacimiento, descubrimientos, Austrias, Barroco; arte del Renacimiento y del Barroco (Velázquez, Murillo)'},
         {n:13, s:'2027-01-25', tt:'social-ilustracion', t:'Historia', a:'Antiguo Régimen, Ilustración, Revolución Francesa; Constitución de 1812; Goya'},
-        {n:14, s:'2027-02-01', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
+        {n:14, s:'2027-02-01', tt:'social-siglo-xix', t:'Historia', a:'Revolución Industrial, movimiento obrero, imperialismo; España y Andalucía en el siglo XIX: Isabel II, Sexenio, Restauración y caciquismo'},
         {n:15, s:'2027-02-08', t:'Historia', a:'Primera Guerra Mundial, Revolución Rusa, entreguerras, fascismos; Picasso y las vanguardias'},
         {n:16, s:'2027-02-15', t:'Historia', a:'España: Segunda República y Guerra Civil'},
         {n:17, s:'2027-02-22', t:'Historia', a:'Segunda Guerra Mundial, Guerra Fría y descolonización'},
@@ -3897,6 +3897,160 @@ JUEGOS['social-edad-antigua'] = { ambito:'social', titulo:'La Edad Antigua', pre
   {q:'En Itálica (Sevilla) nacieron los emperadores…', op:['Trajano y Adriano','Augusto y Nerón','Julio César y Augusto','Constantino y Teodosio'], ok:0, ex:'Itálica, en Santiponce.'},
   {q:'¿Dónde está Baelo Claudia?', op:['Tarifa (Cádiz)','Málaga','Córdoba','Granada'], ok:0, ex:'Ciudad romana junto a la playa.'}
 ]};
+/* ===================== COMUNICACIÓN · CLASE 15 ===================== */
+TEMAS['lengua-oracion-2'] = { ambito:'comunicacion', area:'Lengua', clase:15, titulo:'La oración II: los complementos del verbo (CD, CI, CC y atributo)',
+  intro:'Dentro del predicado hay palabras que completan al verbo. Aprendemos a reconocer el complemento directo, el indirecto, los circunstanciales y el atributo con trucos sencillos.',
+  apartados:[
+    {h:'1. Predicado nominal y predicado verbal', html:`
+      <ul><li><b>Predicado nominal</b>: con los verbos <b>ser, estar, parecer</b> (copulativos). Lo importante es una cualidad del sujeto: el <b>atributo</b>. «Mi hermano <b>es</b> <u>camarero</u>.»</li>
+      <li><b>Predicado verbal</b>: con todos los demás verbos. Lo importante es la acción. «Mi hermano <b>trabaja</b> en un bar.»</li></ul>`},
+    {h:'2. El atributo', html:`
+      <p>Aparece con <b>ser, estar, parecer</b> y dice cómo es o cómo está el sujeto.</p>
+      <p><b>Truco</b>: se puede sustituir por <b>lo</b>. «Laura está <u>cansada</u>» → «Laura <b>lo</b> está».</p>
+      <p class="ej">Málaga es <u>una ciudad preciosa</u> → Málaga <b>lo</b> es.</p>`},
+    {h:'3. Complemento directo (CD) e indirecto (CI)', html:`
+      <ul><li><b>CD</b>: la persona o cosa que recibe directamente la acción. <b>Truco</b>: se sustituye por <b>lo, la, los, las</b>. «Compré <u>pan</u>» → «<b>Lo</b> compré». Si es persona, lleva «a»: «Vi <u>a tu hermana</u>» → «<b>La</b> vi».</li>
+      <li><b>CI</b>: quien recibe el beneficio o el daño de la acción. <b>Truco</b>: se sustituye por <b>le, les</b> y suele llevar «a» o «para». «Di un regalo <u>a mi madre</u>» → «<b>Le</b> di un regalo».</li></ul>
+      <p class="ej">«Juan escribió <u>una carta</u> (CD) <u>a su abuela</u> (CI)» → «Juan <b>se la</b> escribió».</p>
+      <p class="ojo">Otra pista para el CD: pon la oración en pasiva. «El CD pasa a ser sujeto»: «<i>Una carta</i> fue escrita por Juan».</p>`},
+    {h:'4. Complementos circunstanciales (CC)', html:`
+      <p>Indican las circunstancias de la acción. Se pueden quitar sin que la oración pierda el sentido.</p>
+      <div class="tabla"><table><tr><th>CC de…</th><th>Pregunta</th><th>Ejemplo</th></tr>
+      <tr><td>Lugar</td><td>¿Dónde?</td><td>Trabaja <u>en Fuengirola</u></td></tr>
+      <tr><td>Tiempo</td><td>¿Cuándo?</td><td>Llegó <u>ayer</u></td></tr>
+      <tr><td>Modo</td><td>¿Cómo?</td><td>Habla <u>despacio</u></td></tr>
+      <tr><td>Cantidad</td><td>¿Cuánto?</td><td>Estudia <u>mucho</u></td></tr>
+      <tr><td>Compañía</td><td>¿Con quién?</td><td>Vino <u>con su novia</u></td></tr>
+      <tr><td>Instrumento</td><td>¿Con qué?</td><td>Cortó el pan <u>con un cuchillo</u></td></tr>
+      <tr><td>Causa / finalidad</td><td>¿Por qué? / ¿Para qué?</td><td>No vino <u>por la lluvia</u> / Estudia <u>para aprobar</u></td></tr></table></div>`},
+    {h:'5. Análisis completo e inscripción en la prueba', html:`
+      <p class="ej">«<u>Mis amigos</u> (Sujeto) <b>regalaron</b> (V) <u>un libro</u> (CD) <u>a Lucía</u> (CI) <u>el sábado</u> (CCT).»</p>
+      <ol><li>Verbo · 2. Sujeto · 3. ¿Ser/estar/parecer? → atributo · 4. CD (lo/la) · 5. CI (le) · 6. CC (dónde, cuándo, cómo…)</li></ol>
+      <p class="ojo"><b>Inscripción en la prueba libre</b>: se hace normalmente en <b>febrero</b> en la Secretaría Virtual de la Junta de Andalucía o en un centro de adultos. Pregunta a tus profes: os ayudamos a hacerla y a elegir los ámbitos.</p>`}
+  ], juego:'lengua-oracion-2' };
+TEMAS['lengua-oracion-2'].ficha = { ejercicios:[
+  {e:'Sustituye por un pronombre (lo, la, los, las, le, les) el complemento subrayado y di si es CD o CI:', items:['a) Compré [las entradas].','b) Envié un mensaje [a mis padres].','c) Vi [a Carmen] en el mercado.','d) Doy las gracias [al profesor].'], lineas:3, sol:'a) Las compré – CD · b) Les envié – CI · c) La vi – CD · d) Le doy – CI'},
+  {e:'Señala el atributo:', items:['a) El examen fue difícil.','b) Mi abuela está muy contenta.','c) Ese chico parece simpático.'], lineas:2, sol:'a) difícil · b) muy contenta · c) simpático'},
+  {e:'Analiza: «Mi vecina compró flores para su madre en el mercado de Atarazanas.»', items:[], lineas:4, sol:'Sujeto: mi vecina · V: compró · CD: flores · CI: para su madre · CCL: en el mercado de Atarazanas'}
+]};
+
+TEMAS['ingles-modales'] = { ambito:'comunicacion', area:'Inglés', clase:15, titulo:'Modal verbs: must, have to, should (and can)',
+  intro:'Para hablar de obligaciones, prohibiciones y consejos: normas del trabajo, señales, recomendaciones.',
+  apartados:[
+    {h:'1. Must y mustn\'t', html:`
+      <ul><li><b>must</b> + verbo: obligación fuerte o algo que el hablante considera necesario. <i>You <b>must</b> wear a helmet.</i></li>
+      <li><b>mustn't</b>: <b>prohibición</b>. <i>You <b>mustn't</b> smoke here.</i></li></ul>
+      <p class="ojo">Como can y will, no lleva -s ni «to»: <i>She must go</i> (no «she musts», ni «must to go»).</p>`},
+    {h:'2. Have to y don\'t have to', html:`
+      <ul><li><b>have to / has to</b>: obligación (normas, leyes, horarios). <i>I <b>have to</b> work on Saturdays. She <b>has to</b> wear a uniform.</i></li>
+      <li><b>don't / doesn't have to</b>: <b>no es necesario</b> (no es prohibición). <i>You <b>don't have to</b> pay, it's free.</i></li>
+      <li>Pasado: <b>had to</b>. <i>Yesterday I <b>had to</b> get up early.</i></li></ul>
+      <p class="ojo">¡Cuidado! <b>mustn't</b> = no debes (prohibido); <b>don't have to</b> = no hace falta.</p>`},
+    {h:'3. Should: consejos', html:`
+      <p><b>should / shouldn't</b> + verbo: consejos y recomendaciones.</p>
+      <p class="ej">You <b>should</b> study every day. You <b>shouldn't</b> eat so much sugar. What <b>should</b> I do?</p>`},
+    {h:'4. Can y can\'t: permiso y posibilidad', html:`
+      <p class="ej"><b>Can</b> I open the window? — Yes, you can. · You <b>can't</b> park here (no está permitido).</p>
+      <div class="tabla"><table><tr><th>Función</th><th>Verbo</th></tr>
+      <tr><td>Obligación</td><td>must / have to</td></tr><tr><td>Prohibición</td><td>mustn't / can't</td></tr>
+      <tr><td>No es necesario</td><td>don't have to</td></tr><tr><td>Consejo</td><td>should / shouldn't</td></tr><tr><td>Permiso</td><td>can</td></tr></table></div>`},
+    {h:'5. Signs and rules', html:`
+      <p class="ej">At work: You <b>have to</b> arrive at 9. You <b>must</b> wear gloves. You <b>mustn't</b> use your phone. You <b>should</b> ask if you have questions.</p>
+      <p class="ej">Signs: «No smoking» → You mustn't smoke. «Free entry» → You don't have to pay. «Keep quiet» → You must be quiet.</p>`}
+  ], juego:'ingles-modales' };
+
+JUEGOS['lengua-oracion-2'] = { ambito:'comunicacion', titulo:'La oración II: complementos', preguntas:[
+  {q:'Los verbos copulativos son…', op:['ser, estar, parecer','comer, beber, vivir','tener, haber, hacer','ir, venir, llegar'], ok:0, ex:'Llevan atributo.'},
+  {q:'«Laura está cansada». «Cansada» es…', op:['Atributo','CD','CI','CC de modo'], ok:0, ex:'Con estar: atributo.'},
+  {q:'El atributo se sustituye por…', op:['lo','le','les','se'], ok:0, ex:'Laura lo está.'},
+  {q:'El CD se sustituye por…', op:['lo, la, los, las','le, les','me, te','se'], ok:0, ex:'Truco del CD.'},
+  {q:'El CI se sustituye por…', op:['le, les','lo, la','los, las','nos'], ok:0, ex:'Truco del CI.'},
+  {q:'«Compré pan». «Pan» es…', op:['CD','CI','Sujeto','Atributo'], ok:0, ex:'Lo compré.'},
+  {q:'«Di un regalo a mi madre». «A mi madre» es…', op:['CI','CD','CCL','Sujeto'], ok:0, ex:'Le di un regalo.'},
+  {q:'«Vi a tu hermana». «A tu hermana» es…', op:['CD','CI','CCL','Atributo'], ok:0, ex:'La vi (persona con a).'},
+  {q:'«Trabaja en Fuengirola». «En Fuengirola» es…', op:['CC de lugar','CD','CI','Atributo'], ok:0, ex:'¿Dónde?'},
+  {q:'«Llegó ayer». «Ayer» es…', op:['CC de tiempo','CC de lugar','CD','Atributo'], ok:0, ex:'¿Cuándo?'},
+  {q:'«Habla despacio». «Despacio» es…', op:['CC de modo','CC de tiempo','CD','CI'], ok:0, ex:'¿Cómo?'},
+  {q:'«Vino con su novia». «Con su novia» es…', op:['CC de compañía','CC de instrumento','CD','CI'], ok:0, ex:'¿Con quién?'},
+  {q:'«Cortó el pan con un cuchillo». «Con un cuchillo» es…', op:['CC de instrumento','CC de compañía','CI','CD'], ok:0, ex:'¿Con qué?'},
+  {q:'«Estudia para aprobar». «Para aprobar» es…', op:['CC de finalidad','CC de causa','CD','Atributo'], ok:0, ex:'¿Para qué?'},
+  {q:'«Mi hermano es camarero» tiene predicado…', op:['Nominal','Verbal','Circunstancial','Pasivo'], ok:0, ex:'Verbo ser.'},
+  {q:'«Juan escribió una carta a su abuela» → «Juan ___ escribió»', op:['se la','le la','la le','lo le'], ok:0, ex:'CI le → se + CD la.'},
+  {q:'Los complementos circunstanciales…', op:['Se pueden quitar sin perder el sentido básico','Son obligatorios','Solo van con ser','Siempre llevan «a»'], ok:0, ex:'Indican circunstancias.'}
+]};
+JUEGOS['ingles-modales'] = { ambito:'comunicacion', titulo:'Must, have to, should', preguntas:[
+  {q:'You ___ wear a helmet on a motorbike. (obligación)', op:['must','mustn\'t','shouldn\'t','don\'t have to'], ok:0, ex:'Obligación.'},
+  {q:'You ___ smoke in the hospital. (prohibido)', op:["mustn't","must","have to","should"], ok:0, ex:'Prohibición.'},
+  {q:'It\'s free. You ___ pay.', op:["don't have to","mustn't","must","have to"], ok:0, ex:'No es necesario.'},
+  {q:'She ___ wear a uniform at work.', op:['has to','have to','musts','must to'], ok:0, ex:'3.ª persona: has to.'},
+  {q:'You look tired. You ___ go to bed.', op:['should','mustn\'t','don\'t have to','can\'t'], ok:0, ex:'Consejo.'},
+  {q:'You ___ eat so much sugar. (consejo negativo)', op:["shouldn't","don't have to","must","have"], ok:0, ex:'Shouldn’t.'},
+  {q:'Yesterday I ___ get up at 6.', op:['had to','must','have to','should'], ok:0, ex:'Pasado: had to.'},
+  {q:'___ I open the window? (permiso)', op:['Can','Must','Have','Should to'], ok:0, ex:'Permiso: can.'},
+  {q:'«mustn\'t» significa…', op:['Está prohibido','No hace falta','Deberías','Puedes'], ok:0, ex:'Prohibición.'},
+  {q:'«don\'t have to» significa…', op:['No hace falta','Está prohibido','Debes','No puedes nunca'], ok:0, ex:'No es obligatorio.'},
+  {q:'¿Cuál es correcta?', op:['She must go','She musts go','She must to go','She must goes'], ok:0, ex:'Sin -s ni to.'},
+  {q:'Sign: «No smoking» →', op:["You mustn't smoke","You don't have to smoke","You should smoke","You have to smoke"], ok:0, ex:'Prohibido.'},
+  {q:'___ he have to work on Sundays?', op:['Does','Do','Must','Is'], ok:0, ex:'Pregunta con does.'},
+  {q:'What ___ I do? (pedir consejo)', op:['should','must to','have','am'], ok:0, ex:'What should I do?'},
+  {q:'You ___ park here. It\'s not allowed.', op:["can't","don't have to","should","must"], ok:0, ex:'No permitido.'}
+]};
+
+/* ===================== SOCIAL · CLASE 14 ===================== */
+TEMAS['social-siglo-xix'] = { ambito:'social', area:'Historia', clase:14, titulo:'La Revolución Industrial, el movimiento obrero, el imperialismo y la España del siglo XIX',
+  intro:'Máquinas de vapor, fábricas y ferrocarril cambiaron el mundo. Vemos cómo vivían los obreros, cómo Europa se repartió el mundo y qué pasó en España y Andalucía en el siglo XIX.',
+  apartados:[
+    {h:'1. La Revolución Industrial', html:`
+      <p>Empezó en <b>Inglaterra</b> a mediados del <b>s. XVIII</b> y se extendió por Europa en el XIX.</p>
+      <ul><li>La <b>máquina de vapor</b> (James Watt) movía fábricas, trenes y barcos. Fuente de energía: el <b>carbón</b>.</li>
+      <li>Industrias principales: <b>textil</b> (algodón) y <b>siderurgia</b> (hierro y acero).</li>
+      <li>El <b>ferrocarril</b> y el barco de vapor revolucionaron los transportes.</li>
+      <li>Mucha gente se fue del campo a las ciudades (<b>éxodo rural</b>) para trabajar en las fábricas.</li></ul>
+      <p>Una <b>Segunda Revolución Industrial</b> (finales s. XIX) trajo la <b>electricidad</b>, el <b>petróleo</b>, el automóvil y el teléfono.</p>`},
+    {h:'2. La nueva sociedad y el movimiento obrero', html:`
+      <p>Aparece la <b>sociedad de clases</b>: ya no se nace en un estamento, depende del dinero.</p>
+      <ul><li><b>Burguesía</b>: dueños de fábricas, bancos y comercios. Defendía el <b>liberalismo</b> y el <b>capitalismo</b>.</li>
+      <li><b>Proletariado</b>: obreros con jornadas de 12-14 horas, salarios bajos, trabajo infantil, sin seguridad ni derechos.</li></ul>
+      <p>El <b>movimiento obrero</b> luchó por mejorar estas condiciones: primero rompiendo máquinas (ludismo) y después con <b>sindicatos</b>, huelgas y nuevas ideologías:</p>
+      <ul><li><b>Socialismo / marxismo</b> (Karl Marx): los obreros deben tomar el poder; partidos y sindicatos (en España, PSOE y UGT).</li>
+      <li><b>Anarquismo</b> (Bakunin): eliminar el Estado. Muy fuerte entre los jornaleros de Andalucía (CNT).</li></ul>`},
+    {h:'3. El imperialismo', html:`
+      <p>A finales del s. XIX las potencias europeas (Reino Unido, Francia, Alemania…) se repartieron <b>África</b> y gran parte de <b>Asia</b> para conseguir materias primas, mercados y poder (<b>Conferencia de Berlín, 1885</b>).</p>
+      <p>Las consecuencias para los pueblos colonizados fueron muy duras: explotación, pérdida de sus tierras y culturas, fronteras artificiales que aún causan conflictos.</p>`},
+    {h:'4. España en el siglo XIX', html:`
+      <div class="tabla"><table><tr><th>Etapa</th><th>Qué pasó</th></tr>
+      <tr><td>Fernando VII (1814-1833)</td><td>Absolutismo; se independizan casi todas las colonias de América.</td></tr>
+      <tr><td><b>Isabel II</b> (1833-1868)</td><td>Guerras carlistas; monarquía liberal; desamortizaciones (venta de tierras de la Iglesia).</td></tr>
+      <tr><td><b>Sexenio Democrático</b> (1868-1874)</td><td>Revolución «La Gloriosa», Constitución de 1869, rey Amadeo de Saboya y <b>Primera República</b> (1873).</td></tr>
+      <tr><td><b>Restauración</b> (1874-1923)</td><td>Vuelven los Borbones (Alfonso XII). Turno pacífico de dos partidos (conservador y liberal) gracias al <b>caciquismo</b> y el fraude electoral. 1898: pérdida de Cuba, Puerto Rico y Filipinas.</td></tr></table></div>
+      <p class="ojo">El <b>cacique</b> era una persona poderosa del pueblo que controlaba los votos (comprándolos o amenazando).</p>`},
+    {h:'5. Andalucía en el siglo XIX', html:`
+      <ul><li>A principios de siglo, <b>Málaga</b> fue la segunda ciudad industrial de España: altos hornos de los <b>Heredia</b> en la playa de San Andrés y fábricas textiles de los <b>Larios</b>. Pero esta industria entró en crisis a finales de siglo.</li>
+      <li>Minería en Huelva (<b>Río Tinto</b>), Jaén (Linares) y Almería, muchas veces en manos de empresas extranjeras.</li>
+      <li>El campo seguía dominado por el <b>latifundio</b>: grandes fincas de pocos propietarios y miles de <b>jornaleros</b> sin tierra, muy pobres. Hubo muchas revueltas campesinas.</li>
+      <li>La plaga de la <b>filoxera</b> arruinó las viñas de Málaga.</li></ul>`}
+  ], juego:'social-siglo-xix' };
+JUEGOS['social-siglo-xix'] = { ambito:'social', titulo:'Industria, obreros y la España del XIX', preguntas:[
+  {q:'La Revolución Industrial empezó en…', op:['Inglaterra','España','Francia','Alemania'], ok:0, ex:'Siglo XVIII.'},
+  {q:'La máquina de vapor la perfeccionó…', op:['James Watt','Karl Marx','Edison','Napoleón'], ok:0, ex:'James Watt.'},
+  {q:'La fuente de energía de la primera Revolución Industrial fue el…', op:['Carbón','Petróleo','Sol','Uranio'], ok:0, ex:'Carbón.'},
+  {q:'La Segunda Revolución Industrial trajo…', op:['La electricidad y el petróleo','La máquina de vapor','La rueda','La imprenta'], ok:0, ex:'Finales del s. XIX.'},
+  {q:'Los obreros de las fábricas forman el…', op:['Proletariado','Clero','Burguesía','Nobleza'], ok:0, ex:'Proletariado.'},
+  {q:'Los dueños de las fábricas eran la…', op:['Burguesía','Nobleza','Plebe','Clero'], ok:0, ex:'Burguesía.'},
+  {q:'Karl Marx es el autor del…', op:['Marxismo / socialismo','Anarquismo','Liberalismo','Absolutismo'], ok:0, ex:'Marx.'},
+  {q:'El anarquismo quería…', op:['Eliminar el Estado','Un rey absoluto','Más colonias','Un imperio'], ok:0, ex:'Bakunin.'},
+  {q:'El anarquismo fue muy fuerte entre…', op:['Los jornaleros andaluces','Los nobles','Los obispos','Los banqueros'], ok:0, ex:'CNT.'},
+  {q:'El reparto de África se acordó en la Conferencia de…', op:['Berlín (1885)','Cádiz (1812)','Viena (1815)','París (1789)'], ok:0, ex:'Imperialismo.'},
+  {q:'La Primera República española fue en…', op:['1873','1931','1812','1898'], ok:0, ex:'Durante el Sexenio.'},
+  {q:'En 1898 España perdió…', op:['Cuba, Puerto Rico y Filipinas','Gibraltar','Andalucía','Las Canarias'], ok:0, ex:'El «Desastre del 98».'},
+  {q:'El control de los votos por personas poderosas del pueblo se llama…', op:['Caciquismo','Liberalismo','Sufragio','Socialismo'], ok:0, ex:'Restauración.'},
+  {q:'La reina del periodo 1833-1868 fue…', op:['Isabel II','Isabel la Católica','María Cristina','Juana'], ok:0, ex:'Isabel II.'},
+  {q:'En el s. XIX, los altos hornos de los Heredia estaban en…', op:['Málaga','Bilbao','Sevilla','Cádiz'], ok:0, ex:'Playa de San Andrés.'},
+  {q:'Las grandes fincas de pocos propietarios se llaman…', op:['Latifundios','Minifundios','Polígonos','Cortijillos'], ok:0, ex:'Típicos de Andalucía.'},
+  {q:'Las minas de Río Tinto están en…', op:['Huelva','Jaén','Almería','Córdoba'], ok:0, ex:'Huelva.'},
+  {q:'La plaga que arruinó las viñas de Málaga fue la…', op:['Filoxera','Langosta','Peste','Gripe'], ok:0, ex:'Finales del s. XIX.'}
+]};
+
 /* ===================== COMUNICACIÓN · CLASE 14 ===================== */
 TEMAS['lengua-literatura-2'] = { ambito:'comunicacion', area:'Lengua', clase:14, titulo:'Literatura II: la Edad Media y el Renacimiento',
   intro:'Un viaje por los primeros textos en castellano: juglares, el Cantar de mio Cid, La Celestina, la poesía de Garcilaso y el Lazarillo.',

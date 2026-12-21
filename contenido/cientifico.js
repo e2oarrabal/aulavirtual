@@ -27,7 +27,7 @@ AMBITOS[AMBITOS.findIndex(a => a.id === 'cientifico')] =
         {n:12, s:'2027-01-11', ta:'mat-geometria-1', tb:'cie-agua-ecosistemas', a:'Bloque 5 · Tema 4 Geometría I: Pitágoras, perímetros y áreas', b:'Bloque 5 · Tema 2 Usos del agua y Bloque 6 · Tema 1 Biosfera y ecosistemas'},
         {n:13, s:'2027-01-18', ta:'mat-geometria-2', tb:'cie-recursos-impacto', a:'Bloque 5 · Tema 4 Geometría II: volúmenes y capacidad', b:'Bloque 6 · Tema 2 Recursos naturales y Tema 3 Impacto ambiental'},
         {n:14, s:'2027-01-25', ta:'mat-estadistica-1', tb:'cie-sostenibilidad-alimentacion', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos I: tablas y gráficos', b:'Bloque 6 · Tema 4 Contaminación y desarrollo sostenible y Bloque 7 · Tema 1 ¿Qué somos? ¿Somos lo que comemos?'},
-        {n:15, s:'2027-02-01', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
+        {n:15, s:'2027-02-01', ta:'mat-estadistica-2', tb:'cie-nutricion-aparatos', a:'Bloque 7 · Tema 3 Haciendo estudios estadísticos II: media, mediana y moda. Inscripción en la prueba', b:'Bloque 7 · Tema 2 ¿Sabemos lo que comemos? y Tema 4 La nutrición aún no ha terminado'},
         {n:16, s:'2027-02-08', a:'Bloque 9 · Tema 1 Vectores y Tema 2 ¿Nos movemos?', b:'Bloque 8 · Tema 1 Sentimos, y por vías diferentes y Tema 2 La compleja tarea de coordinar'},
         {n:17, s:'2027-02-15', a:'Bloque 9 · Tema 3 Los movimientos… más fáciles', b:'Bloque 8 · Tema 3 Nos movemos… ¿pero todo lo que deberíamos? y Tema 4 Más vale prevenir…'},
         {n:18, s:'2027-02-22', a:'Problemas tipo examen: unidades, geometría y proporcionalidad', b:'Bloque 9 · Tema 4 ¿Fuerza? ¿Y eso qué es? y Bloque 10 · Tema 1 La materia, un componente del Universo'},
@@ -1780,4 +1780,101 @@ JUEGOS['cie-sostenibilidad-alimentacion'] = { ambito:'cientifico', titulo:'Conta
   {q:'En la base de la pirámide de los alimentos están…', op:['Cereales, frutas y verduras','Dulces','Carnes rojas','Refrescos'], ok:0, ex:'Lo que más hay que comer.'},
   {q:'La grasa principal de la dieta mediterránea es…', op:['El aceite de oliva','La mantequilla','La manteca','El aceite de palma'], ok:0, ex:'Aceite de oliva.'},
   {q:'Una dieta equilibrada…', op:['Aporta todos los nutrientes en su justa medida','Solo tiene proteínas','Elimina las grasas','Es solo de frutas'], ok:0, ex:'Variedad y medida.'}
+]};
+
+/* ===================== CLASE 15 ===================== */
+TEMAS['mat-estadistica-2'] = { ambito:'cientifico', area:'Matemáticas', clase:15, titulo:'Estadística II: media, mediana, moda y probabilidad básica',
+  intro:'Con un solo número podemos resumir muchos datos: la nota media, el precio más habitual, el valor del centro. Y una introducción a la probabilidad.',
+  apartados:[
+    {h:'1. La media aritmética', html:`
+      <p>Se suman todos los datos y se divide entre cuántos hay.</p>
+      <p class="ej">Notas: 5, 7, 6, 8, 4 → (5 + 7 + 6 + 8 + 4) : 5 = 30 : 5 = <b>6</b>.</p>
+      <p>Con una tabla de frecuencias: se multiplica cada dato por su frecuencia, se suma y se divide entre el total.</p>
+      <p class="ej">Hermanos: 0 (3 personas), 1 (5), 2 (2) → (0·3 + 1·5 + 2·2) : 10 = 9 : 10 = <b>0,9</b> hermanos de media.</p>`},
+    {h:'2. La moda', html:`
+      <p>Es el dato que <b>más se repite</b> (el de mayor frecuencia). Puede haber más de una moda o ninguna.</p>
+      <p class="ej">Tallas vendidas: M, L, M, S, M, L → la moda es <b>M</b>.</p>
+      <p class="ojo">La moda también sirve para variables cualitativas (colores, marcas). La media no.</p>`},
+    {h:'3. La mediana', html:`
+      <p>Es el valor que queda <b>en el centro</b> cuando ordenamos los datos de menor a mayor.</p>
+      <ul><li>Si hay un número <b>impar</b> de datos, es el del centro: 3, 5, <b>6</b>, 8, 9 → mediana 6.</li>
+      <li>Si hay un número <b>par</b>, es la media de los dos del centro: 2, 4, <b>6, 8</b>, 10, 12 → (6 + 8) : 2 = <b>7</b>.</li></ul>
+      <p class="ej">Sueldos: 900, 1.000, 1.100, 1.200 y 6.000 €. Media = 2.040 € (engañosa por el sueldo alto). Mediana = <b>1.100 €</b> (representa mejor a la mayoría).</p>`},
+    {h:'4. El rango', html:`
+      <p>Es la diferencia entre el dato mayor y el menor. Indica si los datos están muy dispersos.</p>
+      <p class="ej">Temperaturas de una semana en Málaga: 14, 16, 15, 18, 17, 15, 16 → rango = 18 − 14 = <b>4 °C</b>.</p>`},
+    {h:'5. Probabilidad básica (regla de Laplace)', html:`
+      <p>La probabilidad de que algo ocurra es un número entre 0 (imposible) y 1 (seguro).</p>
+      <p style="text-align:center"><b>P = casos favorables / casos posibles</b></p>
+      <p class="ej">Lanzar un dado y sacar un 6: P = 1/6 ≈ 0,17 (17 %). Sacar número par: 3/6 = <b>0,5</b> (50 %).</p>
+      <p class="ej">En una bolsa hay 3 bolas rojas y 7 azules. P(roja) = 3/10 = <b>30 %</b>.</p>`}
+  ], juego:'mat-estadistica-2' };
+TEMAS['mat-estadistica-2'].ficha = { ejercicios:[
+  {e:'Calcula la media, la mediana, la moda y el rango de estas notas: 6, 4, 8, 6, 7, 9, 6.', items:[], lineas:4, sol:'Media = 46/7 ≈ 6,57 · Ordenadas: 4,6,6,6,7,8,9 → mediana 6 · moda 6 · rango 5'},
+  {e:'En una baraja española (40 cartas, 10 de cada palo), ¿cuál es la probabilidad de sacar una carta de oros? ¿Y un as?', items:[], lineas:3, sol:'Oros: 10/40 = 1/4 = 25 % · As: 4/40 = 1/10 = 10 %'},
+  {e:'Los sueldos de una empresa son 1.000, 1.050, 1.100, 1.200 y 7.000 €. ¿Qué representa mejor el sueldo habitual, la media o la mediana? ¿Por qué?', items:[], lineas:4, sol:'Media 2.270 €, mediana 1.100 €. La mediana, porque el sueldo de 7.000 € dispara la media.'}
+]};
+
+TEMAS['cie-nutricion-aparatos'] = { ambito:'cientifico', area:'Ciencias', clase:15, titulo:'¿Sabemos lo que comemos? La nutrición: aparatos digestivo, respiratorio, circulatorio y excretor',
+  intro:'Cómo leer las etiquetas de los alimentos y qué hace nuestro cuerpo con ellos: la digestión, la respiración, la circulación de la sangre y la eliminación de desechos.',
+  apartados:[
+    {h:'1. Las etiquetas y la seguridad alimentaria', html:`
+      <ul><li>La <b>etiqueta</b> indica: ingredientes (de más a menos cantidad), información nutricional (por 100 g), alérgenos, fecha y conservación.</li>
+      <li><b>Fecha de caducidad</b> («Fecha de caducidad»): después ya no es seguro comerlo (carne, pescado fresco). <b>Consumo preferente</b>: después puede perder sabor o textura, pero se puede comer (galletas, arroz).</li>
+      <li>Conservación de alimentos: frío (nevera, congelador), calor (pasteurización), secado, salazón, envasado al vacío, conservas.</li></ul>
+      <p class="ojo">Trastornos relacionados con la alimentación: obesidad, diabetes tipo 2, desnutrición, intolerancias y alergias. Ante dudas, consulta con profesionales de la salud.</p>`},
+    {h:'2. El aparato digestivo', html:`
+      <p>Transforma los alimentos en nutrientes que pasan a la sangre.</p>
+      <ol><li><b>Boca</b>: masticación y saliva.</li><li><b>Faringe y esófago</b>: el bolo baja al estómago.</li><li><b>Estómago</b>: jugos gástricos.</li><li><b>Intestino delgado</b>: se termina la digestión (ayudan el <b>hígado</b> y el <b>páncreas</b>) y los nutrientes pasan a la sangre (<b>absorción</b>).</li><li><b>Intestino grueso</b>: se absorbe el agua y se forman las heces.</li></ol>`},
+    {h:'3. El aparato respiratorio', html:`
+      <p>Toma el <b>oxígeno</b> del aire y expulsa el <b>dióxido de carbono</b>.</p>
+      <p>Recorrido del aire: fosas nasales → faringe → laringe → tráquea → bronquios → <b>pulmones</b> (alvéolos). En los <b>alvéolos</b> el oxígeno pasa a la sangre y el CO₂ sale.</p>
+      <p class="ojo">El tabaco daña los pulmones y es la principal causa evitable de enfermedad.</p>`},
+    {h:'4. El aparato circulatorio', html:`
+      <p>Reparte por todo el cuerpo los nutrientes y el oxígeno, y recoge los desechos.</p>
+      <ul><li><b>Corazón</b>: músculo que bombea la sangre. Tiene 4 cavidades (2 aurículas y 2 ventrículos).</li>
+      <li><b>Vasos sanguíneos</b>: <b>arterias</b> (salen del corazón), <b>venas</b> (vuelven al corazón) y <b>capilares</b> (muy finos, intercambian sustancias).</li>
+      <li><b>Sangre</b>: glóbulos rojos (llevan el oxígeno), glóbulos blancos (defensa) y plaquetas (coagulación).</li></ul>`},
+    {h:'5. El aparato excretor', html:`
+      <p>Elimina los desechos de la sangre.</p>
+      <ul><li><b>Riñones</b>: filtran la sangre y forman la <b>orina</b>, que pasa por los uréteres a la <b>vejiga</b> y sale por la uretra.</li>
+      <li>También eliminamos desechos por el sudor (glándulas sudoríparas), los pulmones (CO₂) y el hígado.</li></ul>
+      <p class="ej">Los cuatro aparatos trabajan juntos: el digestivo y el respiratorio meten nutrientes y oxígeno, el circulatorio los reparte y el excretor saca lo que sobra.</p>`}
+  ], juego:'cie-nutricion-aparatos' };
+
+JUEGOS['mat-estadistica-2'] = { ambito:'cientifico', titulo:'Media, mediana, moda y probabilidad', preguntas:[
+  {q:'Media de 5, 7, 6, 8, 4:', op:['6','5','7','30'], ok:0, ex:'30 : 5.'},
+  {q:'La moda es…', op:['El dato que más se repite','El dato del centro','La suma','El mayor'], ok:0, ex:'Mayor frecuencia.'},
+  {q:'Moda de M, L, M, S, M, L:', op:['M','L','S','No hay'], ok:0, ex:'M aparece 3 veces.'},
+  {q:'La mediana es…', op:['El valor central de los datos ordenados','El más repetido','La media','El mayor menos el menor'], ok:0, ex:'Centro.'},
+  {q:'Mediana de 3, 5, 6, 8, 9:', op:['6','5','6,2','8'], ok:0, ex:'El del centro.'},
+  {q:'Mediana de 2, 4, 6, 8, 10, 12:', op:['7','6','8','42'], ok:0, ex:'(6 + 8) : 2.'},
+  {q:'El rango es…', op:['Mayor menos menor','La media','El dato central','La suma'], ok:0, ex:'Dispersión.'},
+  {q:'Rango de 14, 16, 15, 18, 17:', op:['4','18','14','3'], ok:0, ex:'18 − 14.'},
+  {q:'¿Qué parámetro sirve para variables cualitativas?', op:['La moda','La media','La mediana','El rango'], ok:0, ex:'Solo la moda.'},
+  {q:'Con un sueldo muy alto, ¿qué representa mejor a la mayoría?', op:['La mediana','La media','El rango','La suma'], ok:0, ex:'No le afectan los extremos.'},
+  {q:'La probabilidad de un suceso imposible es…', op:['0','1','0,5','100'], ok:0, ex:'0.'},
+  {q:'La probabilidad de un suceso seguro es…', op:['1','0','0,5','10'], ok:0, ex:'1 (100 %).'},
+  {q:'P(sacar un 6 con un dado):', op:['1/6','1/2','6','1/3'], ok:0, ex:'1 favorable de 6.'},
+  {q:'P(sacar par con un dado):', op:['1/2','1/6','1/3','2/3'], ok:0, ex:'3/6.'},
+  {q:'3 bolas rojas y 7 azules. P(roja):', op:['30 %','3 %','70 %','37 %'], ok:0, ex:'3/10.'},
+  {q:'P(cara al lanzar una moneda):', op:['0,5','1','0,25','2'], ok:0, ex:'1/2.'}
+]};
+JUEGOS['cie-nutricion-aparatos'] = { ambito:'cientifico', titulo:'La nutrición y sus aparatos', preguntas:[
+  {q:'Después de la fecha de caducidad…', op:['No es seguro comerlo','Se puede comer sin problema','Sabe mejor','Hay que congelarlo'], ok:0, ex:'Productos frescos.'},
+  {q:'«Consumir preferentemente antes de…» indica que después…', op:['Puede perder calidad pero se puede comer','Es peligroso','Es veneno','Hay que tirarlo'], ok:0, ex:'Consumo preferente.'},
+  {q:'Los ingredientes de una etiqueta aparecen…', op:['De más a menos cantidad','Por orden alfabético','Al azar','De menos a más'], ok:0, ex:'Por cantidad.'},
+  {q:'¿Dónde se absorben la mayoría de nutrientes?', op:['Intestino delgado','Estómago','Boca','Esófago'], ok:0, ex:'Pasan a la sangre.'},
+  {q:'En el intestino grueso se absorbe sobre todo…', op:['Agua','Proteínas','Oxígeno','Grasas'], ok:0, ex:'Se forman las heces.'},
+  {q:'La digestión empieza en…', op:['La boca','El estómago','El intestino','El esófago'], ok:0, ex:'Masticación y saliva.'},
+  {q:'El intercambio de gases ocurre en los…', op:['Alvéolos','Bronquios','Riñones','Ventrículos'], ok:0, ex:'Pulmones.'},
+  {q:'Respirando tomamos…', op:['Oxígeno','Dióxido de carbono','Nitrógeno solo','Vapor'], ok:0, ex:'Y expulsamos CO₂.'},
+  {q:'El corazón tiene…', op:['4 cavidades','2 cavidades','6 cavidades','1 cavidad'], ok:0, ex:'2 aurículas y 2 ventrículos.'},
+  {q:'Los vasos que salen del corazón son las…', op:['Arterias','Venas','Capilares','Tráqueas'], ok:0, ex:'Arterias.'},
+  {q:'Los vasos que vuelven al corazón son las…', op:['Venas','Arterias','Bronquios','Uretras'], ok:0, ex:'Venas.'},
+  {q:'Los glóbulos rojos transportan…', op:['Oxígeno','Defensas','Orina','Grasa'], ok:0, ex:'Oxígeno.'},
+  {q:'Los glóbulos blancos sirven para…', op:['Defender el cuerpo','Llevar oxígeno','Coagular','Digerir'], ok:0, ex:'Defensa.'},
+  {q:'Las plaquetas sirven para…', op:['Coagular la sangre','Respirar','Digerir','Ver'], ok:0, ex:'Cierran heridas.'},
+  {q:'Los riñones forman la…', op:['Orina','Saliva','Bilis','Sangre'], ok:0, ex:'Filtran la sangre.'},
+  {q:'La orina se acumula en la…', op:['Vejiga','Vesícula','Laringe','Faringe'], ok:0, ex:'Vejiga.'}
 ]};

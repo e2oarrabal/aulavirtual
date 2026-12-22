@@ -1050,7 +1050,7 @@ const GRUPOS = {
 const grupoDe = a => (a && GRUPOS[a.grupo]) ? a.grupo : 'escuela';
 const grupoOk = g => GRUPOS[g] ? g : 'escuela';
 /* Centro donde cursa la ESPA: sugerencias con los ya usados */
-const CENTROS_BASE = ['Trinidad', 'Gaona', 'Palma-Palmilla', 'Cruz de Humilladero'];
+const CENTROS_BASE = ['Cruz de Humilladero', 'Gaona', 'Palma-Palmilla', 'Torcal', 'Trinidad'];
 const listaCentros = () => [...new Set([...CENTROS_BASE, ...(listaAl || []).map(a => (a.centro || '').trim()).filter(Boolean)])].sort((a,b) => a.localeCompare(b,'es'));
 const datalistCentros = () => `<datalist id="cu-centros">${listaCentros().map(c => `<option value="${h(c)}">`).join('')}</datalist>`;
 const campoCentro = (id, v) => `<label><span>Centro donde hace la ESPA (instituto o centro de adultos)</span><input id="${id}" list="cu-centros" autocomplete="off" placeholder="Escribe o elige: Gaona, Trinidad…" value="${h(v||'')}">${datalistCentros()}</label>`;

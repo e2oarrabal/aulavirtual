@@ -104,13 +104,13 @@ function backendFirebase(){
     async intentos(u){ const q = await col(u).collection('intentos').orderBy('fecha').get(); return q.docs.map(d => ({ ...d.data(), fecha: fecha(d.data().fecha) || new Date() })); },
     async visitas(u){ const q = await col(u).collection('visitas').orderBy('inicio','desc').limit(300).get(); return q.docs.map(d => ({ ...d.data(), inicio: fecha(d.data().inicio), ultimo: fecha(d.data().ultimo) })); },
     async alumnos(){ const q = await db.collection('alumnos').get(); return q.docs.map(d => ({ usuario:d.id, ...d.data(), ultimoAcceso: fecha(d.data().ultimoAcceso), creado: fecha(d.data().creado), waEnviado: fecha(d.data().waEnviado) })); },
-    async crear(nombre, usuario, pass, tel, grupo){
+    async crear(nombre, usuario, pass, tel, grupo, centro){
       const l = db.collection('logins').doc(usuario);
       if ((await l.get()).exists) { const e = new Error('existe'); e.code = 'existe'; throw e; }
       const c = await cuentaNueva(usuario, pass);
       const b = db.batch();
       b.set(l, { email: c.email });
-      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '', pass, grupo: grupo || 'escuela' });
+      b.set(col(usuario), { nombre, uid: c.uid, email: c.email, activo: true, creado: TS(), accesos: 0, ultimoAcceso: null, tel: tel || '', pass, grupo: grupo || 'escuela', centro: centro || '' });
       await b.commit();
     },
     async cambiarPass(usuario, pass){
@@ -125,6 +125,7 @@ function backendFirebase(){
     ponerTel(usuario, tel){ return col(usuario).update({ tel }); },
     ponerFotos(usuario, fotos){ return col(usuario).update({ fotos }); },
     ponerGrupo(usuario, grupo){ return col(usuario).update({ grupo }); },
+    ponerCentro(usuario, centro){ return col(usuario).update({ centro }); },
     async miFoto(usuario, cara){ await db.collection('caras').doc(usuario).set({ cara }); await col(usuario).update({ caraHecha: true }); },
     ponerCara(usuario, cara){ const d = db.collection('caras').doc(usuario); return cara ? d.set({ cara }) : d.delete(); },
     async caras(){ const q = await db.collection('caras').get(); const m = {}; q.docs.forEach(d => m[d.id] = d.data().cara); return m; },
@@ -171,14 +172,15 @@ function backendSimulado(){
     async intentos(u){ await espera(); S = lee(); return (S.alumnos[u].intentos || []).map(fix); },
     async visitas(u){ await espera(); S = lee(); return (S.alumnos[u].visitas || []).map(fix).reverse(); },
     async alumnos(){ await espera(); S = lee(); return Object.entries(S.alumnos).map(([k,v]) => fix({ usuario:k, ...v, intentos:undefined, visitas:undefined })); },
-    async crear(nombre, usuario, pass, tel, grupo){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
-      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'', pass, grupo:grupo||'escuela' }; guarda(); },
+    async crear(nombre, usuario, pass, tel, grupo, centro){ await espera(); if (S.alumnos[usuario]) { const e = new Error(); e.code = 'existe'; throw e; }
+      const email = `${usuario}.x@${DOM}`; S.cuentas[email] = pass; S.alumnos[usuario] = { nombre, email, uid:email, activo:true, creado:new Date(), accesos:0, ultimoAcceso:null, tel:tel||'', pass, grupo:grupo||'escuela', centro:centro||'' }; guarda(); },
     async cambiarPass(usuario, pass){ await espera(); S.cuentas[S.alumnos[usuario].email] = pass; Object.assign(S.alumnos[usuario], { pass, waEnviado:null }); guarda(); },
     async activo(usuario, si){ S.alumnos[usuario].activo = si; guarda(); },
     async marcarWa(usuario){ S.alumnos[usuario].waEnviado = new Date(); guarda(); },
     async ponerTel(usuario, tel){ S.alumnos[usuario].tel = tel; guarda(); },
     async ponerFotos(usuario, fotos){ S.alumnos[usuario].fotos = fotos; guarda(); },
     async ponerGrupo(usuario, grupo){ S.alumnos[usuario].grupo = grupo; guarda(); },
+    async ponerCentro(usuario, centro){ S.alumnos[usuario].centro = centro; guarda(); },
     async miFoto(usuario, cara){ await espera(); S = lee(); S.caras = S.caras || {}; S.caras[usuario] = cara; S.alumnos[usuario].caraHecha = true; guarda(); },
     async ponerCara(usuario, cara){ S.caras = S.caras || {}; if (cara) S.caras[usuario] = cara; else delete S.caras[usuario]; guarda(); },
     async caras(){ await espera(); S = lee(); return { ...(S.caras || {}) }; },
@@ -893,20 +895,25 @@ async function cargaDifusion(){
   }catch(e){ console.error(e); el.innerHTML = ''; }
 }
 
-let listaAl = [], filtroGrupo = '';
+let listaAl = [], filtroGrupo = '', filtroCentro = '';
 function pintaLista(){
   const l = $('#cu-lista'); if (!l) return;
-  const act = listaAl.filter(a => a.activo), al = listaAl.filter(a => !filtroGrupo || grupoDe(a) === filtroGrupo);
+  const act = listaAl.filter(a => a.activo);
+  if (filtroGrupo !== 'espa') filtroCentro = '';
+  const al = listaAl.filter(a => (!filtroGrupo || grupoDe(a) === filtroGrupo) && (!filtroCentro || (a.centro || 'Sin indicar') === filtroCentro));
+  const centrosEspa = [...new Set(act.filter(a => grupoDe(a) === 'espa').map(a => a.centro || 'Sin indicar'))].sort((a,b) => a.localeCompare(b,'es'));
   const nf = { '':act.length }; Object.keys(GRUPOS).forEach(k => nf[k] = act.filter(a => grupoDe(a) === k).length);
   const obj = act.filter(a => !GRUPOS[grupoDe(a)].noObjetivo).length;
   const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ${obj} computan en el objetivo · ` + Object.entries(GRUPOS).map(([k,g]) => `${nf[k]} ${g.n}`).join(' · ');
   l.innerHTML = `<h2>Alumnado (${act.length} activos)</h2>
     <div class="cu-pf-fil">${[['','Todos','#16357F'], ...Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.n, g.c])].map(([f,t,c]) => `<button data-gr="${f}" class="${filtroGrupo===f?'on':''}" style="--k:${c}">${t} <b>${nf[f]}</b></button>`).join('')}</div>
+    ${filtroGrupo === 'espa' && centrosEspa.length ? `<div class="cu-pf-fil" style="margin-top:-4px">${[['','Todos los centros'], ...centrosEspa.map(c => [c, c])].map(([k,t]) => `<button data-ce="${h(k)}" class="${filtroCentro===k?'on':''}" style="--k:#7B3FB8">🏫 ${h(t)} <b>${k ? act.filter(a => grupoDe(a)==='espa' && (a.centro || 'Sin indicar') === k).length : nf.espa}</b></button>`).join('')}</div>` : ''}
     <p class="cu-msg">🔔 = tiene los avisos al móvil activados (${act.filter(a=>a.avisos).length} de ${act.length}) · 📸 = se ha hecho su foto (${act.filter(a=>a.cara).length} de ${act.length}).</p>` + (al.length ? al.map(a => `
       <a class="cu-alu ${a.activo?'':'baja'}" href="#panel-${encodeURIComponent(a.usuario)}">${avatar(a)}
-        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${grupoDe(a)!=='escuela'?` <i class="cu-fb" style="--k:${GRUPOS[grupoDe(a)].c}">${GRUPOS[grupoDe(a)].ico} ${GRUPOS[grupoDe(a)].n}</i>`:''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
+        <span><b>${h(a.nombre)}</b>${a.avisos?' 🔔':''}${grupoDe(a)!=='escuela'?` <i class="cu-fb" style="--k:${GRUPOS[grupoDe(a)].c}">${GRUPOS[grupoDe(a)].ico} ${GRUPOS[grupoDe(a)].n}${grupoDe(a)==='espa' && a.centro ? ' · ' + h(a.centro) : ''}</i>`:''} <i class="cu-fb" style="--k:${fotosDe(a).c}" title="${fotosDe(a).t}">${fotosDe(a).ico} ${a.fotos===true?'Fotos sí':a.fotos===false?'Sin fotos':'Fotos ¿?'}</i>${a.activo?'':' · de baja'}<small>${a.waEnviado?'<b style="color:#1FA855">✓ datos enviados por WhatsApp</b> · ':''}${h(a.usuario)} · ${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)}</small></span><span style="flex:none">›</span></a>`).join('')
       : `<p class="cu-vacio">${listaAl.length ? 'No hay nadie en este grupo.' : 'Todavía no hay alumnos. Pulsa «Nuevo alumno» para dar de alta al primero.'}</p>`);
   l.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { filtroGrupo = b.dataset.gr; pintaLista(); });
+  l.querySelectorAll('[data-ce]').forEach(b => b.onclick = () => { filtroCentro = b.dataset.ce; pintaLista(); });
 }
 async function cargaLista(){
   try{
@@ -926,6 +933,7 @@ function formAlta(gr){
     <label><span>Contraseña (mínimo 6 caracteres)</span><input id="fa-p" required minlength="6" autocomplete="off" value="${sugerirPass()}"></label>
     <label><span>WhatsApp (opcional, para enviarle sus datos)</span><input id="fa-w" type="tel" inputmode="tel" autocomplete="off" placeholder="600 123 456"></label>
     <input type="hidden" id="fa-g" value="${gr}">
+    ${gr === 'espa' ? campoCentro('fa-c') : ''}
     <div class="cu-btns" style="margin:0"><button class="cu-btn">Dar de alta</button><button type="button" class="cu-btn sec" id="fa-x">Cancelar</button></div>
     <p class="cu-msg" id="fa-m"></p></form>`;
   let tocado = false;
@@ -935,13 +943,13 @@ function formAlta(gr){
   $('#fa-n').focus();
   $('#cu-fa').onsubmit = async e => {
     e.preventDefault();
-    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value, tel = $('#fa-w').value.trim(), grupo = $('#fa-g').value;
+    const nombre = $('#fa-n').value.trim(), usuario = normUsuario($('#fa-u').value), pass = $('#fa-p').value, tel = $('#fa-w').value.trim(), grupo = $('#fa-g').value, centro = $('#fa-c') ? $('#fa-c').value.trim() : '';
     const m = $('#fa-m'), b = e.submitter || c.querySelector('.cu-btn');
     if (!usuario) { m.className = 'cu-msg err'; m.textContent = 'Escribe un usuario.'; return; }
     if (pass.length < 6) { m.className = 'cu-msg err'; m.textContent = 'La contraseña necesita al menos 6 caracteres.'; return; }
     b.disabled = true; m.className = 'cu-msg'; m.textContent = 'Creando…';
     try{
-      await B.crear(nombre, usuario, pass, normTel(tel), grupo);
+      await B.crear(nombre, usuario, pass, normTel(tel), grupo, centro);
       c.innerHTML = credenciales(nombre, usuario, pass, 'Alta hecha.', tel, grupo); enlazarWa(c);
       enlazarCopiar(nombre, usuario, pass, grupo);
       cargaLista();
@@ -961,6 +969,7 @@ function formGrupo(gr){
       <label><span>WhatsApp</span><textarea id="fg-tel" rows="10" inputmode="tel" placeholder="600123456&#10;&#10;611222333" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);white-space:pre;line-height:1.5"></textarea></label>
     </div>
     <input type="hidden" id="fg-g" value="${gr}">
+    ${gr === 'espa' ? campoCentro('fg-c').replace('Centro donde hace la ESPA', 'Centro donde hacen la ESPA (se aplica a toda la lista; luego se puede cambiar en cada ficha)') : ''}
     <div class="cu-btns" style="margin:0"><button class="cu-btn" id="fg-ver">Ver cómo quedan</button><button class="cu-btn sec" id="fg-x">Cancelar</button></div>
     <div id="fg-prev"></div></div>`;
   $('#fg-x').onclick = () => { c.innerHTML = ''; };
@@ -982,7 +991,7 @@ async function previsualiza(){
     const base = sugerirUsuario(p, fmt) || 'alumno';
     let u = base, k = 2; while (usados.has(u)) u = base + (k++);
     usados.add(u);
-    return { nombre, usuario:u, pass:sugerirPass(), tel: normTel(st.tel), estado:'', grupo: $('#fg-g').value };
+    return { nombre, usuario:u, pass:sugerirPass(), tel: normTel(st.tel), estado:'', grupo: $('#fg-g').value, centro: $('#fg-c') ? $('#fg-c').value.trim() : '' };
   });
   pintaGrupo();
 }
@@ -1018,7 +1027,7 @@ async function creaGrupo(){
   let ok = 0;
   for (let i = 0; i < grupo.length; i++){
     const g = grupo[i]; m.textContent = `Creando ${i+1} de ${grupo.length}: ${g.nombre}…`;
-    try{ await B.crear(g.nombre, g.usuario, g.pass, g.tel, g.grupo); g.estado = '✓ creado'; ok++; }
+    try{ await B.crear(g.nombre, g.usuario, g.pass, g.tel, g.grupo, g.centro); g.estado = '✓ creado'; ok++; }
     catch(x){ console.error(x); g.estado = x.code === 'existe' ? '✗ ese usuario ya existe' : '✗ no se ha podido crear'; }
   }
   pintaGrupo(true);
@@ -1040,6 +1049,11 @@ const GRUPOS = {
 };
 const grupoDe = a => (a && GRUPOS[a.grupo]) ? a.grupo : 'escuela';
 const grupoOk = g => GRUPOS[g] ? g : 'escuela';
+/* Centro donde cursa la ESPA: sugerencias con los ya usados */
+const CENTROS_BASE = ['Trinidad', 'Gaona', 'Palma-Palmilla', 'Cruz de Humilladero'];
+const listaCentros = () => [...new Set([...CENTROS_BASE, ...(listaAl || []).map(a => (a.centro || '').trim()).filter(Boolean)])].sort((a,b) => a.localeCompare(b,'es'));
+const datalistCentros = () => `<datalist id="cu-centros">${listaCentros().map(c => `<option value="${h(c)}">`).join('')}</datalist>`;
+const campoCentro = (id, v) => `<label><span>Centro donde hace la ESPA (instituto o centro de adultos)</span><input id="${id}" list="cu-centros" autocomplete="off" placeholder="Escribe o elige: Gaona, Trinidad…" value="${h(v||'')}">${datalistCentros()}</label>`;
 function mensajeAcceso(nombre, usuario, pass, grupo){
   const url = location.href.split('#')[0].split('?')[0].replace(/prueba\/?(index\.html)?$/, '');
   const n = nombre.split(' ')[0];
@@ -1183,6 +1197,7 @@ function pintaAcceso(a, aviso){
   const tel = normTel(a.tel), env = a.waEnviado ? new Date(a.waEnviado) : null;
   sec.innerHTML = `<h2>Datos de acceso</h2>${aviso ? `<div class="cu-ok" style="margin:0 0 10px"><b>${h(aviso)}</b></div>` : ''}
     <div class="cu-fotos" style="margin:0 0 10px">${Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.largo, g.c]).map(([k,t,c]) => `<button data-grp="${k}" class="${grupoDe(a)===k?'on':''}" style="--k:${c}">${t}</button>`).join('')}</div>
+    ${grupoDe(a) === 'espa' ? `<p style="margin:0 0 10px">🏫 Centro ESPA: <b>${a.centro ? h(a.centro) : '<i>sin indicar</i>'}</b> <button class="cu-btn sec" id="acc-centro" style="padding:4px 10px;font-size:12.5px;margin-left:4px">${a.centro ? 'Cambiar' : 'Añadir'}</button></p><div id="acc-centro-f"></div>` : ''}
     <p style="margin:0 0 6px">Usuario: <code>${h(a.usuario)}</code>${a.pass ? `<br>Contraseña: <code>${h(a.pass)}</code>` : ''}<br>WhatsApp: ${tel ? h(a.tel) : '<i>sin teléfono</i>'} <button class="cu-btn sec" id="acc-tel" style="padding:4px 10px;font-size:12.5px;margin-left:4px">${tel ? 'Cambiar' : 'Añadir'}</button></p>
     ${a.pass ? `<p class="cu-msg" style="margin:0 0 8px">${env ? `<b style="color:#1FA855">✓ Enviado por WhatsApp el ${fFecha(env)} a las ${fHora(env)}</b>` : '<b style="color:#C0392B">Todavía no se le han enviado los datos</b>'}</p>
       <div class="cu-btns" style="margin:0">${tel && env ? `<span class="cu-wa ok" style="cursor:default"><span>Enviado</span></span>` : ''}${tel ? `<a class="cu-wa" href="${waEnlace(a.tel, mensajeAcceso(a.nombre, a.usuario, a.pass, grupoDe(a)))}" target="_blank" rel="noopener">${WA_ICO}<span>${env ? 'Reenviar' : 'Enviar por WhatsApp'}</span></a>` : ''}<button class="cu-btn sec" id="cu-copia">Copiar mensaje</button></div>`
@@ -1190,6 +1205,11 @@ function pintaAcceso(a, aviso){
   const w = sec.querySelector('a.cu-wa');
   if (w) w.addEventListener('click', () => { Promise.resolve(B.marcarWa(a.usuario)).catch(()=>{}); a.waEnviado = new Date(); setTimeout(() => pintaAcceso(a), 400); });
   if (a.pass) enlazarCopiar(a.nombre, a.usuario, a.pass, grupoDe(a));
+  const bc = $('#acc-centro'); if (bc) bc.onclick = () => {
+    const f = $('#acc-centro-f'); f.innerHTML = `<div class="cu-form" style="margin:0 0 10px">${campoCentro('acc-c', a.centro)}<div class="cu-btns" style="margin:0"><button class="cu-btn" id="acc-c-ok">Guardar</button><button class="cu-btn sec" id="acc-c-x">Cancelar</button></div></div>`;
+    $('#acc-c').focus(); $('#acc-c-x').onclick = () => { f.innerHTML = ''; };
+    $('#acc-c-ok').onclick = async () => { const v = $('#acc-c').value.trim(); try{ await B.ponerCentro(a.usuario, v); a.centro = v; pintaAcceso(a); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); } };
+  };
   sec.querySelectorAll('[data-grp]').forEach(b => b.onclick = async () => { try{ await B.ponerGrupo(a.usuario, b.dataset.grp); a.grupo = b.dataset.grp; pintaAcceso(a); }catch(x){ console.error(x); alert('No se ha podido guardar. Comprueba la conexión.'); } });
   $('#acc-tel').onclick = async () => {
     const t = prompt('Teléfono de WhatsApp de ' + a.nombre + ':', a.tel || ''); if (t == null) return;
@@ -1267,8 +1287,8 @@ async function excel(solo, btn, msg){
     const amb = AMBITOS.slice(0,3);
     const num = n => n == null ? '' : Math.round(n*10)/10;
     const fd = d => d ? `${fFecha(d)} ${fHora(d)}` : '';
-    const res = [['Alumno','Usuario','Grupo','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
-    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, GRUPOS[grupoDe(a)].n, a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
+    const res = [['Alumno','Usuario','Grupo','Centro ESPA','Estado','Permiso fotos','Avisos','Accesos','Último acceso','Minutos en el aula','Actividades hechas', ...amb.map(x=>'Media '+x.nombre), 'Media general']];
+    datos.forEach(({a,R,vis}) => res.push([a.nombre, a.usuario, GRUPOS[grupoDe(a)].n, grupoDe(a)==='espa' ? (a.centro||'') : '', a.activo?'Activo':'De baja', a.fotos===true?'Sí':a.fotos===false?'No':'Sin saber', a.avisos?'Sí':'No', a.accesos||0, fd(a.ultimoAcceso), vis.reduce((s,v)=>s+(v.min||0),0), R.acts.length, ...amb.map(x=>num(R.amb[x.id].media)), num(R.general)]));
     const hr = XLSX.utils.aoa_to_sheet(res); hr['!cols'] = res[0].map((t,i)=>({ wch: i===0 ? 28 : Math.max(12, t.length+2) }));
     XLSX.utils.book_append_sheet(wb, hr, 'Resumen');
     const usados = new Set(['Resumen']);

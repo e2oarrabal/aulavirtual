@@ -1,4 +1,4 @@
-/* Cuentas del Aula Virtual: inicio de sesión, registro de accesos, notas, «Mis notas» y panel del profe.
+/* Cuentas del Aula Virtual: inicio de sesión, registro de accesos, notas, «Mis notas» y panel del docente.
    Se carga solo en la versión con usuarios. Usa Firebase (Auth + Firestore) o, para pruebas locales, un simulador (window.AULA_MOCK). */
 (function(){
 /* Docentes con acceso al panel (deben coincidir con la lista de las reglas de Firestore).
@@ -772,7 +772,7 @@ const cabecera = (t, sub) => `<a class="back" href="#inicio">${I.back} Inicio</a
 
 async function misNotas(){
   const app = appEl();
-  if (yo.admin){ app.innerHTML = cabecera('Mis notas','Aula Virtual') + `<section class="cu-sec"><p>Has entrado como profe. Las notas del alumnado están en el <a href="#panel">panel del profe</a>.</p></section>`; return; }
+  if (yo.admin){ app.innerHTML = cabecera('Mis notas','Aula Virtual') + `<section class="cu-sec"><p>Has entrado como docente. Las notas del alumnado están en el <a href="#panel">panel del docente</a>.</p></section>`; return; }
   app.innerHTML = cabecera('Mis notas', yo.nombre) + '<section class="cu-sec"><p class="cu-vacio">Cargando tus notas…</p></section>';
   try{
     const its = await B.intentos(yo.usuario);
@@ -809,7 +809,7 @@ function sugerirPass(){ const w = ['sol','mar','luna','tigre','rio','nube','faro
 
 async function panel(){
   const app = appEl();
-  app.innerHTML = cabecera('Panel del profe','Aula Virtual') + `
+  app.innerHTML = cabecera('Panel del docente','Aula Virtual') + `
     <div class="cu-cards">
       <section class="cu-card al">
         <div class="cu-card-h"><span class="ic">👥</span><div><h2>Alumnado</h2><small id="cu-n-al">Cargando…</small></div></div>
@@ -898,7 +898,8 @@ function pintaLista(){
   const l = $('#cu-lista'); if (!l) return;
   const act = listaAl.filter(a => a.activo), al = listaAl.filter(a => !filtroGrupo || grupoDe(a) === filtroGrupo);
   const nf = { '':act.length }; Object.keys(GRUPOS).forEach(k => nf[k] = act.filter(a => grupoDe(a) === k).length);
-  const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ` + Object.entries(GRUPOS).map(([k,g]) => `${nf[k]} ${g.n}`).join(' · ');
+  const obj = act.filter(a => !GRUPOS[grupoDe(a)].noObjetivo).length;
+  const na = $('#cu-n-al'); if (na) na.textContent = `${act.length} activos · ${obj} computan en el objetivo · ` + Object.entries(GRUPOS).map(([k,g]) => `${nf[k]} ${g.n}`).join(' · ');
   l.innerHTML = `<h2>Alumnado (${act.length} activos)</h2>
     <div class="cu-pf-fil">${[['','Todos','#16357F'], ...Object.entries(GRUPOS).map(([k,g]) => [k, g.ico + ' ' + g.n, g.c])].map(([f,t,c]) => `<button data-gr="${f}" class="${filtroGrupo===f?'on':''}" style="--k:${c}">${t} <b>${nf[f]}</b></button>`).join('')}</div>
     <p class="cu-msg">🔔 = tiene los avisos al móvil activados (${act.filter(a=>a.avisos).length} de ${act.length}) · 📸 = se ha hecho su foto (${act.filter(a=>a.cara).length} de ${act.length}).</p>` + (al.length ? al.map(a => `
@@ -1034,7 +1035,8 @@ function normTel(t){
 const GRUPOS = {
   escuela:{ n:'Escuela',  ico:'🏫', c:'#16357F', largo:'Escuela', cab:'🏫 Alta de alumnado de la <b>Escuela</b>' },
   espa:   { n:'ESPA',     ico:'🎓', c:'#7B3FB8', largo:'ESPA (instituto)', cab:'🎓 Alta de alumnado de la <b>ESPA</b> (instituto)' },
-  posteso:{ n:'Post-ESO', ico:'🧭', c:'#0E8A7E', largo:'Post-ESO (orientación)', cab:'🧭 Alta de alumnado <b>Post-ESO</b> (orientación laboral y profesional)' }
+  posteso:{ n:'Post-ESO', ico:'🧭', c:'#0E8A7E', largo:'Post-ESO (orientación)', cab:'🧭 Alta de alumnado <b>Post-ESO</b> (orientación laboral y profesional)' },
+  mas29:  { n:'+29',      ico:'👤', c:'#9A5B13', largo:'+29 (no computa en el objetivo)', cab:'👤 Alta de alumnado <b>+29</b> (mayores de 29 años · no computa en el objetivo)', noObjetivo:true }
 };
 const grupoDe = a => (a && GRUPOS[a.grupo]) ? a.grupo : 'escuela';
 const grupoOk = g => GRUPOS[g] ? g : 'escuela';
@@ -1144,7 +1146,7 @@ function pintaCara(a){
 let filtroFotos = '';
 async function vistaFotos(){
   const app = appEl();
-  app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="head" style="--c:#16357F"><p class="kicker">Alumnado activo</p><h1>Permiso de imágenes y fotos</h1></section><section class="cu-sec" id="cu-pf"><p class="cu-vacio">Cargando…</p></section>`;
+  app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del docente</a><section class="head" style="--c:#16357F"><p class="kicker">Alumnado activo</p><h1>Permiso de imágenes y fotos</h1></section><section class="cu-sec" id="cu-pf"><p class="cu-vacio">Cargando…</p></section>`;
   try{
     const [al0, caras] = await Promise.all([B.alumnos(), B.caras().catch(() => ({}))]);
     if (location.hash !== '#permisos-fotos') return;
@@ -1203,15 +1205,15 @@ function enlazarCopiar(nombre, usuario, pass, grupo){
 
 async function fichaAlumno(u){
   const app = appEl();
-  app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="cu-sec"><p class="cu-vacio">Cargando…</p></section>`;
+  app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del docente</a><section class="cu-sec"><p class="cu-vacio">Cargando…</p></section>`;
   try{
     const [al, its, vis, caras] = await Promise.all([B.alumnos(), B.intentos(u), B.visitas(u), B.caras().catch(() => ({}))]);
     const a = al.find(x => x.usuario === u);
     if (a) a.cara = caras[u] || null;
     if (location.hash !== '#panel-' + encodeURIComponent(u)) return;
-    if (!a){ app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a><section class="cu-sec"><p>Este alumno ya no existe.</p></section>`; return; }
+    if (!a){ app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del docente</a><section class="cu-sec"><p>Este alumno ya no existe.</p></section>`; return; }
     const total = vis.reduce((s,v)=>s+(v.min||0),0);
-    app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del profe</a>
+    app.innerHTML = `<a class="back" href="#panel">${I.back} Panel del docente</a>
       <section class="head cu-head-cara" style="--c:#16357F">${avatar(a, 'cu-cara-cab" id="cu-cara-cab')}<p class="kicker">${h(a.usuario)}${a.activo?'':' · de baja'}</p><h1>${h(a.nombre)}</h1>
         <p>${a.accesos===1?'1 acceso':(a.accesos||0)+' accesos'} · último ${hace(a.ultimoAcceso)} · ${total?`unos ${total} min en el aula`:'menos de 1 min en el aula'}</p></section>
       <section class="cu-sec"><div class="cu-btns" style="margin:0">
@@ -1323,7 +1325,7 @@ window.AULA = {
   despues(sec){
     if (!yo || sec !== 'inicio' || (location.hash && location.hash !== '#inicio')) return;
     const app = appEl(); if (app.querySelector('.cu-bar')) return;
-    app.insertAdjacentHTML('afterbegin', `<div class="cu-bar"><b>Hola, ${h(yo.nombre.split(' ')[0])}</b>${yo.admin ? '<a href="#panel">Panel del profe</a>' : '<a href="#notas">Mis notas</a>'}<button id="cu-salir">Salir</button></div>`);
+    app.insertAdjacentHTML('afterbegin', `<div class="cu-bar"><b>Hola, ${h(yo.nombre.split(' ')[0])}</b>${yo.admin ? '<a href="#panel">Panel del docente</a>' : '<a href="#notas">Mis notas</a>'}<button id="cu-salir">Salir</button></div>`);
     $('#cu-salir').onclick = () => { if (confirm('¿Cerrar la sesión? Tendrás que volver a escribir tu usuario y contraseña.')) { location.hash = ''; B.salir(); } };
     const av = bloqueAvisos() + bloqueFoto(); if (av) app.querySelector('.cu-bar').insertAdjacentHTML('afterend', av);
     const bo = $('#cu-av-on'); if (bo) bo.onclick = () => activarAvisos(bo);
